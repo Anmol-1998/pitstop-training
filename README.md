@@ -1,0 +1,43 @@
+# Pit stop training
+
+A free, self-paced training app for backend, security, networking and sysadmin skills. It runs entirely in the browser: no account, no server, no tracking.
+
+Open it: https://anmol-1998.github.io/pitstop-training/
+
+## What's inside
+
+- **Four tracks** on a shared foundation: Backend, Security (towards SOC analyst tier 1), Networking (towards network/NOC engineer) and Sysadmin (towards junior system administrator). An optional 10-question placement quiz suggests the fresher path or the fast lane.
+- **Laps** of four concept cards each. Every card asks you to predict first, then teaches why it matters (a real, public incident), how it works, runnable code, how it breaks, what production teams do, and a build task. Three scenario questions per card come back on a spaced-review schedule.
+- **Labs** you run on your own machine, an **AI-off checkpoint** per lap, and an "at work" task with an interview-story box.
+- **Animated explainers**, a **log-hunting game** with a Kibana-style query bar on synthetic logs, and a rate-limiter simulator.
+
+## Your progress
+
+Progress is saved in your browser's local storage on this device only. Use **Backup and restore** (linked from Today and Plans) to copy your progress as text and paste it on another device. Clearing site data deletes it, so keep a backup.
+
+The buttons that ask an AI to score or critique your work copy a prompt instead. Paste it into any AI assistant.
+
+## Running the labs
+
+The lab scripts are not published yet. Until they are, each lab's setup note in the app describes the machines and services it needs, so you can build them yourself. When published, they will live in a folder `~/pitstop-labs`, one folder per lap under `core/`, `sec/`, `net/` and `sys/`, and each lap folder will have:
+
+```sh
+cd ~/pitstop-labs/<track>/<lap>   # e.g. ~/pitstop-labs/sec/s1
+./up.sh      # start the lab machines
+./check.sh   # check your work
+./down.sh    # stop and clean up
+```
+
+The Backend track's labs use Paperly, an example open-source Go and PostgreSQL shop: https://github.com/Anmol-1998/paperly. Where a lab says `~/stationery-commerce`, use your clone of it (`git clone https://github.com/Anmol-1998/paperly ~/stationery-commerce`), or apply the steps to any web app of your own.
+
+Read the lap folder's `README.md` for what it needs (most labs need Docker; Windows/Active Directory labs use Vagrant with Microsoft evaluation images and about 16 GB of RAM). Only attack or scan the lab machines these scripts start, never systems you don't own or have written permission to test.
+
+## About this site
+
+This repository holds the built site only: the page, its content files and `.nojekyll`.
+
+## License
+
+MIT. See `LICENSE`.
+
+The incidents described in the cards are public cases, cited in the card. Names, emails and log data in the labs and games are made up.
