@@ -4,11 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="pitstop-mode" content="static">
-<link rel="icon" href="thumb.png">
-<meta name="description" content="A free, self-paced training app for backend, security, networking and sysadmin skills: predict-first concept cards, quizzes with spaced review, hands-on local labs, AI-off checkpoints, animated explainers and a log-hunting game. Progress stays in your browser.">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#111111">
+<meta name="description" content="A free, self-paced training app for backend, security, networking and sysadmin skills: predict-first concept cards, quizzes with spaced review, hands-on local labs, AI-off checkpoints, practice projects, narrated explainers with demos and a log-hunting game. Progress stays in your browser.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Pit stop training">
-<meta property="og:description" content="A free, self-paced training app for backend, security, networking and sysadmin skills: predict-first concept cards, quizzes with spaced review, hands-on local labs, AI-off checkpoints, animated explainers and a log-hunting game. Progress stays in your browser.">
+<meta property="og:description" content="A free, self-paced training app for backend, security, networking and sysadmin skills: predict-first concept cards, quizzes with spaced review, hands-on local labs, AI-off checkpoints, practice projects, narrated explainers with demos and a log-hunting game. Progress stays in your browser.">
 <meta property="og:image" content="https://anmol-1998.github.io/pitstop-training/thumb.png">
 <meta property="og:url" content="https://anmol-1998.github.io/pitstop-training/">
 <meta name="twitter:card" content="summary_large_image">
@@ -138,6 +141,10 @@ table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:6px 8px;
 .hist{display:flex;align-items:flex-end;gap:2px;height:64px;padding:4px;background:var(--card);border-radius:6px}.hist i{flex:1 1 0;background:var(--ink);border-radius:2px 2px 0 0;min-height:0}
 .xwarn{margin-top:10px;padding:10px 12px;border-radius:8px;background:#3b1513;color:#ffb4ab}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}.xr.in,.xlist li{animation:none}}
+.xtb{background:#000;color:#eee;margin:0 0 10px;border-radius:10px;padding:12px 14px;font:13px/1.55 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto}.xtb div{white-space:pre;min-height:1.55em;animation:xin .35s both}.xtb .cmd{color:var(--y);white-space:pre-wrap;overflow-wrap:anywhere}
+.xds .xcompare .bad{color:#eee}.xds .xcompare .bad b{color:#ff8a80}.xds .xcompare .good{color:#eee}.xds .xcompare .good b{color:var(--y)}
+.xds>*{margin-bottom:12px}.xds>*:last-child{margin-bottom:0}.xds th{color:#aaa;border-color:#333}.xds tr.r{animation:xin .4s both}.xds .xcompare>div{animation:xin .45s both}
+@media(prefers-reduced-motion:reduce){.xtb div,.xds tr.r,.xds .xcompare>div{animation:none}}
 </style>
 </head>
 <body>
@@ -145,7 +152,7 @@ table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:6px 8px;
   <div class="wrap">
     <span class="brand">Pit stop</span>
     <nav id="nav">
-      <a href="#today">Today</a><a href="#laps">Laps</a><a href="#watch">Watch</a><a href="#hunt">Log hunt</a><a href="#sim">Limiter lab</a><a href="#stories">Stories</a><a href="#plans">Plans</a>
+      <a href="#today">Today</a><a href="#laps">Laps</a><a href="#watch">Watch</a><a href="#practice">Practice</a><a href="#hunt">Log hunt</a><a href="#sim">Limiter lab</a><a href="#stories">Stories</a><a href="#plans">Plans</a>
     </nav>
     <span class="sync" id="sync">Saved on this device</span>
   </div>
@@ -218,6 +225,15 @@ table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:6px 8px;
 <script src="content/tracks/s13.js"></script>
 <script src="content/tracks/s14.js"></script>
 <script src="content/tracks/s15.js"></script>
+<script src="content/tracks/explainers-core.js"></script>
+<script src="content/tracks/explainers-sec.js"></script>
+<script src="content/tracks/explainers-net.js"></script>
+<script src="content/tracks/explainers-sys.js"></script>
+<script src="content/tracks/explainers-data.js"></script>
+<script src="content/tracks/explainers-market.js"></script>
+<script src="content/tracks/explainers-interview.js"></script>
+<script src="content/tracks/explainers-stack.js"></script>
+<script src="content/practice.js"></script>
 <script>
 {
 /* ---------------- content ---------------- */
@@ -867,7 +883,7 @@ function route(){
   const h=(location.hash||"#today").slice(1);
   document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+h.split("-")[0]||(h.startsWith("lap")||h.startsWith("card")||h.startsWith("lab")||h.startsWith("boss")||h.startsWith("placement"))&&a.getAttribute("href")==="#laps"));
   const [v,arg]=[h.split("-")[0],h.split("-").slice(1).join("-")];
-  const views={today:vToday,laps:vLaps,lap:()=>vLap(arg),card:()=>vCard(arg),lab:()=>vLab(arg),boss:()=>vBoss(arg),hunt:vHunt,sim:vSim,plans:vPlans,stories:vStories,review:vReview,watch:()=>vWatch(arg),backup:vBackup,placement:()=>vPlacement(arg)};
+  const views={today:vToday,laps:vLaps,lap:()=>vLap(arg),card:()=>vCard(arg),lab:()=>vLab(arg),boss:()=>vBoss(arg),hunt:vHunt,sim:vSim,plans:vPlans,stories:vStories,review:vReview,watch:()=>vWatch(arg),practice:vPractice,backup:vBackup,placement:()=>vPlacement(arg)};
   (views[v]||vToday)();
   window.scrollTo(0,0);
 }
@@ -1042,10 +1058,10 @@ function vReview(){
 function copyBtn(id,text){$(id)?.addEventListener("click",()=>navigator.clipboard.writeText(text).then(()=>toast("Copied")).catch(()=>toast("Copy blocked: select the text instead")))}
 
 function vLab(id){
-  const i=LAPS.findIndex(l=>l.id===id);if(i<0||!lapUnlocked(i))return vLaps();const l=LAPS[i],L=S.labs[id]||{steps:{}};
+  const X=XLAB[id],i=X?-1:LAPS.findIndex(l=>l.id===id);if(!X&&(i<0||!lapUnlocked(i)))return vLaps();const l=X||LAPS[i],L=S.labs[id]||{steps:{}};
   const all=l.lab.steps.every((_,k)=>L.steps?.[k]);
-  const prompt=`Lap ${i+1} lab "${l.lab.t}" in ${l.lab.where||"~/stationery-commerce"}. My prediction: ${L.pred||"(none yet)"}. My findings: ${L.found||"(none yet)"}. Review my work in the repo critically: challenge my interpretation and don't hand me answers I haven't attempted.`;
-  W(`<a class="crumb" href="#lap-${id}">← Lap ${i+1}</a><p class="mute" style="margin:10px 0 0">Lab · PC · ${esc(l.lab.where||"~/stationery-commerce")}</p><h1>${esc(l.lab.t)}</h1>${PAPERLY_NOTE(l.lab.where)}
+  const prompt=`${X?"Practice task":`Lap ${i+1} lab`} "${l.lab.t}" in ${l.lab.where||"~/stationery-commerce"}. My prediction: ${L.pred||"(none yet)"}. My findings: ${L.found||"(none yet)"}. Review my work in the repo critically: challenge my interpretation and don't hand me answers I haven't attempted.`;
+  W(`${X?`<a class="crumb" href="#practice">← Practice</a>`:`<a class="crumb" href="#lap-${id}">← Lap ${i+1}</a>`}<p class="mute" style="margin:10px 0 0">${X?"Practice":"Lab"} · ${X?.p==="design"?"PC or phone":"PC"} · ${esc(l.lab.where||"~/stationery-commerce")}</p><h1>${esc(l.lab.t)}</h1>${X?`<p><a class="btn" href="#watch-${X.v}">Watch the video first</a></p>`:""}${X?"":PAPERLY_NOTE(l.lab.where)}
   <div class="grid" style="grid-template-columns:minmax(0,1fr)">
    <div class="box"><h3>Predict before touching code</h3><p>${inl(l.lab.pred)}</p><textarea id="lp">${esc(L.pred||"")}</textarea></div>
    ${l.lab.setup?`<div class="box"><h3>Setup</h3>${l.lab.setupNote||""}<div class="codewrap"><button class="cp" data-i="setup">Copy</button><pre><code>${esc(l.lab.setup)}</code></pre></div></div>`:""}
@@ -1066,7 +1082,7 @@ function vLab(id){
     L.pred=$("lp").value;L.found=$("lf").value;if(!L.found.trim()){toast("Write your findings first");return}
     if(!sample){$("lmsg").textContent="Not available here. Use 'Copy prompt for Claude Code'.";return}
     $("lfb").disabled=true;$("lmsg").textContent="Claude is reading…";
-    try{const r=await sample(`You are an adversarial but supportive engineering coach. A learner did this lab on the example Go/PostgreSQL app "Paperly" (or on their own web app).
+    try{const r=await sample(`You are an adversarial but supportive engineering coach. A learner did this ${X?"practice task in their own repo":'lab on the example Go/PostgreSQL app "Paperly"'}.
 Lab: ${l.lab.t}
 Steps: ${l.lab.steps.map(stepText).join(" | ")}
 Their prediction before starting: """${L.pred}"""
@@ -1630,15 +1646,49 @@ EXPLAINERS.push({id:"use",card:"l13c2",title:"Find the bottleneck with the USE m
  {t:"Why the disk?",say:"Now ask why. Iotop shows the database writing heavily, and pg_stat_statements shows a new batch job updating every row of a big table in one transaction, every minute. The fix is in the query and the job, not in more hardware: batch the updates, run them off-peak, and add the missing index.",stage:()=>useStage([["30% busy, load 12","bad"],["9 GB available, no swap",""],["w_await 80 ms, queue 30","bad"],["40 Mb/s, 0 retransmits",""]],2,"Root cause: a batch job rewriting a large table every minute. Fix: smaller batches, off-peak schedule, an index.")},
  {t:"Your turn",say:"Your turn. In the lab you'll stress each resource on purpose, CPU, memory and disk, and learn which numbers move for each. Then you'll find the real bottleneck when you load-test your own app.",stage:()=>useStage(V0,-1),side:()=>`<h3>Your turn</h3><p>Stress each resource, learn its signature, then find your app's real bottleneck under load.</p><a class="btn" style="background:var(--y);color:#111;border-color:#111" href="#lab-l13">Open the lab</a>`}
 ]});
+/* --- explainers written as data: content/tracks/explainers-*.js (format described in explainers-core.js) --- */
+const pair=s=>{const bad=s[0]==="-",good=s[0]==="+",[a,...b]=s.slice(bad||good?1:0).split("|");return{a,b:b.join("|"),c:bad?"bad":good?"good":""}};
+const dataStage=g=>`<div class="xds">${[
+  g.f?xFlow(g.f.split(">"),g.o??-1):"",
+  g.m?`<div class="xmetrics" style="margin-top:0">${g.m.map(pair).map(x=>`<div><span class="small">${esc(x.a)}</span><b class="${x.c==="bad"?"bad":""}">${esc(x.b)}</b></div>`).join("")}</div>`:"",
+  g.v?`<div class="xcompare">${g.v.map(pair).map((x,k)=>`<div class="${x.c}" style="animation-delay:${k*.25}s"><b>${esc(x.a)}</b><br>${esc(x.b)}</div>`).join("")}</div>`:"",
+  g.t?`<div class="scroll"><table class="xtbl">${g.t.map((r,k)=>`<tr class="${k?"r":""}"${k?` style="animation-delay:${k*.15}s"`:""}>${r.split("|").map(c=>k?`<td>${esc(c)}</td>`:`<th>${esc(c)}</th>`).join("")}</tr>`).join("")}</table></div>`:"",
+  g.c?xCode(g.c):"",
+  g.d?`<div class="xtb" tabindex="0" role="region" aria-label="Demo terminal">${g.d.split("\n").map((l,k)=>`<div class="${/^(\S*(\$|>|\)#)|\w+=?#|#|D) /.test(l)&&!/^# \d/.test(l)?"cmd":""}" style="animation-delay:${Math.min(k*.3,4)}s">${esc(l)}</div>`).join("")}</div>`:"",
+  g.n?`<p class="small" style="color:#bbb">${esc(g.n)}</p>`:""
+].join("")}</div>`;
+const EX_GROUPS={core:"Shared foundation",sec:"Security",net:"Networking",sys:"Sysadmin"};
+for(const e of window.PIT_EXPL||[]){
+  const lap=e.free?null:LAP_BY_ID[CARD[e.card]?.lap];if(!e.free&&!lap)continue;
+  EXPLAINERS.push({...e,open:true,group:e.group||EX_GROUPS[lap.track],lapName:lap?.name,scenes:[...e.scenes.map(([t,say,g])=>({t,say,stage:()=>dataStage(g),meter:t.startsWith("Demo")?"Demo · example data":""})),
+    {t:"Your turn",say:e.free?"Your turn. Close this and explain the idea out loud in one minute, without notes. Then open the practice task and build it on your own machine. Compare your result with your prediction.":"Your turn. Close this and explain the idea out loud in one minute, without notes. Then open the lap, answer the card's questions, and run its lab yourself.",
+     stage:()=>{const ok=lap&&lapIdx(lap.id)>=0&&lapUnlocked(lapIdx(lap.id));return `<h3>Your turn</h3><p>${e.free?"Explain it without notes, then do the practice task.":`Explain it without notes, then do the lap: ${esc(lap.name)}.`}</p>${e.free?`<a class="btn" style="background:var(--y);color:#111;border-color:#111" href="#lab-x-${e.id}">Open the practice task</a>`:ok?`<a class="btn" style="background:var(--y);color:#111;border-color:#111" href="#card-${e.card}">Open the card</a>`:lap?`<p class="small">${lapIdx(lap.id)<0?`This lap is in the ${esc(e.group)} track. Switch track on the Laps page to open it.`:`Unlocks with Lap ${lapIdx(lap.id)+1}.`}</p>`:""}`}}]});
+}
 const EX=Object.fromEntries(EXPLAINERS.map(e=>[e.id,e]));
+/* --- practice tasks and job-market coverage: content/practice.js --- */
+const XLAB=Object.fromEntries((window.PIT_PRACTICE||[]).map(x=>["x-"+x.id,{v:x.id,p:x.p,lab:{t:x.t,where:(["design"].includes(x.p)?"":"~/")+({data:"shop-pipeline",api:"orders-api",cloud:"orders-api",java:"finance-app",ai:"your own repo",patterns:"practice",design:"paper",go:"stationery-commerce",more:"your own repo"}[x.p]),pred:x.pred,setup:x.setup||"",done:x.done,steps:x.steps.map(s=>({s:s.t,ok:s.ok}))}}]));
+const KIT=[["seed_data.py","Makes 28 days of orders, with faults planted on purpose"],["check.py","Checks the data, API and test tasks, and says what's wrong, not how to fix it"],["check_code.py","Checks the coding patterns and SQL tasks"]];
+function vPractice(){
+  const items=Object.entries(XLAB),n=k=>{const L=S.labs[k]||{};return Object.values(L.steps||{}).filter(Boolean).length};
+  const done=items.filter(([k])=>S.labs[k]?.done).length;
+  W(`<h1>Practice</h1><p class="mute">${items.length} tasks. Watch the video, write your prediction, then build it on your PC. Design tasks need only paper, so they work with just your phone. ${done} of ${items.length} complete.</p>
+  <div class="box"><h3>Practice files</h3><p class="small">Save these files in your project folder. Needs Python 3.10 or newer.</p>${KIT.map(([f,d])=>`<details class="basics" data-f="${f}"><summary>${f}</summary><p class="small">${esc(d)}${STATIC?` · <a href="content/kit/${f}" download>Download</a>`:""}</p><div class="codewrap"><button class="cp">Copy</button><pre style="max-height:320px;overflow:auto"><code>Loading…</code></pre></div></details>`).join("")}</div>
+  ${Object.entries(window.PIT_PROJECTS||{}).map(([p,[name,about]])=>`<h2 style="margin-top:28px">${esc(name)}</h2><p>${inl(about)}</p><div class="laps">${items.filter(([,x])=>x.p===p).map(([k,x])=>`<a class="lap" href="#lab-${k}"><span class="mute small">${S.labs[k]?.done?"Complete":n(k)?`${n(k)} of ${x.lab.steps.length} steps`:`${x.lab.steps.length} steps`}</span><h3>${esc(x.lab.t)}</h3><p class="small">Video: ${esc(EX[x.v]?.title||"")}</p></a>`).join("")}</div>`).join("")}
+  <h2 style="margin-top:32px">Does this match the job market?</h2><p>Checked on 28 December 2026. The bars show the share of 266 employers in India with open backend jobs that name each skill (posts from 12 to 21 October 2026).</p>
+  <div class="box">${(window.PIT_MARKET||[]).map(([k,v,where,vid])=>`<div style="padding:10px 0;border-top:1px solid var(--soft)"><div class="row" style="justify-content:space-between"><b>${esc(k)}</b><span>${v}%</span></div><div class="bar" style="margin:4px 0"><i style="width:${v}%"></i></div><p class="small" style="margin:0">${vid&&EX[vid]?`<a href="#watch-${vid}">${esc(where)}</a>`:esc(where)}</p></div>`).join("")}
+  <p class="small mute" style="margin-top:12px">Source: <a href="https://dev.to/kevinhall/backend-skills-employers-ask-for-aws-and-kubernetes-beat-go-and-rust-4gk9" target="_blank" rel="noopener">Backend skills employers ask for</a>. One snapshot, so check it again every three months. Go is counted too low there.</p></div>`);
+  app().querySelectorAll("details[data-f]").forEach(d=>{let text="";d.addEventListener("toggle",()=>{if(!d.open||text)return;fetch("content/kit/"+d.dataset.f).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{text=t;d.querySelector("code").textContent=t}).catch(()=>{d.querySelector("code").textContent=STATIC?"Can't show it here. Use the Download link above.":"Couldn't load this file. Close it and open it again."})});
+    d.querySelector(".cp").addEventListener("click",()=>{if(!text)return;navigator.clipboard.writeText(text).then(()=>toast("Copied")).catch(()=>toast("Copy blocked: select the text instead"))})});
+}
+const exMin=e=>Math.max(1,Math.round(e.scenes.reduce((n,s)=>n+s.say.split(" ").length,0)/140));
 let XP={id:null,i:0,playing:false,timer:null,shown:new Set()};
 function xStop(){XP.playing=false;clearTimeout(XP.timer);try{tts&&tts.stop()}catch(e){}}
 function vWatch(arg){
   xStop();
-  const xli=x=>lapIdx(CARD[x.card]?.lap),inTrack=EXPLAINERS.filter(x=>xli(x)>=0);
-  let e=EX[arg];if(e&&(xli(e)<0||!lapUnlocked(xli(e))))e=null;
-  if(!e){W(`<h1>Watch</h1><p class="mute">Narrated, animated explainers. Press play and listen, or step through at your own pace. The captions are always on screen.</p>${inTrack.length?"":`<p>No narrated explainers in the ${esc(TRACKS[S.track].name)} track yet. Each card's Watch and read links still work.</p>`}<div class="laps">${inTrack.map(x=>!lapUnlocked(xli(x))?`<div class="lap locked"><span class="mute small">Lap ${xli(x)+1} · locked</span><h3>${esc(x.title)}</h3><p class="small">Unlocks with Lap ${xli(x)+1}</p></div>`:`<a class="lap" href="#watch-${x.id}"><span class="mute small">Lap ${xli(x)+1} · ${x.scenes.length} scenes · ~3 min</span><h3>${esc(x.title)}</h3><p class="small">${S.watched?.[x.id]?"Watched":"New"}</p></a>`).join("")}</div>`);return}
-  const c=CARD[e.card];
+  const xli=x=>lapIdx(CARD[x.card]?.lap),inTrack=EXPLAINERS.filter(x=>!x.open&&xli(x)>=0),groups=[...new Set(EXPLAINERS.filter(x=>x.open).map(x=>x.group))];
+  let e=EX[arg];if(e&&!e.open&&(xli(e)<0||!lapUnlocked(xli(e))))e=null;
+  if(!e){W(`<h1>Watch</h1><p class="mute">Narrated, animated explainers. Press play and listen, or step through at your own pace. The captions are always on screen.</p><div class="row" id="xjump" style="margin:12px 0">${groups.map((g,k)=>`<button data-g="${k}">${esc(g)}</button>`).join("")}</div><h2 style="margin-top:20px">Your track: ${esc(TRACKS[S.track].name)}</h2><div class="laps">${inTrack.map(x=>!lapUnlocked(xli(x))?`<div class="lap locked"><span class="mute small">Lap ${xli(x)+1} · locked</span><h3>${esc(x.title)}</h3><p class="small">Unlocks with Lap ${xli(x)+1}</p></div>`:`<a class="lap" href="#watch-${x.id}"><span class="mute small">Lap ${xli(x)+1} · ${x.scenes.length} scenes · ~${exMin(x)} min</span><h3>${esc(x.title)}</h3><p class="small">${S.watched?.[x.id]?"Watched":"New"}</p></a>`).join("")}</div>${groups.map((g,k)=>`<h2 id="xg${k}" style="margin-top:28px;scroll-margin-top:80px">${esc(g)}</h2><div class="laps">${EXPLAINERS.filter(x=>x.open&&x.group===g).map(x=>`<a class="lap" href="#watch-${x.id}"><span class="mute small">${x.lapName?esc(x.lapName)+" · ":""}~${exMin(x)} min, with demo</span><h3>${esc(x.title)}</h3><p class="small">${S.watched?.[x.id]?"Watched":"New"}</p></a>`).join("")}</div>`).join("")}`);$("xjump").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>$("xg"+b.dataset.g).scrollIntoView()));return}
+  const c=e.free?{pred:e.pred}:CARD[e.card];
   if(!S.pred[e.card]){W(`<a class="crumb" href="#watch">← Watch</a><h1 style="margin-top:10px">${esc(e.title)}</h1><div class="box"><h3>Predict first</h3><p>${esc(c.pred)}</p><textarea id="xp"></textarea><div class="row" style="margin-top:8px"><button class="go" id="xpb">Lock in and watch</button></div></div>`);
     $("xpb").addEventListener("click",()=>{const v=$("xp").value.trim();if(v.length<3){toast("Write any guess");return}S.pred[e.card]=v;gain(5,"prediction");vWatch(arg)});return}
   XP.id=arg;XP.i=0;XP.done=false;XP.seen=new Set();XP.shown=new Set();
@@ -1677,7 +1727,17 @@ function xScene(i,speak){
   if(tts){tts.speak(sc.say).then(next).catch(err=>{if(XP.i!==i||XP.id!==e.id)return;if(err&&err.code==="viewer_stopped"){xStop();$("xplay").textContent="Play"}else if(XP.playing&&XP.i===i)timed()})}else timed();
 }
 
+/* Outside Claude the browser's own voice reads the explainers. A stopped reading never settles, so an old scene can't move the new one on. */
+function webVoice(){
+  const sy=window.speechSynthesis;if(!sy||!window.SpeechSynthesisUtterance)return;let run=0;
+  tts={stop(){run++;sy.cancel()},speak(text){const me=++run;sy.cancel();const parts=(String(text).match(/[^.!?]+[.!?]*\s*/g)||[String(text)]);
+    return new Promise((ok,no)=>{const next=k=>{if(me!==run)return;if(k>=parts.length)return ok();const u=new SpeechSynthesisUtterance(parts[k]);u.lang="en";u.rate=1;let done=false;
+      const limit=setTimeout(()=>{if(!done&&me===run&&!sy.speaking){done=true;no(new Error("no voice"))}},4000);
+      u.onend=()=>{if(done)return;done=true;clearTimeout(limit);next(k+1)};u.onerror=e=>{if(done)return;done=true;clearTimeout(limit);if(me===run)no(e)};sy.speak(u)};next(0)})}};
+}
 /* ---------------- boot ---------------- */
+if(STATIC)webVoice();
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 route();
 (async()=>{
   if(STATIC){setSync("Saved on this device · use Backup to move devices");return}

@@ -9,7 +9,13 @@ Open it: https://anmol-1998.github.io/pitstop-training/
 - **Four tracks** on a shared foundation: Backend, Security (towards SOC analyst tier 1), Networking (towards network/NOC engineer) and Sysadmin (towards junior system administrator). An optional 10-question placement quiz suggests the fresher path or the fast lane.
 - **Laps** of four concept cards each. Every card asks you to predict first, then teaches why it matters (a real, public incident), how it works, runnable code, how it breaks, what production teams do, and a build task. Three scenario questions per card come back on a spaced-review schedule.
 - **Labs** you run on your own machine, an **AI-off checkpoint** per lap, and an "at work" task with an interview-story box.
-- **Animated explainers**, a **log-hunting game** with a Kibana-style query bar on synthetic logs, and a rate-limiter simulator.
+- **119 narrated explainers with demos**: one for every lap, plus data engineering, Python, Java, cloud, system design, coding patterns, SQL and Go. Your browser's own voice reads them, and the captions are always on screen.
+- **54 practice tasks** with steps, a "done when" for each, and scripts that check your work (`content/kit/`).
+- A **log-hunting game** with a Kibana-style query bar on synthetic logs, and a rate-limiter simulator.
+
+## On your phone, and offline
+
+Open the site once, then choose **Add to Home screen** in the browser menu. It opens like an app, and what you've loaded also works without a connection. Practice tasks that need code are for a computer; system design needs only paper.
 
 ## Your progress
 
@@ -34,7 +40,7 @@ Read the lap folder's `README.md` for what it needs (most labs need Docker; Wind
 
 ## About this site
 
-This repository holds the built site only: the page, its content files and `.nojekyll`.
+This repository holds the built site only: the page, its content files, the practice scripts and `.nojekyll`.
 
 ## License
 
