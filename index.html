@@ -152,7 +152,7 @@ table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:6px 8px;
   <div class="wrap">
     <span class="brand">Pit stop</span>
     <nav id="nav">
-      <a href="#today">Today</a><a href="#laps">Laps</a><a href="#watch">Watch</a><a href="#practice">Practice</a><a href="#hunt">Log hunt</a><a href="#sim">Limiter lab</a><a href="#stories">Stories</a><a href="#plans">Plans</a>
+      <a href="#today">Today</a><a href="#laps">Laps</a><a href="#watch">Watch</a><a href="#practice">Practice</a><a href="#hunt">Log hunt</a><a href="#sim">Limiter lab</a><a href="#stories">Stories</a><a href="#plans">Plans</a><a href="gpt-quest/">GPT quest</a>
     </nav>
     <span class="sync" id="sync">Saved on this device</span>
   </div>
@@ -234,6 +234,7 @@ table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:6px 8px;
 <script src="content/tracks/explainers-interview.js"></script>
 <script src="content/tracks/explainers-stack.js"></script>
 <script src="content/practice.js"></script>
+<script src="content/voice/times.js"></script>
 <script>
 {
 /* ---------------- content ---------------- */
@@ -1682,25 +1683,49 @@ function vPractice(){
 }
 const exMin=e=>Math.max(1,Math.round(e.scenes.reduce((n,s)=>n+s.say.split(" ").length,0)/140));
 let XP={id:null,i:0,playing:false,timer:null,shown:new Set()};
-function xStop(){XP.playing=false;clearTimeout(XP.timer);try{tts&&tts.stop()}catch(e){}}
+/* --- recorded narrator: one mp3 per lesson in content/voice, scene times in content/voice/times.js. A lesson whose words changed since the recording falls back to the spoken voice. --- */
+const VOX={a:null,src:"",url:{},run:0,tick:null},RATES=[1,1.25,1.5,0.85];
+let RATE=1;try{const r=+localStorage.getItem("pitstop-rate");if(RATES.includes(r))RATE=r}catch(e){}
+function voxTimes(e){const v=window.PIT_VOICE?.[e.id];if(!v||v.t.length!==e.scenes.length)return null;if(e.vox===undefined){let h=0;const t=e.scenes.map(s=>s.say).join("|");for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;e.vox=h===v.h}return e.vox?v.t:null}
+const voxPath=id=>"content/voice/"+id+".mp3";
+function voxLoad(e){if(!voxTimes(e)||VOX.url[e.id]||location.protocol==="file:")return;fetch(voxPath(e.id)).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{VOX.url[e.id]=URL.createObjectURL(new Blob([b],{type:"audio/mpeg"}))}).catch(()=>{})}
+function voxStop(){VOX.run++;clearInterval(VOX.tick);try{VOX.a&&VOX.a.pause()}catch(e){}}
+/* Plays one scene. When the last scene ran straight into this one the sound just carries on, so the voice doesn't stutter. */
+function voxPlay(e,i,direct){
+  const [from,to]=voxTimes(e)[i],a=VOX.a||(VOX.a=new Audio()),me=++VOX.run,src=(!direct&&VOX.url[e.id])||voxPath(e.id);clearInterval(VOX.tick);
+  return new Promise((ok,no)=>{
+    let on=false,stuck=0,last=-1;
+    const end=f=>{clearInterval(VOX.tick);a.ontimeupdate=a.onerror=a.onended=a.onloadedmetadata=null;f()};
+    const fail=x=>{if(me!==VOX.run)return;end(()=>src.startsWith("blob:")?voxPlay(e,i,true).then(ok,no):no(x))};
+    const look=()=>{if(me!==VOX.run||!on)return;if(a.currentTime>=to)end(ok);else if(a.currentTime===last){if(++stuck>250)fail(new Error("stuck"))}else{stuck=0;last=a.currentTime}};
+    const seek=()=>{if(me!==VOX.run)return;a.playbackRate=RATE;if(a.currentTime<from-1||a.currentTime>from+.4||a.paused)a.currentTime=Math.max(0,from-.05);on=true};
+    a.onerror=()=>fail(a.error||new Error("audio"));a.onended=()=>{if(me===VOX.run)end(ok)};a.ontimeupdate=look;VOX.tick=setInterval(look,60);
+    if(VOX.src.split("|")[0]!==e.id||a.error||(direct&&VOX.src!==e.id+"|"+src)){a.src=src;VOX.src=e.id+"|"+src;a.preload="auto"}
+    if(a.readyState>=1)seek();else a.onloadedmetadata=seek;
+    if(a.paused||!on){const p=a.play();p&&p.catch(x=>{if(x?.name!=="AbortError")fail(x)})}
+    if("mediaSession" in navigator&&window.MediaMetadata)try{navigator.mediaSession.metadata=new MediaMetadata({title:e.title,artist:"Pit stop"});navigator.mediaSession.setActionHandler("pause",()=>$("xplay")&&XP.playing&&$("xplay").click());navigator.mediaSession.setActionHandler("play",()=>$("xplay")&&!XP.playing&&$("xplay").click())}catch(x){}
+  });
+}
+function xStop(){XP.playing=false;clearTimeout(XP.timer);voxStop();try{tts&&tts.stop()}catch(e){}}
 function vWatch(arg){
   xStop();
   const xli=x=>lapIdx(CARD[x.card]?.lap),inTrack=EXPLAINERS.filter(x=>!x.open&&xli(x)>=0),groups=[...new Set(EXPLAINERS.filter(x=>x.open).map(x=>x.group))];
   let e=EX[arg];if(e&&!e.open&&(xli(e)<0||!lapUnlocked(xli(e))))e=null;
-  if(!e){W(`<h1>Watch</h1><p class="mute">Narrated, animated explainers. Press play and listen, or step through at your own pace. The captions are always on screen.</p><div class="row" id="xjump" style="margin:12px 0">${groups.map((g,k)=>`<button data-g="${k}">${esc(g)}</button>`).join("")}</div><h2 style="margin-top:20px">Your track: ${esc(TRACKS[S.track].name)}</h2><div class="laps">${inTrack.map(x=>!lapUnlocked(xli(x))?`<div class="lap locked"><span class="mute small">Lap ${xli(x)+1} · locked</span><h3>${esc(x.title)}</h3><p class="small">Unlocks with Lap ${xli(x)+1}</p></div>`:`<a class="lap" href="#watch-${x.id}"><span class="mute small">Lap ${xli(x)+1} · ${x.scenes.length} scenes · ~${exMin(x)} min</span><h3>${esc(x.title)}</h3><p class="small">${S.watched?.[x.id]?"Watched":"New"}</p></a>`).join("")}</div>${groups.map((g,k)=>`<h2 id="xg${k}" style="margin-top:28px;scroll-margin-top:80px">${esc(g)}</h2><div class="laps">${EXPLAINERS.filter(x=>x.open&&x.group===g).map(x=>`<a class="lap" href="#watch-${x.id}"><span class="mute small">${x.lapName?esc(x.lapName)+" · ":""}~${exMin(x)} min, with demo</span><h3>${esc(x.title)}</h3><p class="small">${S.watched?.[x.id]?"Watched":"New"}</p></a>`).join("")}</div>`).join("")}`);$("xjump").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>$("xg"+b.dataset.g).scrollIntoView()));return}
+  if(!e){W(`<h1>Watch</h1><p class="mute">Narrated, animated explainers. Press play and listen, or step through at your own pace. The captions are always on screen. For AI, <a href="gpt-quest/">GPT quest</a> has 45 more videos.</p><div class="row" id="xjump" style="margin:12px 0">${groups.map((g,k)=>`<button data-g="${k}">${esc(g)}</button>`).join("")}</div><h2 style="margin-top:20px">Your track: ${esc(TRACKS[S.track].name)}</h2><div class="laps">${inTrack.map(x=>!lapUnlocked(xli(x))?`<div class="lap locked"><span class="mute small">Lap ${xli(x)+1} · locked</span><h3>${esc(x.title)}</h3><p class="small">Unlocks with Lap ${xli(x)+1}</p></div>`:`<a class="lap" href="#watch-${x.id}"><span class="mute small">Lap ${xli(x)+1} · ${x.scenes.length} scenes · ~${exMin(x)} min</span><h3>${esc(x.title)}</h3><p class="small">${S.watched?.[x.id]?"Watched":"New"}</p></a>`).join("")}</div>${groups.map((g,k)=>`<h2 id="xg${k}" style="margin-top:28px;scroll-margin-top:80px">${esc(g)}</h2><div class="laps">${EXPLAINERS.filter(x=>x.open&&x.group===g).map(x=>`<a class="lap" href="#watch-${x.id}"><span class="mute small">${x.lapName?esc(x.lapName)+" · ":""}~${exMin(x)} min, with demo</span><h3>${esc(x.title)}</h3><p class="small">${S.watched?.[x.id]?"Watched":"New"}</p></a>`).join("")}</div>`).join("")}`);$("xjump").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>$("xg"+b.dataset.g).scrollIntoView()));return}
   const c=e.free?{pred:e.pred}:CARD[e.card];
   if(!S.pred[e.card]){W(`<a class="crumb" href="#watch">← Watch</a><h1 style="margin-top:10px">${esc(e.title)}</h1><div class="box"><h3>Predict first</h3><p>${esc(c.pred)}</p><textarea id="xp"></textarea><div class="row" style="margin-top:8px"><button class="go" id="xpb">Lock in and watch</button></div></div>`);
     $("xpb").addEventListener("click",()=>{const v=$("xp").value.trim();if(v.length<3){toast("Write any guess");return}S.pred[e.card]=v;gain(5,"prediction");vWatch(arg)});return}
-  XP.id=arg;XP.i=0;XP.done=false;XP.seen=new Set();XP.shown=new Set();
+  voxLoad(e);XP.id=arg;XP.i=0;XP.done=false;XP.seen=new Set();XP.shown=new Set();
   W(`<a class="crumb" href="#watch">← Watch</a><h1 style="margin-top:10px">${esc(e.title)}</h1>
   <div class="xplayer">
    <div class="xhead"><b id="xt"></b><span id="xm" class="pill"></span></div>
    <div class="xbody"><div class="scroll xlogw"><div class="xlog" id="xlog"></div></div><div class="xside" id="xside"></div></div>
    <p class="xcap" id="xcap" aria-live="polite"></p>
-   <div class="row xctl"><button id="xprev" aria-label="Previous scene">◀</button><button class="go" id="xplay">Play</button><button id="xnext" aria-label="Next scene">▶</button><div class="xdots" id="xdots">${e.scenes.map((_,k)=>`<button data-k="${k}" aria-label="Scene ${k+1}"></button>`).join("")}</div></div>
+   <div class="row xctl"><button id="xprev" aria-label="Previous scene">◀</button><button class="go" id="xplay">Play</button><button id="xnext" aria-label="Next scene">▶</button>${voxTimes(e)?`<button id="xrate" aria-label="Voice speed">${RATE}×</button>`:""}<div class="xdots" id="xdots">${e.scenes.map((_,k)=>`<button data-k="${k}" aria-label="Scene ${k+1}"></button>`).join("")}</div></div>
   </div>
   <p class="small mute" style="margin-top:10px">Your guess: “${esc(S.pred[e.card])}”. How close were you? Synthetic data.</p>`);
   $("xplay").addEventListener("click",()=>{if(XP.playing){xStop();$("xplay").textContent="Play"}else{XP.playing=true;$("xplay").textContent="Pause";if(XP.done){XP.i=0;XP.done=false}xScene(XP.i,true)}});
+  $("xrate")?.addEventListener("click",()=>{RATE=RATES[(RATES.indexOf(RATE)+1)%RATES.length];$("xrate").textContent=RATE+"×";if(VOX.a)VOX.a.playbackRate=RATE;try{localStorage.setItem("pitstop-rate",RATE)}catch(x){}});
   $("xprev").addEventListener("click",()=>{XP.done=false;const p=XP.playing;xStop();XP.playing=p;xScene(Math.max(0,XP.i-1),p)});
   $("xnext").addEventListener("click",()=>{XP.done=false;const p=XP.playing;xStop();XP.playing=p;xScene(Math.min(e.scenes.length-1,XP.i+1),p)});
   $("xdots").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{XP.done=false;const p=XP.playing;xStop();XP.playing=p;xScene(+b.dataset.k,p)}));
@@ -1722,16 +1747,18 @@ function xScene(i,speak){
   $("xdots").querySelectorAll("button").forEach((b,k)=>b.classList.toggle("on",k===i));
   XP.seen.add(i);if(XP.seen.size===e.scenes.length){if(!S.watched?.[e.id]){S.watched={...(S.watched||{}),[e.id]:true};gain(15,"explainer: "+e.title)}}
   if(!speak||!XP.playing)return;
-  const next=()=>{if(!XP.playing||XP.id!==e.id||XP.i!==i)return;if(i<e.scenes.length-1)XP.timer=setTimeout(()=>xScene(i+1,true),700);else{XP.playing=false;XP.done=true;$("xplay").textContent="Replay"}};
+  const next=now=>{if(!XP.playing||XP.id!==e.id||XP.i!==i)return;if(i<e.scenes.length-1){if(now===true)xScene(i+1,true);else XP.timer=setTimeout(()=>xScene(i+1,true),700)}else{if(now===true)voxStop();XP.playing=false;XP.done=true;$("xplay").textContent="Replay"}};
   const timed=()=>{XP.timer=setTimeout(next,Math.max(4500,sc.say.split(" ").length*360))};
-  if(tts){tts.speak(sc.say).then(next).catch(err=>{if(XP.i!==i||XP.id!==e.id)return;if(err&&err.code==="viewer_stopped"){xStop();$("xplay").textContent="Play"}else if(XP.playing&&XP.i===i)timed()})}else timed();
+  const spoken=()=>{if(!XP.playing||XP.id!==e.id||XP.i!==i)return;if(tts){tts.speak(sc.say).then(()=>next()).catch(err=>{if(XP.i!==i||XP.id!==e.id)return;if(err&&err.code==="viewer_stopped"){xStop();$("xplay").textContent="Play"}else if(XP.playing&&XP.i===i)timed()})}else timed()};
+  if(voxTimes(e))voxPlay(e,i).then(()=>next(true)).catch(spoken);else spoken();
 }
 
 /* Outside Claude the browser's own voice reads the explainers. A stopped reading never settles, so an old scene can't move the new one on. */
 function webVoice(){
   const sy=window.speechSynthesis;if(!sy||!window.SpeechSynthesisUtterance)return;let run=0;
+  const MEN=["Google UK English Male","Microsoft Ryan","Microsoft Guy","Microsoft Prabhat","Microsoft David","Microsoft Ravi","Daniel","Aaron","Arthur","Rishi","Alex","Fred"],deep=()=>{const vs=sy.getVoices().filter(v=>/^en/i.test(v.lang));for(const m of MEN){const v=vs.find(v=>v.name.startsWith(m));if(v)return v}return vs.find(v=>/\bmale\b/i.test(v.name))};try{sy.getVoices()}catch(e){}
   tts={stop(){run++;sy.cancel()},speak(text){const me=++run;sy.cancel();const parts=(String(text).match(/[^.!?]+[.!?]*\s*/g)||[String(text)]);
-    return new Promise((ok,no)=>{const next=k=>{if(me!==run)return;if(k>=parts.length)return ok();const u=new SpeechSynthesisUtterance(parts[k]);u.lang="en";u.rate=1;let done=false;
+    return new Promise((ok,no)=>{const next=k=>{if(me!==run)return;if(k>=parts.length)return ok();const u=new SpeechSynthesisUtterance(parts[k]);u.lang="en";u.rate=.95;const v=deep();if(v){u.voice=v;u.lang=v.lang}u.pitch=.8;let done=false;
       const limit=setTimeout(()=>{if(!done&&me===run&&!sy.speaking){done=true;no(new Error("no voice"))}},4000);
       u.onend=()=>{if(done)return;done=true;clearTimeout(limit);next(k+1)};u.onerror=e=>{if(done)return;done=true;clearTimeout(limit);if(me===run)no(e)};sy.speak(u)};next(0)})}};
 }
