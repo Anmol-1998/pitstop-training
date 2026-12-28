@@ -145,6 +145,16 @@ table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:6px 8px;
 .xds .xcompare .bad{color:#eee}.xds .xcompare .bad b{color:#ff8a80}.xds .xcompare .good{color:#eee}.xds .xcompare .good b{color:var(--y)}
 .xds>*{margin-bottom:12px}.xds>*:last-child{margin-bottom:0}.xds th{color:#aaa;border-color:#333}.xds tr.r{animation:xin .4s both}.xds .xcompare>div{animation:xin .45s both}
 @media(prefers-reduced-motion:reduce){.xtb div,.xds tr.r,.xds .xcompare>div{animation:none}}
+.lsv svg{width:100%;height:auto;display:block;font-family:inherit;user-select:none;-webkit-user-select:none}.lsv .mo{font-family:ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace}
+.lsv .ls{opacity:0;transition:opacity .5s}.lsv .ls.on{opacity:1}.lsv .le{transition:transform .8s ease-in-out,opacity .5s}
+.lsv .lit rect,.lsv .lit circle{fill:var(--hi);fill-opacity:.3;stroke:var(--hi);stroke-width:3.4;transition:fill .4s,stroke .4s}
+.lsv .dr{stroke-dasharray:var(--n) 2000;stroke-dashoffset:var(--n)}.lsv .on .dr{stroke-dashoffset:0;transition:stroke-dashoffset 1s ease-out}
+.lsv .gr{transform-box:fill-box;transform-origin:left;transform:scaleX(0)}.lsv .on .gr{transform:none;transition:transform .9s ease-out}
+.lbox{background:#121214;color:#eee;border-radius:14px;overflow:hidden;padding-bottom:12px}.lbox .xctl{padding:0 14px}.lsv{max-width:900px;margin:0 auto}
+.lcap{padding:4px 16px 0;margin:0 auto 8px;max-width:760px;text-align:center;font-size:18px;line-height:1.45;min-height:5.6em}.lbar{height:4px;background:#333;margin:0 0 6px}.lbar i{display:block;height:100%;width:0;background:var(--y)}
+.lhead{display:flex;justify-content:space-between;gap:10px;padding:10px 14px 0;font-size:14px;color:#aaa}.lbox:fullscreen{display:flex;flex-direction:column;justify-content:center;border-radius:0}.lbox:fullscreen .lsv{width:min(100vw,calc(62vh*1.6));max-width:none}
+.lq summary{cursor:pointer;font-weight:600;padding:8px 0}
+@media(prefers-reduced-motion:reduce){.lsv *{transition:none!important}}
 </style>
 </head>
 <body>
@@ -152,7 +162,7 @@ table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:6px 8px;
   <div class="wrap">
     <span class="brand">Pit stop</span>
     <nav id="nav">
-      <a href="#today">Today</a><a href="#laps">Laps</a><a href="#watch">Watch</a><a href="#practice">Practice</a><a href="#hunt">Log hunt</a><a href="#sim">Limiter lab</a><a href="#stories">Stories</a><a href="#plans">Plans</a><a href="gpt-quest/">GPT quest</a>
+      <a href="#today">Today</a><a href="#laps">Laps</a><a href="#lecture">Lectures</a><a href="#watch">Watch</a><a href="#practice">Practice</a><a href="#hunt">Log hunt</a><a href="#sim">Limiter lab</a><a href="#stories">Stories</a><a href="#plans">Plans</a><a href="gpt-quest/">GPT quest</a>
     </nav>
     <span class="sync" id="sync">Saved on this device</span>
   </div>
@@ -234,6 +244,12 @@ table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:6px 8px;
 <script src="content/tracks/explainers-interview.js"></script>
 <script src="content/tracks/explainers-stack.js"></script>
 <script src="content/practice.js"></script>
+<script src="content/voice/script.js"></script>
+<script src="content/lectures/draw.js"></script>
+<script src="content/lectures/l1.js"></script>
+<script src="content/lectures/l2.js"></script>
+<script src="content/lectures/l3.js"></script>
+<script src="content/lectures/l4.js"></script>
 <script src="content/voice/times.js"></script>
 <script>
 {
@@ -884,7 +900,7 @@ function route(){
   const h=(location.hash||"#today").slice(1);
   document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+h.split("-")[0]||(h.startsWith("lap")||h.startsWith("card")||h.startsWith("lab")||h.startsWith("boss")||h.startsWith("placement"))&&a.getAttribute("href")==="#laps"));
   const [v,arg]=[h.split("-")[0],h.split("-").slice(1).join("-")];
-  const views={today:vToday,laps:vLaps,lap:()=>vLap(arg),card:()=>vCard(arg),lab:()=>vLab(arg),boss:()=>vBoss(arg),hunt:vHunt,sim:vSim,plans:vPlans,stories:vStories,review:vReview,watch:()=>vWatch(arg),practice:vPractice,backup:vBackup,placement:()=>vPlacement(arg)};
+  const views={today:vToday,laps:vLaps,lap:()=>vLap(arg),card:()=>vCard(arg),lab:()=>vLab(arg),boss:()=>vBoss(arg),hunt:vHunt,sim:vSim,plans:vPlans,stories:vStories,review:vReview,watch:()=>vWatch(arg),lecture:()=>vLecture(arg),practice:vPractice,backup:vBackup,placement:()=>vPlacement(arg)};
   (views[v]||vToday)();
   window.scrollTo(0,0);
 }
@@ -1665,6 +1681,8 @@ for(const e of window.PIT_EXPL||[]){
     {t:"Your turn",say:e.free?"Your turn. Close this and explain the idea out loud in one minute, without notes. Then open the practice task and build it on your own machine. Compare your result with your prediction.":"Your turn. Close this and explain the idea out loud in one minute, without notes. Then open the lap, answer the card's questions, and run its lab yourself.",
      stage:()=>{const ok=lap&&lapIdx(lap.id)>=0&&lapUnlocked(lapIdx(lap.id));return `<h3>Your turn</h3><p>${e.free?"Explain it without notes, then do the practice task.":`Explain it without notes, then do the lap: ${esc(lap.name)}.`}</p>${e.free?`<a class="btn" style="background:var(--y);color:#111;border-color:#111" href="#lab-x-${e.id}">Open the practice task</a>`:ok?`<a class="btn" style="background:var(--y);color:#111;border-color:#111" href="#card-${e.card}">Open the card</a>`:lap?`<p class="small">${lapIdx(lap.id)<0?`This lap is in the ${esc(e.group)} track. Switch track on the Laps page to open it.`:`Unlocks with Lap ${lapIdx(lap.id)+1}.`}</p>`:""}`}}]});
 }
+/* the words of each lesson, rewritten for the voice */
+for(const e of EXPLAINERS){const v=window.PIT_SAY?.[e.id];if(v&&v.length===e.scenes.length)e.scenes.forEach((s,i)=>s.say=v[i])}
 const EX=Object.fromEntries(EXPLAINERS.map(e=>[e.id,e]));
 /* --- practice tasks and job-market coverage: content/practice.js --- */
 const XLAB=Object.fromEntries((window.PIT_PRACTICE||[]).map(x=>["x-"+x.id,{v:x.id,p:x.p,lab:{t:x.t,where:(["design"].includes(x.p)?"":"~/")+({data:"shop-pipeline",api:"orders-api",cloud:"orders-api",java:"finance-app",ai:"your own repo",patterns:"practice",design:"paper",go:"stationery-commerce",more:"your own repo"}[x.p]),pred:x.pred,setup:x.setup||"",done:x.done,steps:x.steps.map(s=>({s:s.t,ok:s.ok}))}}]));
@@ -1706,12 +1724,12 @@ function voxPlay(e,i,direct){
     if("mediaSession" in navigator&&window.MediaMetadata)try{navigator.mediaSession.metadata=new MediaMetadata({title:e.title,artist:"Pit stop"});navigator.mediaSession.setActionHandler("pause",()=>$("xplay")&&XP.playing&&$("xplay").click());navigator.mediaSession.setActionHandler("play",()=>$("xplay")&&!XP.playing&&$("xplay").click())}catch(x){}
   });
 }
-function xStop(){XP.playing=false;clearTimeout(XP.timer);voxStop();try{tts&&tts.stop()}catch(e){}}
+function xStop(){XP.playing=false;clearTimeout(XP.timer);clearInterval(LT);voxStop();try{tts&&tts.stop()}catch(e){}}
 function vWatch(arg){
   xStop();
   const xli=x=>lapIdx(CARD[x.card]?.lap),inTrack=EXPLAINERS.filter(x=>!x.open&&xli(x)>=0),groups=[...new Set(EXPLAINERS.filter(x=>x.open).map(x=>x.group))];
   let e=EX[arg];if(e&&!e.open&&(xli(e)<0||!lapUnlocked(xli(e))))e=null;
-  if(!e){W(`<h1>Watch</h1><p class="mute">Narrated, animated explainers. Press play and listen, or step through at your own pace. The captions are always on screen. For AI, <a href="gpt-quest/">GPT quest</a> has 45 more videos.</p><div class="row" id="xjump" style="margin:12px 0">${groups.map((g,k)=>`<button data-g="${k}">${esc(g)}</button>`).join("")}</div><h2 style="margin-top:20px">Your track: ${esc(TRACKS[S.track].name)}</h2><div class="laps">${inTrack.map(x=>!lapUnlocked(xli(x))?`<div class="lap locked"><span class="mute small">Lap ${xli(x)+1} · locked</span><h3>${esc(x.title)}</h3><p class="small">Unlocks with Lap ${xli(x)+1}</p></div>`:`<a class="lap" href="#watch-${x.id}"><span class="mute small">Lap ${xli(x)+1} · ${x.scenes.length} scenes · ~${exMin(x)} min</span><h3>${esc(x.title)}</h3><p class="small">${S.watched?.[x.id]?"Watched":"New"}</p></a>`).join("")}</div>${groups.map((g,k)=>`<h2 id="xg${k}" style="margin-top:28px;scroll-margin-top:80px">${esc(g)}</h2><div class="laps">${EXPLAINERS.filter(x=>x.open&&x.group===g).map(x=>`<a class="lap" href="#watch-${x.id}"><span class="mute small">${x.lapName?esc(x.lapName)+" · ":""}~${exMin(x)} min, with demo</span><h3>${esc(x.title)}</h3><p class="small">${S.watched?.[x.id]?"Watched":"New"}</p></a>`).join("")}</div>`).join("")}`);$("xjump").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>$("xg"+b.dataset.g).scrollIntoView()));return}
+  if(!e){W(`<h1>Watch</h1><p class="mute">Short explainers with a demo, for the cards and projects. New to a topic? Start with the <a href="#lecture">lectures</a>. Press play and listen, or step through at your own pace. The captions are always on screen. For AI, <a href="gpt-quest/">GPT quest</a> has 45 more videos.</p><div class="row" id="xjump" style="margin:12px 0">${groups.map((g,k)=>`<button data-g="${k}">${esc(g)}</button>`).join("")}</div><h2 style="margin-top:20px">Your track: ${esc(TRACKS[S.track].name)}</h2><div class="laps">${inTrack.map(x=>!lapUnlocked(xli(x))?`<div class="lap locked"><span class="mute small">Lap ${xli(x)+1} · locked</span><h3>${esc(x.title)}</h3><p class="small">Unlocks with Lap ${xli(x)+1}</p></div>`:`<a class="lap" href="#watch-${x.id}"><span class="mute small">Lap ${xli(x)+1} · ${x.scenes.length} scenes · ~${exMin(x)} min</span><h3>${esc(x.title)}</h3><p class="small">${S.watched?.[x.id]?"Watched":"New"}</p></a>`).join("")}</div>${groups.map((g,k)=>`<h2 id="xg${k}" style="margin-top:28px;scroll-margin-top:80px">${esc(g)}</h2><div class="laps">${EXPLAINERS.filter(x=>x.open&&x.group===g).map(x=>`<a class="lap" href="#watch-${x.id}"><span class="mute small">${x.lapName?esc(x.lapName)+" · ":""}~${exMin(x)} min, with demo</span><h3>${esc(x.title)}</h3><p class="small">${S.watched?.[x.id]?"Watched":"New"}</p></a>`).join("")}</div>`).join("")}`);$("xjump").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>$("xg"+b.dataset.g).scrollIntoView()));return}
   const c=e.free?{pred:e.pred}:CARD[e.card];
   if(!S.pred[e.card]){W(`<a class="crumb" href="#watch">← Watch</a><h1 style="margin-top:10px">${esc(e.title)}</h1><div class="box"><h3>Predict first</h3><p>${esc(c.pred)}</p><textarea id="xp"></textarea><div class="row" style="margin-top:8px"><button class="go" id="xpb">Lock in and watch</button></div></div>`);
     $("xpb").addEventListener("click",()=>{const v=$("xp").value.trim();if(v.length<3){toast("Write any guess");return}S.pred[e.card]=v;gain(5,"prediction");vWatch(arg)});return}
@@ -1753,6 +1771,46 @@ function xScene(i,speak){
   if(voxTimes(e))voxPlay(e,i).then(()=>next(true)).catch(spoken);else spoken();
 }
 
+/* --- lectures: content/lectures. The picture follows the voice; "at" says how far into the words each step appears. --- */
+const LECT=window.PIT_LECT||[],LX=Object.fromEntries(LECT.map(e=>[e.id,e]));let LT=null;
+const lin=s=>esc(s).replace(/`([^`]+)`/g,"<code>$1</code>");const lWords=e=>e.scenes.reduce((n,s)=>n+s.say.split(" ").length,0);
+function vLecture(arg){
+  xStop();const e=LX["lec-"+arg];
+  if(!e){const parts=[...new Set(LECT.map(x=>x.part))],seen=LECT.filter(x=>S.watched?.[x.id]).length,next=LECT.find(x=>!S.watched?.[x.id]);
+    W(`<h1>Lectures</h1><p class="mute">${LECT.length} lectures, about ${Math.round(LECT.reduce((n,e)=>n+lWords(e),0)/60/150*10)/10} hours. Each one teaches a single idea from the beginning, with moving pictures, and needs no project. ${seen} of ${LECT.length} watched.</p>${next?`<a class="btn" style="background:var(--y);color:#111;border-color:#111" href="#lecture-${next.id.slice(4)}">${seen?"Next":"Start"}: ${esc(next.title)}</a>`:""}
+    ${parts.map(p=>`<h2 style="margin-top:28px">${esc(p)}</h2><div class="laps">${LECT.filter(x=>x.part===p).map(x=>`<a class="lap" href="#lecture-${x.id.slice(4)}"><span class="mute small">Lecture ${LECT.indexOf(x)+1} · ~${Math.max(1,Math.round(lWords(x)/150))} min</span><h3>${esc(x.title)}</h3><p class="small">${S.watched?.[x.id]?"Watched":"New"}</p></a>`).join("")}</div>`).join("")}`);return}
+  voxLoad(e);const n=LECT.indexOf(e),nx=LECT[n+1];XP.id=e.id;XP.i=0;XP.done=false;XP.seen=new Set();
+  W(`<a class="crumb" href="#lecture">← Lectures</a><h1 style="margin-top:10px">${esc(e.title)}</h1>
+  <div class="lbox" id="lbox"><div class="lhead"><b id="xt"></b><span>Lecture ${n+1}</span></div><div class="lsv" id="lsv"></div><div class="lbar"><i id="lbar"></i></div><p class="lcap" id="xcap"></p>
+   <div class="row xctl"><button id="xprev" aria-label="Previous part">◀</button><button class="go" id="xplay">Play</button><button id="xnext" aria-label="Next part">▶</button>${voxTimes(e)?`<button id="xrate" aria-label="Voice speed">${RATE}×</button>`:""}${document.fullscreenEnabled?`<button id="lfull">Full screen</button>`:""}<div class="xdots" id="xdots">${e.scenes.map((s,k)=>`<button data-k="${k}" aria-label="Part ${k+1}: ${esc(s.t)}"></button>`).join("")}</div></div></div>
+  <div class="box" style="margin-top:16px"><h3>Keep these</h3><ul>${e.notes.map(x=>`<li>${lin(x)}</li>`).join("")}</ul></div>
+  <div class="box lq"><h3>Check yourself</h3><p class="small">Say your answer out loud first, then open it.</p>${e.quiz.map(([q,a])=>`<details><summary>${lin(q)}</summary><p>${lin(a)}</p></details>`).join("")}</div>
+  <div class="row" style="margin-top:12px">${nx?`<a class="btn" style="background:var(--y);color:#111;border-color:#111" href="#lecture-${nx.id.slice(4)}">Next: ${esc(nx.title)}</a>`:""}${e.links.map(([t,h])=>`<a class="btn" href="${h}">${esc(t)}</a>`).join("")}</div>
+  <details class="basics" style="margin-top:16px"><summary>Read it instead</summary>${e.scenes.map(s=>`<h3>${esc(s.t)}</h3><p>${esc(s.say)}</p>`).join("")}</details>`);
+  const go=(i,keep)=>{const p=XP.playing;xStop();XP.playing=p;XP.done=false;lScene(e,Math.min(e.scenes.length-1,Math.max(0,i)),p)};
+  $("xplay").addEventListener("click",()=>{if(XP.playing){xStop();$("xplay").textContent="Play"}else{XP.playing=true;$("xplay").textContent="Pause";if(XP.done){XP.i=0;XP.done=false}lScene(e,XP.i,true)}});
+  $("xprev").addEventListener("click",()=>go(XP.i-1));$("xnext").addEventListener("click",()=>go(XP.i+1));
+  $("xdots").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>go(+b.dataset.k)));
+  $("xrate")?.addEventListener("click",()=>{RATE=RATES[(RATES.indexOf(RATE)+1)%RATES.length];$("xrate").textContent=RATE+"×";if(VOX.a)VOX.a.playbackRate=RATE;try{localStorage.setItem("pitstop-rate",RATE)}catch(x){}});
+  $("lfull")?.addEventListener("click",()=>document.fullscreenElement?document.exitFullscreen():$("lbox").requestFullscreen().catch(()=>{}));
+  lScene(e,0,false);
+}
+/* how far into the words the voice is: each recorded piece knows where it starts and ends */
+function lWhere(t,now){const f=(now-t[0])/(t[1]-t[0]);if(!t[2])return f;let c=0;for(const [cf,a,b] of t[2]){if(f<a)return c;if(f<b)return c+(cf-c)*(f-a)/(b-a);c=cf}return 1}
+function lScene(e,i,speak){
+  if(XP.id!==e.id||!$("lsv"))return;clearInterval(LT);XP.i=i;const s=e.scenes[i],d=lectSvg(s),box=$("lsv");box.innerHTML=d.svg;const svg=box.firstChild,last=s.steps.length-1;
+  $("xt").textContent=(i+1)+"/"+e.scenes.length+" · "+s.t;$("xdots").querySelectorAll("button").forEach((b,k)=>b.classList.toggle("on",k===i));
+  const parts=s.say.match(/[^.?!…]+[.?!…]+["”’]?\s*|[^.?!…]+$/g)||[s.say],caps=[];for(const p of parts){if(caps.length&&(caps.at(-1)+p).length<95)caps[caps.length-1]+=p;else caps.push(p)}
+  let step=-1,cap=-1;const show=f=>{let k=0;while(k<last&&s.at[k+1]<=f+.004)k++;if(k!==step){step=k;lectShow(svg,s,d.acts,k)}
+    let c=0,n=caps[0].length/s.say.length;while(c<caps.length-1&&n<=f)n+=caps[++c].length/s.say.length;if(c!==cap){cap=c;$("xcap").textContent=caps[c].trim()}$("lbar").style.width=((i+f)/e.scenes.length*100).toFixed(1)+"%"};
+  XP.seen.add(i);if(XP.seen.size===e.scenes.length&&!S.watched?.[e.id]){S.watched={...(S.watched||{}),[e.id]:true};gain(20,"lecture: "+e.title)}
+  if(!speak||!XP.playing){show(.9999);$("xcap").textContent=speak===false&&i===0?"Press play. The picture draws itself as you listen.":caps.at(-1).trim();$("lbar").style.width=(i/e.scenes.length*100)+"%";return}
+  requestAnimationFrame(()=>show(0));const here=()=>XP.playing&&XP.id===e.id&&XP.i===i&&$("lsv"),t=voxTimes(e),est=Math.max(4,s.say.split(" ").length*.38)*1000,t0=Date.now();
+  let voice=!!t;LT=setInterval(()=>{if(!here())return clearInterval(LT);show(Math.min(.9999,Math.max(0,voice?lWhere(t[i],VOX.a.currentTime):(Date.now()-t0)/est)))},90);
+  const next=now=>{if(!here())return;clearInterval(LT);show(.9999);if(i<e.scenes.length-1){if(now)lScene(e,i+1,true);else XP.timer=setTimeout(()=>lScene(e,i+1,true),700)}else{voxStop();XP.playing=false;XP.done=true;$("xplay").textContent="Replay"}};
+  const timed=()=>{XP.timer=setTimeout(()=>next(),est)},spoken=()=>{if(!here())return;voice=false;if(tts)tts.speak(s.say.slice(0,2000)).then(()=>next()).catch(x=>{if(!here())return;if(x&&x.code==="viewer_stopped"){xStop();$("xplay").textContent="Play"}else timed()});else timed()};
+  if(t)voxPlay(e,i).then(()=>next(true)).catch(spoken);else spoken();
+}
 /* Outside Claude the browser's own voice reads the explainers. A stopped reading never settles, so an old scene can't move the new one on. */
 function webVoice(){
   const sy=window.speechSynthesis;if(!sy||!window.SpeechSynthesisUtterance)return;let run=0;

@@ -1,6 +1,6 @@
 /* Offline support. The newest version from the network is always tried first; the saved copy is only a fallback.
    Saved: the page, its lessons, the practice files, and the voice of each lesson you've opened. GPT quest's videos are too big to save, so they need internet. */
-const NAME="pitstop-2";
+const NAME="pitstop-3";
 self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(NAME).then(async c=>{
   const page=await fetch("./",{cache:"no-cache"});await c.put("./",page.clone());
   const files=[...(await page.text()).matchAll(/<script src="([^"]+)"/g)].map(m=>m[1]);
