@@ -21,8 +21,8 @@ for j in mine:
     if j['type']=='ex':
         parts,t,times=[],0.0,[]
         for s in j['s']:
-            gap=np.zeros(int(.3*SR),np.float32);x=talk(s,.93);parts+=[gap,x];t+=.3;times.append([round(t,3),round(t+len(x)/SR,3)]);t+=len(x)/SR
-        parts.append(np.zeros(int(.3*SR),np.float32));save(np.concatenate(parts),f"{out}/{j['id']}.mp3",['-c:a','libmp3lame','-b:a','40k'])
+            gap=np.zeros(int((.25 if t==0 else .75)*SR),np.float32);x=talk(s,.93);parts+=[gap,x];t+=len(gap)/SR;times.append([round(t,3),round(t+len(x)/SR,3)]);t+=len(x)/SR
+        parts.append(np.zeros(int(.4*SR),np.float32));save(np.concatenate(parts),f"{out}/{j['id']}.mp3",['-c:a','libmp3lame','-b:a','40k'])
         json.dump({'id':j['id'],'t':times},open(f"{out}/{j['id']}.ex.json",'w'))
     else:
         y=np.zeros(int(j['dur']*SR)+1,np.float32);c=j['cues'];fast=0
