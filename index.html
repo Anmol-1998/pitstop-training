@@ -155,6 +155,7 @@ table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:6px 8px;
 .lhead{display:flex;justify-content:space-between;gap:10px;padding:10px 14px 0;font-size:14px;color:#aaa}.lbox:fullscreen{display:flex;flex-direction:column;justify-content:center;border-radius:0}.lbox:fullscreen .lsv{width:min(100vw,calc(62vh*1.6));max-width:none}
 .lq summary{cursor:pointer;font-weight:600;padding:8px 0}
 @media(prefers-reduced-motion:reduce){.lsv *{transition:none!important}}
+.mark{list-style:none;padding:0;margin:8px 0}.mark li{margin:0 0 8px}.mark label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}.mark input{margin:4px 0 0;flex:none;width:18px;height:18px}.mark code{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -244,12 +245,14 @@ table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:6px 8px;
 <script src="content/tracks/explainers-interview.js"></script>
 <script src="content/tracks/explainers-stack.js"></script>
 <script src="content/practice.js"></script>
+<script src="content/answers.js"></script>
 <script src="content/voice/script.js"></script>
 <script src="content/lectures/draw.js"></script>
 <script src="content/lectures/l1.js"></script>
 <script src="content/lectures/l2.js"></script>
 <script src="content/lectures/l3.js"></script>
 <script src="content/lectures/l4.js"></script>
+<script src="content/lectures/l5.js"></script>
 <script src="content/voice/times.js"></script>
 <script>
 {
@@ -999,10 +1002,10 @@ function vCard(id){
   const expl=EXPLAINERS.find(x=>x.card===c.id);
   const quizHtml=`<div class="box"><h3>${fast?"Prove it":"Test yourself"}</h3>${c.quiz.map((q,k)=>`<div style="margin-bottom:16px"><p><b>${esc(q.q)}</b></p>${q.o.map((o,j)=>{let cl="";if(qa[k]!=null){if(j===q.a)cl="right";else if(j===qa[k])cl="wrong"}return `<button class="opt ${cl}" data-q="${k}" data-o="${j}" ${qa[k]!=null?"disabled":""}>${esc(o)}</button>`}).join("")}${qa[k]!=null?`<div class="fb small">${qa[k]===q.a?'<b class="ok">Correct.</b> ':'<b class="bad">Not quite.</b> '}${esc(q.w)}</div>`:""}</div>`).join("")}</div>`;
   const buildHtml=c.apply?`<div class="box"><h3>Build it <span class="mute small">(+20 XP)</span></h3>${c.apply}<div class="row" style="margin-top:10px">${S.built[id]?'<span class="pill">Built</span>':'<button id="builtBtn">I built it</button>'}</div></div>`:"";
-  const explainHtml=`<div class="box"><h3>Explain it back <span class="mute small">(+up to 30 XP)</span></h3><p class="small">In 3–5 sentences, explain this to a junior developer as if Claude weren't around. ${STATIC?"Then copy a scoring prompt and paste it into any AI assistant: it scores you and asks one follow-up question.":"Claude scores it and asks one follow-up question."}</p>
+  const explainHtml=`<div class="box"><h3>Explain it back <span class="mute small">(+up to 30 XP)</span></h3><p class="small">In 3–5 sentences, explain this to a junior developer without looking. Then check it yourself.</p>
    <textarea id="exIn" placeholder="Your explanation…">${esc(ex.text||"")}</textarea>
-   <div class="row" style="margin-top:8px"><button id="exBtn">${STATIC?"Copy prompt":"Get scored"}</button><span class="small mute" id="exMsg"></span></div>
-   <div id="exFb">${ex.fb?fbHtml(ex.fb):""}</div></div>`;
+   <div class="row" style="margin-top:8px"><button class="go" id="exSelf">Check it myself</button><button id="exBtn">${STATIC?"Optional: copy for an AI":"Optional: Claude scores it"}</button><span class="small mute" id="exMsg"></span></div>
+   <div id="exMine">${selfMark(c,id)}</div><div id="exFb">${ex.fb?fbHtml(ex.fb):""}</div></div>`;
   const canFinish=fast?(quizDone&&allRight):quizDone;
   const finishHtml=`<div class="row">${S.done[id]?'<span class="pill">Done · in your review deck</span>':`<button class="go" id="doneBtn" ${canFinish?"":"disabled"}>Finish card (+30 XP)</button>${fast&&quizDone&&!allRight?'<button id="toFull">Missed one: read the card</button>':!quizDone?'<span class="small mute">Answer the questions first.</span>':""}`}<a class="btn" href="#today">Back to today</a></div>`;
   const learnHtml=`<div class="box"><div class="row" style="justify-content:space-between"><h3>Learn</h3><div class="row"><button id="listen" hidden>Listen</button>${expl?`<a class="btn" style="background:var(--y);color:#111;border-color:#111" href="#watch-${expl.id}">Watch explainer</a>`:""}<a class="btn" href="${YT(c.watch)}" target="_blank" rel="noopener">Videos</a></div></div>${c.why?richLearn(c):c.body}<p class="small mute">Compare with your guess: what did you get right, and what did you miss?</p></div>`;
@@ -1022,6 +1025,8 @@ function vCard(id){
   $("builtBtn")?.addEventListener("click",()=>{S.built[id]=true;gain(20,"built: "+c.t);vCard(id)});
   $("exIn")?.addEventListener("input",e=>{S.explain[id]={...(S.explain[id]||{}),text:e.target.value};try{localStorage.setItem(KEY,JSON.stringify(S))}catch(_){}});
   $("exBtn")?.addEventListener("click",()=>grade(id,c));
+  $("exSelf")?.addEventListener("click",()=>{const text=($("exIn").value||"").trim();if(text.length<40){toast("Write a bit more first (at least 2 sentences)");return}S.explain[id]={...(S.explain[id]||{}),text,self:S.explain[id]?.self||[false,false,false]};save();$("exMine").innerHTML=selfMark(c,id);markBind()});
+  const markBind=()=>bindMarks((_,k,on)=>{const e=S.explain[id];e.self=[0,1,2].map(j=>j===k?on:!!e.self[j]);const n=e.self.filter(Boolean).length,was=e.paid||0;if(n>was){e.paid=n;gain(10*(n-was),"explained "+n+"/3")}else save();$("exMine").innerHTML=selfMark(c,id);markBind()});markBind();
   if(c.why)bindRich(c);
   if(tts&&$("listen")){$("listen").hidden=false;$("listen").addEventListener("click",()=>{const panel=app().querySelector(".panel:not([hidden])");const txt=panel?plain(panel.innerHTML):cardText(c);tts.speak((c.t+". "+txt).slice(0,2000)).catch(()=>{})})}
 }
@@ -1036,6 +1041,14 @@ function bindRich(c){
   app().querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{app().querySelectorAll(".tab").forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-selected",x===b)});app().querySelectorAll(".panel").forEach(p=>p.hidden=p.dataset.p!==b.dataset.t)}));
   app().querySelectorAll(".cp").forEach(b=>b.addEventListener("click",()=>{const src=(c.code||[])[+b.dataset.i]?.src||"";navigator.clipboard.writeText(src).then(()=>toast("Copied")).catch(()=>toast("Copy blocked: select the text instead"))}));
 }
+/* Marking your own work: a list of points to tick. No AI, no internet. */
+const tick=s=>esc(s).replace(/`([^`]+)`/g,"<code>$1</code>").replace(/\*([^*\s][^*]*)\*/g,"<i>$1</i>");
+function markList(key,pts,on){return `<ul class="mark">${pts.map((p,k)=>`<li><label><input type="checkbox" data-mark="${key}" data-k="${k}" ${on&&on[k]?"checked":""}><span>${p}</span></label></li>`).join("")}</ul>`}
+function bindMarks(save){app().querySelectorAll("[data-mark]").forEach(x=>x.addEventListener("change",()=>save(x.dataset.mark,+x.dataset.k,x.checked)))}
+const firstPart=(h,n)=>{const s=plain(h||"").match(/[^.!?]+[.!?]+(?=\s|$)/g)||[plain(h||"")];let o="";for(const x of s){if(o.length>=110&&(o+x).length>n)break;o+=x;if(o.length>n)break}return esc(o.trim())};
+function cardPoints(c){const b=(c.breaks||[]).find(x=>x&&x[0]);return c.why?["<b>Why it matters.</b> "+firstPart(c.why,260),"<b>How it works.</b> "+firstPart(c.how,340),b?"<b>How it breaks, or an example.</b> "+b[0]+": "+b[1]:"<b>A concrete example</b> of your own"]:["<b>The main idea.</b> "+firstPart(c.body,260),"<b>How it works</b>, step by step","<b>A concrete example</b> of your own"]}
+function selfMark(c,id){const ex=S.explain[id]||{},m=ex.self;if(!m)return"";const n=m.filter(Boolean).length,b=(c.breaks||[]).filter(x=>x&&x[0]).slice(-1)[0];
+  return `<div class="fb"><p><b>Tick what your explanation said.</b> Not word for word: the same idea counts.</p>${markList("ex",cardPoints(c),m)}<p><b>${n}/3.</b> ${n===3?"You can explain this.":n?"Add what is missing, in your own words.":"Read the card once more, then write it again without looking."}</p>${b?`<details><summary>Follow-up: what would you check if you saw this? ${b[0]}</summary><p style="margin:8px 0 0">${b[1]} ${b[2]}</p></details>`:""}</div>`}
 function fbHtml(f){return `<div class="fb"><p><b>Score ${esc(f.score)}/3.</b> ${esc(f.good||"")}</p>${f.missing?`<p><b>Missing:</b> ${esc(f.missing)}</p>`:""}${f.followup?`<p style="margin:0"><b>Follow-up:</b> ${esc(f.followup)}</p>`:""}</div>`}
 function gradePrompt(c,text){return `You are a strict but encouraging tutor. The learner is studying backend, platform and security skills. Score their explanation of the topic below.
 Topic: ${c.t}
@@ -1074,24 +1087,27 @@ function vReview(){
 
 function copyBtn(id,text){$(id)?.addEventListener("click",()=>navigator.clipboard.writeText(text).then(()=>toast("Copied")).catch(()=>toast("Copy blocked: select the text instead")))}
 
+const LAB_MARKS=["I compared the result with my prediction, and said why they differ","Every claim has proof next to it: a number or output that I copied","I named one thing that this does <b>not</b> prove","I tried once to break my own conclusion","I wrote what I would do next, and I can explain it in two minutes"];
 function vLab(id){
   const X=XLAB[id],i=X?-1:LAPS.findIndex(l=>l.id===id);if(!X&&(i<0||!lapUnlocked(i)))return vLaps();const l=X||LAPS[i],L=S.labs[id]||{steps:{}};
   const all=l.lab.steps.every((_,k)=>L.steps?.[k]);
   const prompt=`${X?"Practice task":`Lap ${i+1} lab`} "${l.lab.t}" in ${l.lab.where||"~/stationery-commerce"}. My prediction: ${L.pred||"(none yet)"}. My findings: ${L.found||"(none yet)"}. Review my work in the repo critically: challenge my interpretation and don't hand me answers I haven't attempted.`;
-  W(`${X?`<a class="crumb" href="#practice">← Practice</a>`:`<a class="crumb" href="#lap-${id}">← Lap ${i+1}</a>`}<p class="mute" style="margin:10px 0 0">${X?"Practice":"Lab"} · ${X?.p==="design"?"PC or phone":"PC"} · ${esc(l.lab.where||"~/stationery-commerce")}</p><h1>${esc(l.lab.t)}</h1>${X?`<p><a class="btn" href="#watch-${X.v}">Watch the video first</a></p>`:""}${X?"":PAPERLY_NOTE(l.lab.where)}
+  W(`${X?`<a class="crumb" href="#practice">← Practice</a>`:`<a class="crumb" href="#lap-${id}">← Lap ${i+1}</a>`}<p class="mute" style="margin:10px 0 0">${X?"Practice":"Lab"} · ${X?.p==="design"?"PC or phone":"PC"} · ${esc(l.lab.where||"~/stationery-commerce")}</p><h1>${esc(l.lab.t)}</h1>${X?`<p><a class="btn" href="${vLink(X.v)}">Watch the ${X.v.startsWith("lec-")?"lecture":"video"} first</a></p>`:""}${X?"":PAPERLY_NOTE(l.lab.where)}
   <div class="grid" style="grid-template-columns:minmax(0,1fr)">
    <div class="box"><h3>Predict before touching code</h3><p>${inl(l.lab.pred)}</p><textarea id="lp">${esc(L.pred||"")}</textarea></div>
    ${l.lab.setup?`<div class="box"><h3>Setup</h3>${l.lab.setupNote||""}<div class="codewrap"><button class="cp" data-i="setup">Copy</button><pre><code>${esc(l.lab.setup)}</code></pre></div></div>`:""}
    <div class="box steps"><h3>Steps</h3>${l.lab.steps.map((s,k)=>`<div class="step"><label><input type="checkbox" data-k="${k}" ${L.steps?.[k]?"checked":""}><span>${inl(stepText(s))}</span></label>${typeof s==="object"?`${s.ok?`<p class="small okline"><b>Done when:</b> ${inl(s.ok)}</p>`:""}${(s.h||[]).length?`<details class="hints"><summary>Hints (${s.h.length})</summary><ol>${s.h.map(h=>`<li>${h}</li>`).join("")}</ol></details>`:""}`:""}</div>`).join("")}</div>
    ${l.lab.accept?`<div class="box"><h3>Acceptance checklist</h3><ul>${l.lab.accept.map(a=>`<li>${inl(a)}</li>`).join("")}</ul>${l.lab.stretch?`<p class="small"><b>Stretch (seniors):</b> ${inl(l.lab.stretch)}</p>`:""}</div>`:""}
    <div class="box"><h3>What you found</h3><p class="small">${inl(l.lab.done)}</p><textarea id="lf" style="min-height:160px">${esc(L.found||"")}</textarea>
-    <div class="row" style="margin-top:8px">${STATIC?"":`<button id="lfb">Get Claude's critique</button>`}<button id="lcp">${STATIC?"Copy prompt":"Copy prompt for Claude Code"}</button><span class="small mute" id="lmsg"></span></div><div id="lfbo">${L.fb?`<div class="fb small" style="white-space:pre-wrap">${esc(L.fb)}</div>`:""}</div></div>
+    ${(L.found||"").trim()?`<p class="small" style="margin:12px 0 0"><b>Check your findings:</b></p>${markList("lab",LAB_MARKS,L.self)}`:""}
+    <div class="row" style="margin-top:8px">${STATIC?"":`<button id="lfb">Optional: Claude's critique</button>`}<button id="lcp">${STATIC?"Optional: copy for an AI":"Copy prompt for Claude Code"}</button><span class="small mute" id="lmsg"></span></div><div id="lfbo">${L.fb?`<div class="fb small" style="white-space:pre-wrap">${esc(L.fb)}</div>`:""}</div></div>
    <div class="row">${L.done?'<span class="pill">Lab complete</span>':`<button class="go" id="ldone" ${all&&(L.found||"").trim()?"":"disabled"}>Complete lab (+120 XP)</button><span class="small mute">Tick every step and write your findings first.</span>`}</div>
   </div>`);
   const put=()=>{S.labs[id]=L;save()};
   $("lp").addEventListener("change",e=>{L.pred=e.target.value;put()});
   $("lf").addEventListener("change",e=>{L.found=e.target.value;put();vLab(id)});
   app().querySelectorAll(".steps input[data-k]").forEach(x=>x.addEventListener("change",()=>{L.steps={...(L.steps||{}),[x.dataset.k]:x.checked};put();if(x.checked)gain(10,"lab step");vLab(id)}));
+  bindMarks((_,k,on)=>{L.self=LAB_MARKS.map((_,j)=>j===k?on:!!L.self?.[j]);put()});
   copyBtn("lcp",prompt);
   app().querySelectorAll('.cp[data-i="setup"]').forEach(b=>b.addEventListener("click",()=>navigator.clipboard.writeText(l.lab.setup).then(()=>toast("Copied")).catch(()=>toast("Copy blocked: select the text instead"))));
   $("ldone")?.addEventListener("click",()=>{L.done=true;S.labs[id]=L;gain(120,"lab: "+l.lab.t);vLab(id)});
@@ -1111,13 +1127,17 @@ Reply in under 180 words, plain text: 1) compare the prediction with the finding
 
 function vBoss(id){
   const i=LAPS.findIndex(l=>l.id===id);if(i<0)return vLaps();const l=LAPS[i];if(lapCardsDone(l)<l.cards.length)return vLap(id);
-  const B=S.boss[id]||{ans:[]};
+  const B=S.boss[id]||{ans:[]},ANS=(window.PIT_ANS||{})[id]||[];
   W(`<a class="crumb" href="#lap-${id}">← Lap ${i+1}</a><h1 style="margin-top:10px">Checkpoint: ${esc(l.name)}</h1>
-  <div class="box" style="background:#111;color:#fff"><b>AI off.</b> Close Claude, docs and search. Give yourself 30–60 minutes. Gaps you find here are the point: they show what to revisit.</div>
-  <div style="margin-top:16px">${l.boss.map((q,k)=>`<div class="box" style="margin-bottom:12px"><p><b>${k+1}. ${esc(q)}</b></p><textarea data-k="${k}" ${B.done?"readonly":""}>${esc(B.ans?.[k]||"")}</textarea></div>`).join("")}</div>
-  <div class="row">${B.done?`${STATIC?"":`<button id="brv">Get critical review</button>`}<button id="bcp">${STATIC?"Copy prompt":"Copy for Claude Code"}</button><span class="small mute" id="bmsg"></span>`:`<button class="go" id="bsub">Submit (+150 XP)</button>`}</div>
+  <div class="box" style="background:#111;color:#fff"><b>AI off.</b> Close every AI tool, the docs and search. Give yourself 30–60 minutes. Gaps you find here are the point: they show what to revisit. After you submit, the answers open and you mark your own.</div>
+  <div style="margin-top:16px">${l.boss.map((q,k)=>`<div class="box" style="margin-bottom:12px"><p><b>${k+1}. ${esc(q)}</b></p><textarea data-k="${k}" ${B.done?"readonly":""}>${esc(B.ans?.[k]||"")}</textarea>${B.done&&ANS[k]?`<div class="fb"><p><b>A good answer has these points.</b> Tick the ones you had.</p>${markList(k,ANS[k].map(tick),B.self?.[k])}</div>`:""}</div>`).join("")}</div>
+  ${B.done&&ANS.length?`<div class="box" style="margin:0 0 16px" id="bsum"></div>`:""}
+  <div class="row">${B.done?`${STATIC?"":`<button id="brv">Optional: Claude reviews it</button>`}<button id="bcp">${STATIC?"Optional: copy for an AI":"Copy for Claude Code"}</button><span class="small mute" id="bmsg"></span>`:`<button class="go" id="bsub">Submit (+150 XP)</button>`}</div>
   <div id="bfb">${B.fb?`<div class="fb small" style="white-space:pre-wrap;margin-top:12px">${esc(B.fb)}</div>`:""}</div>`);
   app().querySelectorAll("textarea[data-k]").forEach(t=>t.addEventListener("change",()=>{B.ans=B.ans||[];B.ans[t.dataset.k]=t.value;S.boss[id]=B;save()}));
+  const bsum=()=>{const e=$("bsum");if(!e)return;const all=ANS.reduce((n,a)=>n+a.length,0),got=ANS.reduce((n,a,k)=>n+a.filter((_,j)=>B.self?.[k]?.[j]).length,0),weak=ANS.map((a,k)=>[k+1,a.filter((_,j)=>B.self?.[k]?.[j]).length/a.length]).filter(x=>x[1]<.6).map(x=>x[0]);
+    e.innerHTML=`<h3>${got} of ${all} points</h3><p style="margin:6px 0 0">${got===0?"Tick the points you had in each answer.":weak.length?`Come back to question ${weak.join(" and ")} in a week, without looking. Read these again first: `+l.cards.map(c=>`<a href="#card-${c.id}">${esc(c.t)}</a>`).join(", ")+".":"You know this lap. Say one answer aloud in two minutes, as in an interview."}</p>`};
+  bsum();bindMarks((q,k,on)=>{B.self=ANS.map((a,i)=>a.map((_,j)=>i===+q&&j===k?on:!!B.self?.[i]?.[j]));S.boss[id]=B;save();bsum()});
   $("bsub")?.addEventListener("click",()=>{B.ans=[...app().querySelectorAll("textarea[data-k]")].map(t=>t.value);if(B.ans.some(a=>a.trim().length<20)){toast("Answer every question (at least a few lines)");return}B.done=true;S.boss[id]=B;gain(150,"checkpoint: "+l.name);vBoss(id)});
   const txt=l.boss.map((q,k)=>q+"\nMy answer: "+(B.ans?.[k]||"")).join("\n\n");
   copyBtn("bcp","Review my AI-off checkpoint for lap "+(i+1)+" ("+l.name+") critically. Point out errors and gaps, then give me one follow-up exercise.\n\n"+txt);
@@ -1358,7 +1378,8 @@ function vStories(){
   const rows=storyRows(),md=storiesMd(),nStory=rows.filter(r=>(r.w.story||"").trim()).length;
   W(`<h1>Your stories</h1><p class="mute">Everything you wrote in "At work this week", the interview-story boxes and your lab findings, in one place. Rehearse these out loud: interviewers probe the decision you made and how you checked the result.</p>
   ${(()=>{const n=otherStories();return n?`<p class="small">Showing the ${esc(TRACKS[S.track].name)} track. ${n} lap${n===1?" has":"s have"} notes in other tracks: <a href="#laps">switch track</a> to see ${n===1?"it":"them"}.</p>`:""})()}
-  ${rows.length?`<div class="row" style="margin:14px 0"><button class="go" id="stc">Copy all as Markdown</button><button id="stp">${STATIC?"Copy prompt: help me tighten them":"Copy for Claude Code: help me tighten them"}</button><span class="pill">${nStory} interview stor${nStory===1?"y":"ies"} · ${rows.length} lap${rows.length===1?"":"s"}</span></div>
+  ${rows.length?`<div class="row" style="margin:14px 0"><button class="go" id="stc">Copy all as Markdown</button><button id="stp">${STATIC?"Optional: copy for an AI":"Copy for Claude Code: help me tighten them"}</button><span class="pill">${nStory} interview stor${nStory===1?"y":"ies"} · ${rows.length} lap${rows.length===1?"":"s"}</span></div>
+  <details class="box" style="margin-bottom:12px"><summary><b>Check a story yourself</b></summary><ul class="small"><li>One or two sentences of background, no more.</li><li>What <b>you</b> decided, and what you decided against and why.</li><li>The result with a number that you can defend, and how you checked it.</li><li>One thing that went wrong or that you would do differently.</li><li>Two minutes aloud, with a timer. Record it once and listen.</li></ul><p class="small" style="margin:0"><b>They will ask:</b> How do you know it was your change that helped? What was the hardest part? What would break if there were ten times more? Who disagreed, and what did you do?</p></details>
   <div id="stlist">${rows.map(({l,i,w,lab})=>`<div class="box" style="margin-bottom:12px"><span class="mute small">Lap ${i+1}</span><h3>${esc(l.name)}</h3>
    ${(w.notes||"").trim()?`<p class="small" style="margin:8px 0 2px"><b>What you did at work</b></p><p style="white-space:pre-wrap">${esc(w.notes)}</p>`:""}
    ${(w.story||"").trim()?`<p class="small" style="margin:8px 0 2px"><b>Interview story</b></p><p style="white-space:pre-wrap">${esc(w.story)}</p><div class="row">${STATIC?"":`<button data-fb="${l.id}">Critique this story</button>`}<a class="btn" href="#lap-${l.id}">Edit</a><span class="small mute" id="sfm-${l.id}"></span></div>${w.fb?`<div class="fb small" style="white-space:pre-wrap;margin-top:8px">${esc(w.fb)}</div>`:""}`:`<p class="small mute">No interview story yet. <a href="#lap-${l.id}">Write one on the lap page</a>: situation, what you did, result in numbers.</p>`}
@@ -1685,16 +1706,17 @@ for(const e of window.PIT_EXPL||[]){
 for(const e of EXPLAINERS){const v=window.PIT_SAY?.[e.id];if(v&&v.length===e.scenes.length)e.scenes.forEach((s,i)=>s.say=v[i])}
 const EX=Object.fromEntries(EXPLAINERS.map(e=>[e.id,e]));
 /* --- practice tasks and job-market coverage: content/practice.js --- */
-const XLAB=Object.fromEntries((window.PIT_PRACTICE||[]).map(x=>["x-"+x.id,{v:x.id,p:x.p,lab:{t:x.t,where:(["design"].includes(x.p)?"":"~/")+({data:"shop-pipeline",api:"orders-api",cloud:"orders-api",java:"finance-app",ai:"your own repo",patterns:"practice",design:"paper",go:"stationery-commerce",more:"your own repo"}[x.p]),pred:x.pred,setup:x.setup||"",done:x.done,steps:x.steps.map(s=>({s:s.t,ok:s.ok}))}}]));
-const KIT=[["seed_data.py","Makes 28 days of orders, with faults planted on purpose"],["check.py","Checks the data, API and test tasks, and says what's wrong, not how to fix it"],["check_code.py","Checks the coding patterns and SQL tasks"]];
+const vLink=v=>v.startsWith("lec-")?"#lecture-"+v.slice(4):"#watch-"+v;
+const XLAB=Object.fromEntries((window.PIT_PRACTICE||[]).map(x=>["x-"+x.id,{v:x.v||x.id,p:x.p,lab:{t:x.t,where:(["design"].includes(x.p)?"":"~/")+({data:"shop-pipeline",api:"orders-api",cloud:"orders-api",java:"finance-app",ai:"your own repo",patterns:"practice",design:"paper",go:"stationery-commerce",work:"work-practice",more:"your own repo"}[x.p]),pred:x.pred,setup:x.setup||"",done:x.done,steps:x.steps.map(s=>({s:s.t,ok:s.ok}))}}]));
+const KIT=[["seed_data.py","Makes 28 days of orders, with faults planted on purpose"],["check.py","Checks the data, API and test tasks, and says what's wrong, not how to fix it"],["check_code.py","Checks the coding patterns and SQL tasks"],["work_practice.py","Git, logs, agents and code review: makes the exercises and checks your answers"]];
 function vPractice(){
   const items=Object.entries(XLAB),n=k=>{const L=S.labs[k]||{};return Object.values(L.steps||{}).filter(Boolean).length};
   const done=items.filter(([k])=>S.labs[k]?.done).length;
   W(`<h1>Practice</h1><p class="mute">${items.length} tasks. Watch the video, write your prediction, then build it on your PC. Design tasks need only paper, so they work with just your phone. ${done} of ${items.length} complete.</p>
   <div class="box"><h3>Practice files</h3><p class="small">Save these files in your project folder. Needs Python 3.10 or newer.</p>${KIT.map(([f,d])=>`<details class="basics" data-f="${f}"><summary>${f}</summary><p class="small">${esc(d)}${STATIC?` · <a href="content/kit/${f}" download>Download</a>`:""}</p><div class="codewrap"><button class="cp">Copy</button><pre style="max-height:320px;overflow:auto"><code>Loading…</code></pre></div></details>`).join("")}</div>
-  ${Object.entries(window.PIT_PROJECTS||{}).map(([p,[name,about]])=>`<h2 style="margin-top:28px">${esc(name)}</h2><p>${inl(about)}</p><div class="laps">${items.filter(([,x])=>x.p===p).map(([k,x])=>`<a class="lap" href="#lab-${k}"><span class="mute small">${S.labs[k]?.done?"Complete":n(k)?`${n(k)} of ${x.lab.steps.length} steps`:`${x.lab.steps.length} steps`}</span><h3>${esc(x.lab.t)}</h3><p class="small">Video: ${esc(EX[x.v]?.title||"")}</p></a>`).join("")}</div>`).join("")}
+  ${Object.entries(window.PIT_PROJECTS||{}).map(([p,[name,about]])=>`<h2 style="margin-top:28px">${esc(name)}</h2><p>${inl(about)}</p><div class="laps">${items.filter(([,x])=>x.p===p).map(([k,x])=>`<a class="lap" href="#lab-${k}"><span class="mute small">${S.labs[k]?.done?"Complete":n(k)?`${n(k)} of ${x.lab.steps.length} steps`:`${x.lab.steps.length} steps`}</span><h3>${esc(x.lab.t)}</h3><p class="small">${LX[x.v]?"Lecture":"Video"}: ${esc((EX[x.v]||LX[x.v])?.title||"")}</p></a>`).join("")}</div>`).join("")}
   <h2 style="margin-top:32px">Does this match the job market?</h2><p>Checked on 28 December 2026. The bars show the share of 266 employers in India with open backend jobs that name each skill (posts from 12 to 21 October 2026).</p>
-  <div class="box">${(window.PIT_MARKET||[]).map(([k,v,where,vid])=>`<div style="padding:10px 0;border-top:1px solid var(--soft)"><div class="row" style="justify-content:space-between"><b>${esc(k)}</b><span>${v}%</span></div><div class="bar" style="margin:4px 0"><i style="width:${v}%"></i></div><p class="small" style="margin:0">${vid&&EX[vid]?`<a href="#watch-${vid}">${esc(where)}</a>`:esc(where)}</p></div>`).join("")}
+  <div class="box">${(window.PIT_MARKET||[]).map(([k,v,where,vid])=>`<div style="padding:10px 0;border-top:1px solid var(--soft)"><div class="row" style="justify-content:space-between"><b>${esc(k)}</b><span>${v}%</span></div><div class="bar" style="margin:4px 0"><i style="width:${v}%"></i></div><p class="small" style="margin:0">${vid&&(EX[vid]||LX[vid])?`<a href="${vLink(vid)}">${esc(where)}</a>`:esc(where)}</p></div>`).join("")}
   <p class="small mute" style="margin-top:12px">Source: <a href="https://dev.to/kevinhall/backend-skills-employers-ask-for-aws-and-kubernetes-beat-go-and-rust-4gk9" target="_blank" rel="noopener">Backend skills employers ask for</a>. One snapshot, so check it again every three months. Go is counted too low there.</p></div>`);
   app().querySelectorAll("details[data-f]").forEach(d=>{let text="";d.addEventListener("toggle",()=>{if(!d.open||text)return;fetch("content/kit/"+d.dataset.f).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{text=t;d.querySelector("code").textContent=t}).catch(()=>{d.querySelector("code").textContent=STATIC?"Can't show it here. Use the Download link above.":"Couldn't load this file. Close it and open it again."})});
     d.querySelector(".cp").addEventListener("click",()=>{if(!text)return;navigator.clipboard.writeText(text).then(()=>toast("Copied")).catch(()=>toast("Copy blocked: select the text instead"))})});

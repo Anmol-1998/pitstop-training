@@ -9,9 +9,9 @@ Open it: https://anmol-1998.github.io/pitstop-training/
 - **Four tracks** on a shared foundation: Backend, Security (towards SOC analyst tier 1), Networking (towards network/NOC engineer) and Sysadmin (towards junior system administrator). An optional 10-question placement quiz suggests the fresher path or the fast lane.
 - **Laps** of four concept cards each. Every card asks you to predict first, then teaches why it matters (a real, public incident), how it works, runnable code, how it breaks, what production teams do, and a build task. Three scenario questions per card come back on a spaced-review schedule.
 - **Labs** you run on your own machine, an **AI-off checkpoint** per lap, and an "at work" task with an interview-story box.
-- **25 lectures**, about 2 hours: each teaches one idea from the beginning, with pictures that draw themselves in time with the voice, key points and questions. Coding interviews, databases, backend basics, system design, Java, containers and cloud, security, AI, and big data.
+- **31 lectures**, about 2½ hours: each teaches one idea from the beginning, with pictures that draw themselves in time with the voice, key points and questions. Coding interviews, databases, backend basics, system design, Java, containers and cloud, security, AI, big data, and the working engineer: Git, CI/CD, logs and traces, working with AI coding tools, testing agents, and what is coming next.
 - **119 narrated explainers with demos**: one for every lap, plus data engineering, Python, Java, cloud, system design, coding patterns, SQL and Go. One deep, relaxed computer voice reads them ([Pocket TTS](https://github.com/kyutai-labs/pocket-tts) by Kyutai, CC BY 4.0), and the captions are always on screen.
-- **54 practice tasks** with steps, a "done when" for each, and scripts that check your work (`content/kit/`).
+- **60 practice tasks** with steps, a "done when" for each, and scripts that check your work (`content/kit/`).
 - **[GPT quest](https://anmol-1998.github.io/pitstop-training/gpt-quest/)**: 45 missions with videos, from a tiny language model to RAG, agents and production, with drills and notebooks.
 - A **log-hunting game** with a Kibana-style query bar on synthetic logs, and a rate-limiter simulator.
 
@@ -23,7 +23,7 @@ Open the site once, then choose **Add to Home screen** in the browser menu. It o
 
 Progress is saved in your browser's local storage on this device only. Use **Backup and restore** (linked from Today and Plans) to copy your progress as text and paste it on another device. Clearing site data deletes it, so keep a backup.
 
-The buttons that ask an AI to score or critique your work copy a prompt instead. Paste it into any AI assistant.
+**No AI is needed anywhere.** You mark your own explanations and checkpoints: the points of a good answer open after you have written yours. GPT quest's missions that call a language model show a free way to run one on your own computer. Some buttons copy a prompt for an AI assistant, and they are optional.
 
 ## Running the labs
 
@@ -43,6 +43,10 @@ Read the lap folder's `README.md` for what it needs (most labs need Docker; Wind
 ## About this site
 
 This repository holds the built site only: the page, its content files, the practice scripts, GPT quest and `.nojekyll`. The [`voice` branch](https://github.com/Anmol-1998/pitstop-training/tree/voice/tools/voice) has the scripts that record the narrator. GPT quest's practice sentences are CC0 (`gpt-quest/data/LICENSES.md`).
+
+## Working on the code
+
+Start with [find your way](docs/FIND-YOUR-WAY.md), and use [find out what went wrong](docs/DEBUGGING.md) when something breaks. AI tools read [AGENTS.md](AGENTS.md).
 
 ## License
 
