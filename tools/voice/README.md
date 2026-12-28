@@ -1,10 +1,15 @@
 # The narrator
 
-Every lesson is read by one deep, calm voice: `am_onyx` from [Kokoro](https://github.com/thewh1teagle/kokoro-onnx), an open speech model (Apache 2.0). It is a computer voice, not a recording of a person.
+Every lesson, lecture and GPT quest video is read by one deep, relaxed computer voice.
 
-- `jobs.json`: the words to read, lesson by lesson
-- `lex.py`: how to say technical words
-- `render.py`: makes the recordings
-- `check.py`: listens to each recording with Whisper and scores how much of the script it heard
+- **Model:** [Pocket TTS](https://github.com/kyutai-labs/pocket-tts) by Kyutai, weights under CC BY 4.0, run with [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx).
+- **Voice:** it follows `reference.wav`, which is itself a computer voice (Supertonic). It isn't a recording of a person.
 
-To record again, change `jobs.json` or `lex.py` and push to the `voice` branch. GitHub records everything and puts the files on the `voice-output` branch.
+Files:
+
+- `jobs.json`: the words to read
+- `lex7.py`: how to say technical words and numbers
+- `render7.py`: makes the recordings. It listens to each piece with Whisper, and reads it again if words are missing
+- `times.py`: writes `content/voice/times.js`
+
+To record again, change `jobs.json` or `lex7.py` and push to the `voice` branch. GitHub records everything and puts the files on the `voice-output` branch.
