@@ -13,3 +13,5 @@ Files:
 - `times.py`: writes `content/voice/times.js`
 
 To record again, change `jobs.json` or `lex7.py` and push to the `voice` branch. GitHub records everything and puts the files on the `voice-output` branch.
+
+`jobs.json` holds every lesson. `jobs-now.json` holds the ones to record on the next push, shared between the machines listed in `.github/workflows/voice.yaml`.

@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
+        shard: [0,1,2,3,4,5]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -29,7 +29,7 @@ jobs:
           B=https://github.com/k2-fsa/sherpa-onnx/releases/download
           curl -fsSL --retry 5 $B/tts-models/sherpa-onnx-pocket-tts-2026-01-26.tar.bz2 | tar xj
           mkdir stt && curl -fsSL --retry 5 $B/asr-models/sherpa-onnx-whisper-small.en.tar.bz2 | tar xj -C stt --wildcards '*int8.onnx' '*tokens.txt'
-      - run: python render7.py jobs.json out ${{ matrix.shard }} 20 sherpa-onnx-pocket-tts-2026-01-26 stt 2>/dev/null
+      - run: python render7.py jobs-now.json out ${{ matrix.shard }} 6 sherpa-onnx-pocket-tts-2026-01-26 stt 2>/dev/null
         working-directory: tools/voice
       - uses: actions/upload-artifact@v4
         with: {name: "voice-${{ matrix.shard }}", path: tools/voice/out, retention-days: 3}
