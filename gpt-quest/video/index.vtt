@@ -1,0 +1,109 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:02.992
+Chunking, and indexing with pgvector.
+
+2
+00:00:03.342 --> 00:00:10.406
+Documents are longer than an embedding model reads, and longer than you want in a prompt. So the unit of retrieval is a chunk.
+
+3
+00:00:10.756 --> 00:00:15.523
+Chunking decisions often matter as much as the model choice, and they're cheap to test.
+
+4
+00:00:16.573 --> 00:00:18.809
+Two knobs: size, and overlap.
+
+5
+00:00:19.159 --> 00:00:21.310
+Take a ten thousand word manual.
+
+6
+00:00:21.660 --> 00:00:28.584
+Two hundred word chunks with forty words of overlap move one hundred and sixty words per step. That's sixty three chunks.
+
+7
+00:00:28.934 --> 00:00:38.400
+Overlap repeats the end of one chunk at the start of the next, so a fact that crosses a boundary is whole in at least one chunk. Better still, split on headings and paragraphs.
+
+8
+00:00:39.450 --> 00:00:45.620
+Exact search compares the query with every vector. Approximate indexes trade a little recall for a lot of speed.
+
+9
+00:00:45.970 --> 00:00:51.320
+HNSW is a layered graph. IVFFlat clusters vectors into lists.
+
+10
+00:00:51.670 --> 00:01:01.074
+HNSW builds with m sixteen and ef_construction sixty four by default. For IVFFlat, start with rows divided by a thousand lists.
+
+11
+00:01:01.424 --> 00:01:06.196
+At query time, raise ef_search, or probes, for better recall and slower queries.
+
+12
+00:01:06.546 --> 00:01:12.527
+And build IVFFlat after loading your data. Built on an empty table, it learns clusters from nothing.
+
+13
+00:01:13.577 --> 00:01:14.849
+In Postgres.
+
+14
+00:01:15.199 --> 00:01:23.269
+A chunks table, with the document id and a content hash, so ingesting a document again can delete and replace its chunks without duplicates.
+
+15
+00:01:23.619 --> 00:01:27.070
+An HNSW index using cosine distance.
+
+16
+00:01:27.420 --> 00:01:33.161
+And the query orders by cosine distance, which is one minus cosine similarity, and takes five.
+
+17
+00:01:34.211 --> 00:01:36.068
+One trap catches everyone.
+
+18
+00:01:36.418 --> 00:01:39.018
+You ask for ten rows, with a filter.
+
+19
+00:01:39.368 --> 00:01:55.011
+Without iterative scans, the filter only sees the candidates the index returned. If it matches ten percent of rows, and ef_search is forty, about four survive. Newer pgvector versions scan iteratively, and turn it on by default for HNSW. Know your version.
+
+20
+00:01:56.061 --> 00:01:57.225
+How it breaks.
+
+21
+00:01:57.575 --> 00:02:02.887
+Duplicates after ingesting again. Delete and insert per document, in one transaction.
+
+22
+00:02:03.237 --> 00:02:06.597
+Chunks cut through tables or code. Split on structure.
+
+23
+00:02:06.947 --> 00:02:11.253
+And a dimension mismatch. Postgres rejects it, and that error is your friend.
+
+24
+00:02:12.303 --> 00:02:13.316
+Your turn.
+
+25
+00:02:13.666 --> 00:02:18.992
+Fifty thousand words, three hundred word chunks, fifty words of overlap. How many chunks?
+
+26
+00:02:19.342 --> 00:02:27.252
+And with iterative scans off, a filter that matches five percent of rows, and ef_search at forty. About how many rows come back for limit ten?
+
+27
+00:02:27.602 --> 00:02:29.869
+Pause, answer, then check it in the app.

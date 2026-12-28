@@ -1,0 +1,125 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:02.304
+A tokenizer for your language.
+
+2
+00:00:02.654 --> 00:00:07.355
+A tokenizer trained mostly on English quietly taxes every other language.
+
+3
+00:00:07.705 --> 00:00:10.930
+You'll measure that tax for the language your tutor will teach.
+
+4
+00:00:11.980 --> 00:00:13.214
+Why it matters.
+
+5
+00:00:13.564 --> 00:00:20.361
+If the merges were learned on English, words in other languages split into many small pieces, sometimes single bytes.
+
+6
+00:00:20.711 --> 00:00:24.117
+So less of the conversation fits in the context window.
+
+7
+00:00:24.467 --> 00:00:35.360
+And everything costs more, because training, inference and API prices are all counted in tokens. Noticeably more for accented Latin languages, and often several times more for other scripts.
+
+8
+00:00:36.410 --> 00:00:41.320
+First, data. FineWeb-2 has filtered web text for over a thousand languages.
+
+9
+00:00:41.670 --> 00:00:45.782
+Stream your language's subset, here Hindi, so you never download all of it.
+
+10
+00:00:46.132 --> 00:00:50.959
+And stop at about fifty megabytes. Plenty for an eight thousand token vocabulary.
+
+11
+00:00:52.009 --> 00:00:58.766
+If your own Python BPE is too slow for fifty megabytes, use the Hugging Face library. Note why in your journal.
+
+12
+00:00:59.116 --> 00:01:02.371
+Byte level BPE, the same scheme as GPT-2.
+
+13
+00:01:02.721 --> 00:01:07.520
+Start from all two hundred and fifty six bytes, and learn up to eight thousand tokens.
+
+14
+00:01:07.870 --> 00:01:12.030
+Training takes seconds to minutes, because the library is written in Rust.
+
+15
+00:01:13.080 --> 00:01:14.216
+Then measure.
+
+16
+00:01:14.566 --> 00:01:18.240
+Twenty sentences you can read, that were not in the training text.
+
+17
+00:01:18.590 --> 00:01:22.039
+Count tokens with yours and with GPT-2's tokenizer.
+
+18
+00:01:22.389 --> 00:01:26.415
+Compare tokens per word. That ratio is your measured token tax.
+
+19
+00:01:26.765 --> 00:01:32.358
+Then run the same sentences through the tokenizers of the base models you're considering for the tutor.
+
+20
+00:01:33.408 --> 00:01:34.573
+How it breaks.
+
+21
+00:01:34.923 --> 00:01:44.992
+Unicode normalisation. An accented letter can be stored as one code point or as two. Normalise everything to NFC, or identical looking words get different tokens.
+
+22
+00:01:45.342 --> 00:01:50.112
+Dirty data. Menus, cookie banners and other languages waste merges on junk.
+
+23
+00:01:50.462 --> 00:01:55.641
+And measuring on sentences the tokenizer was trained on flatters it. Use fresh text.
+
+24
+00:01:56.691 --> 00:01:58.430
+What this means in practice.
+
+25
+00:01:58.780 --> 00:02:06.780
+A pretrained model's tokenizer is fixed. Swapping it means relearning the embedding layers, which is a research project, not a weekend job.
+
+26
+00:02:07.130 --> 00:02:13.575
+So tokenizer efficiency is one of the criteria when you choose the tutor's base model. Measure it, don't guess.
+
+27
+00:02:13.925 --> 00:02:18.601
+Your own tokenizer is for understanding, and for the optional nanochat retrain.
+
+28
+00:02:19.651 --> 00:02:20.664
+Your turn.
+
+29
+00:02:21.014 --> 00:02:30.145
+The same sentence takes sixty four tokens with GPT-2 and twenty two with yours. What's the ratio, and what does it mean for a four thousand token context?
+
+30
+00:02:30.495 --> 00:02:34.429
+And why can't you just swap a better tokenizer into a pretrained model?
+
+31
+00:02:34.779 --> 00:02:37.046
+Pause, answer, then check it in the app.

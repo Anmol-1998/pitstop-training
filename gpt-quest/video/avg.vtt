@@ -1,0 +1,113 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:01.770
+The averaging trick.
+
+2
+00:00:02.120 --> 00:00:06.993
+This is the mathematical heart of self attention, before any learning is involved.
+
+3
+00:00:07.343 --> 00:00:13.458
+How can every position gather information from the positions before it, efficiently, and never from the future?
+
+4
+00:00:14.508 --> 00:00:17.457
+Start with a lower triangular matrix of ones.
+
+5
+00:00:17.807 --> 00:00:22.757
+Row t has ones up to position t, and zeros after. The zeros hide the future.
+
+6
+00:00:23.107 --> 00:00:27.647
+Divide each row by its sum, and each row becomes an average over the past.
+
+7
+00:00:27.997 --> 00:00:36.407
+Multiply this by the token vectors, and one matrix multiply computes every running average at once. On a GPU that's far faster than a loop.
+
+8
+00:00:37.457 --> 00:00:39.616
+Now the version attention builds on.
+
+9
+00:00:39.966 --> 00:00:44.941
+Start from a matrix of scores. All zeros means every position is equally relevant.
+
+10
+00:00:45.291 --> 00:00:47.982
+Set the future positions to minus infinity.
+
+11
+00:00:48.332 --> 00:00:55.092
+Softmax turns minus infinity into exactly zero, and makes each row sum to one. Same averages as before.
+
+12
+00:00:55.442 --> 00:01:00.011
+Then multiply by x. The same weights apply to every sequence in the batch.
+
+13
+00:01:01.061 --> 00:01:03.264
+Why bother with the softmax version?
+
+14
+00:01:03.614 --> 00:01:10.415
+Because the scores don't have to be zeros. Any numbers work, and softmax still gives a weighted average that respects the mask.
+
+15
+00:01:10.765 --> 00:01:17.123
+In the next mission, the scores come from the data itself. Each token decides how relevant every earlier token is.
+
+16
+00:01:17.473 --> 00:01:21.867
+A learned, causal, weighted average over the past. That is self attention.
+
+17
+00:01:22.917 --> 00:01:24.079
+How it breaks.
+
+18
+00:01:24.429 --> 00:01:33.407
+Mask with zero instead of minus infinity, and the future still gets weight, because e to the zero is one. Training loss looks amazing, generation is garbage.
+
+19
+00:01:33.757 --> 00:01:39.448
+Softmax over the wrong dimension normalises columns instead of rows. No error, just wrong.
+
+20
+00:01:39.798 --> 00:01:45.867
+The senior habit here: build the slow obvious version, and assert the fast version matches it with all close.
+
+21
+00:01:46.917 --> 00:01:48.110
+In production.
+
+22
+00:01:48.460 --> 00:01:56.265
+Real models use the same mask, inside fused kernels like flash attention, which never even store the full T by T matrix in memory.
+
+23
+00:01:56.615 --> 00:02:04.599
+Because that matrix is the real cost of attention. It grows with the square of the context length. Double the context, four times the attention work.
+
+24
+00:02:04.949 --> 00:02:09.835
+And every GPT style model uses exactly this lower triangular mask.
+
+25
+00:02:10.885 --> 00:02:11.899
+Your turn.
+
+26
+00:02:12.249 --> 00:02:19.296
+What does softmax of one, one, minus infinity, minus infinity give? And softmax of two, zero, minus infinity?
+
+27
+00:02:19.646 --> 00:02:26.140
+And if the context grows from four thousand to thirty two thousand tokens, how much bigger is each attention matrix?
+
+28
+00:02:26.490 --> 00:02:28.757
+Pause, answer, then check it in the app.

@@ -1,0 +1,93 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:01.921
+Write up an incident.
+
+2
+00:00:02.271 --> 00:00:10.849
+Everything breaks eventually. What marks a production engineer is what happens next: a calm fix, then a written account that makes the same failure less likely.
+
+3
+00:00:11.199 --> 00:00:14.904
+If nothing has broken yet, run a drill, and say it was a drill.
+
+4
+00:00:15.954 --> 00:00:17.195
+Eight sections.
+
+5
+00:00:17.545 --> 00:00:18.800
+A short summary.
+
+6
+00:00:19.150 --> 00:00:22.915
+Impact, in numbers: who, how many, how long, and what they saw.
+
+7
+00:00:23.265 --> 00:00:25.073
+A timeline, with the time zone.
+
+8
+00:00:25.423 --> 00:00:28.505
+Detection: how you found out, and how long it took.
+
+9
+00:00:28.855 --> 00:00:30.098
+The root cause.
+
+10
+00:00:30.448 --> 00:00:31.721
+The resolution.
+
+11
+00:00:32.071 --> 00:00:34.921
+Action items, each with an owner and a due date.
+
+12
+00:00:35.271 --> 00:00:39.062
+And lessons: what went well, what went poorly, and where you got lucky.
+
+13
+00:00:40.112 --> 00:00:43.848
+The section people get wrong is the root cause. Here is a drill.
+
+14
+00:00:44.198 --> 00:00:46.830
+The trigger: the disk filled with request logs.
+
+15
+00:00:47.180 --> 00:00:55.948
+The root cause is the set of conditions that let it hurt users. No log rotation. A failed log write failed the whole request. And nothing watched disk space.
+
+16
+00:00:56.998 --> 00:00:58.133
+Three rules.
+
+17
+00:00:58.483 --> 00:01:06.444
+Blameless. The Google SRE book's chapter on postmortem culture puts the focus on contributing causes, not on who made the mistake.
+
+18
+00:01:06.794 --> 00:01:13.210
+Concrete action items. Be more careful is not an action. An alert, a check, a limit, each with an owner and a date.
+
+19
+00:01:13.560 --> 00:01:19.729
+And honesty. A drill is a drill. Presented as a real outage, it collapses at the first follow up question.
+
+20
+00:01:20.779 --> 00:01:21.793
+Your turn.
+
+21
+00:01:22.143 --> 00:01:27.745
+A root cause reads: Someone deployed a bad config. What is wrong with it, and how would you rewrite it?
+
+22
+00:01:28.095 --> 00:01:30.272
+And what must every action item have?
+
+23
+00:01:30.622 --> 00:01:32.890
+Pause, answer, then check it in the app.

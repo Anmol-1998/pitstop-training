@@ -1,0 +1,57 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:03.429
+Capstone B. Ship the tutor behind an API.
+
+2
+00:00:03.779 --> 00:00:08.894
+Take the model you fine tuned in Track B and run it as a service other people could use.
+
+3
+00:00:09.244 --> 00:00:12.501
+This is the production evidence most portfolios lack.
+
+4
+00:00:13.551 --> 00:00:15.027
+The rubric, in short.
+
+5
+00:00:15.377 --> 00:00:22.315
+Serve your model with vLLM, llama.cpp, or Ollama. Every reply names the model and prompt version.
+
+6
+00:00:22.665 --> 00:00:27.339
+An API with input limits, a timeout, validated output, and a health check.
+
+7
+00:00:27.689 --> 00:00:31.907
+Latency percentiles at concurrency one and eight, from a load test.
+
+8
+00:00:32.257 --> 00:00:38.318
+Cost per thousand corrections: the hourly price, divided by your measured throughput. Show the arithmetic.
+
+9
+00:00:38.668 --> 00:00:43.136
+Evals that run on every pull request, and fail the build on a regression.
+
+10
+00:00:43.486 --> 00:00:48.970
+And one incident write up, real or drilled: how you noticed, what you fixed, how you prevent it.
+
+11
+00:00:50.020 --> 00:00:51.034
+Your turn.
+
+12
+00:00:51.384 --> 00:00:56.240
+Before you measure, predict your p95 latency at concurrency one and eight.
+
+13
+00:00:56.590 --> 00:00:58.876
+And your cost per thousand corrections.
+
+14
+00:00:59.226 --> 00:01:01.392
+Pause, answer, then start in the app.

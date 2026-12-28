@@ -1,0 +1,89 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:03.537
+Questions you will be asked, and where you built the answers.
+
+2
+00:00:03.887 --> 00:00:08.777
+AI engineering interviews mix fundamentals, applied judgment, and your own project.
+
+3
+00:00:09.127 --> 00:00:14.389
+You have built every piece. The work now is retrieving it under pressure, in your own words.
+
+4
+00:00:15.439 --> 00:00:17.451
+Give every answer the same shape.
+
+5
+00:00:17.801 --> 00:00:20.235
+One sentence that answers the question.
+
+6
+00:00:20.585 --> 00:00:21.796
+The mechanism.
+
+7
+00:00:22.146 --> 00:00:27.380
+An example from your tutor. In my tutor, I measured. That's what makes an answer memorable.
+
+8
+00:00:27.730 --> 00:00:29.839
+And a trade off, or how it fails.
+
+9
+00:00:30.889 --> 00:00:35.878
+The app maps twenty common questions to the missions where you built the answer. A few of them.
+
+10
+00:00:36.228 --> 00:00:41.093
+Why divide attention scores by the square root of the head size? Review the head missions.
+
+11
+00:00:41.443 --> 00:00:44.168
+How does LoRA save memory? The LoRA mission.
+
+12
+00:00:44.518 --> 00:00:47.997
+How do you know fine tuning helped? Your test set and re scoring.
+
+13
+00:00:48.347 --> 00:00:51.212
+Retrieval or fine tuning? The decision mission.
+
+14
+00:00:51.562 --> 00:00:55.373
+And how would you cut latency? Your latency and serving missions.
+
+15
+00:00:56.423 --> 00:00:57.623
+When you don't know.
+
+16
+00:00:57.973 --> 00:01:04.558
+Say so. Then reason out loud from what you do know, and say how you'd find out. Interviewers test reasoning more than recall.
+
+17
+00:01:04.908 --> 00:01:10.581
+For design questions, ask about traffic, latency targets and budget before you design anything.
+
+18
+00:01:10.931 --> 00:01:16.389
+And practise with AI off. Recognising an answer when you read it is not the same as recalling it.
+
+19
+00:01:17.439 --> 00:01:18.452
+Your turn.
+
+20
+00:01:18.802 --> 00:01:22.834
+How does LoRA work? Answer in the four part shape, with one number.
+
+21
+00:01:23.184 --> 00:01:26.567
+And you're asked about a tool you've never used. What do you say?
+
+22
+00:01:26.917 --> 00:01:29.185
+Pause, answer, then check it in the app.

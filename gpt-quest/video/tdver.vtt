@@ -1,0 +1,109 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:02.249
+Version the data pipeline.
+
+2
+00:00:02.599 --> 00:00:10.913
+In fine tuning, the data is the product. If you can't say exactly which examples trained adapter three, you can't reproduce it or explain a regression.
+
+3
+00:00:11.263 --> 00:00:14.856
+A file called train final version two fixed is not a version.
+
+4
+00:00:15.906 --> 00:00:18.156
+Make it a pipeline, not a folder.
+
+5
+00:00:18.506 --> 00:00:22.665
+Sources: a learner corpus, generated dialogues, your own writing.
+
+6
+00:00:23.015 --> 00:00:23.913
+Clean.
+
+7
+00:00:24.263 --> 00:00:27.003
+Remove duplicates by normalising and hashing.
+
+8
+00:00:27.353 --> 00:00:29.858
+Remove anything that overlaps the test set.
+
+9
+00:00:30.208 --> 00:00:36.135
+Then split and write the training files. Every step is a script, and nobody edits the outputs by hand.
+
+10
+00:00:37.185 --> 00:00:39.255
+Every run writes a manifest.
+
+11
+00:00:39.605 --> 00:00:43.585
+For each output file, its SHA-256 and its row count.
+
+12
+00:00:43.935 --> 00:00:51.956
+A dataset id computed from those hashes. Same content, same id. One byte changed, new id. File order and time don't matter.
+
+13
+00:00:52.306 --> 00:00:54.461
+The git commit of the pipeline scripts.
+
+14
+00:00:54.811 --> 00:00:58.584
+And for generated data, the generator model and prompt version.
+
+15
+00:00:59.634 --> 00:01:03.953
+Log the funnel: rows in and out of every step. These counts are illustrative.
+
+16
+00:01:04.303 --> 00:01:05.768
+Twelve thousand raw.
+
+17
+00:01:06.118 --> 00:01:07.554
+Cleaning removes some.
+
+18
+00:01:07.904 --> 00:01:09.857
+Deduplication removes more.
+
+19
+00:01:10.207 --> 00:01:17.446
+And test overlap removal a few. A step that suddenly drops forty percent of rows is a bug you catch here, not in the scores.
+
+20
+00:01:18.496 --> 00:01:19.660
+How it breaks.
+
+21
+00:01:20.010 --> 00:01:24.400
+Hand edits to an output file. The next pipeline run silently undoes them.
+
+22
+00:01:24.750 --> 00:01:29.627
+A timestamp or random id in the version. Identical data gets a new id every run.
+
+23
+00:01:29.977 --> 00:01:38.102
+And a test set edited in place. Last month's scores are no longer comparable, and nobody notices. A new test set version means a new baseline.
+
+24
+00:01:39.152 --> 00:01:40.165
+Your turn.
+
+25
+00:01:40.515 --> 00:01:46.998
+An adapter trained last month scored better than today's, with the same training config. How do your logs tell you what changed?
+
+26
+00:01:47.348 --> 00:01:52.363
+And you added fifteen sentences to the test set. What must you do before comparing scores?
+
+27
+00:01:52.713 --> 00:01:54.980
+Pause, answer, then check it in the app.

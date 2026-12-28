@@ -1,0 +1,125 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:02.846
+Residuals, layer norm, and scaling up.
+
+2
+00:00:03.196 --> 00:00:07.758
+Stack blocks naively and training stalls. Deep networks need help to train at all.
+
+3
+00:00:08.108 --> 00:00:11.327
+Three small changes fix it, and then we scale the model up.
+
+4
+00:00:12.377 --> 00:00:14.417
+First, residual connections.
+
+5
+00:00:14.767 --> 00:00:17.448
+Instead of replacing x with the block's output…
+
+6
+00:00:17.798 --> 00:00:21.660
+add the output to x. Each block only learns a small correction.
+
+7
+00:00:22.010 --> 00:00:30.647
+During backpropagation, the addition passes gradients straight through, a highway back to the earliest layers. Without it, gradients fade as they pass through many layers.
+
+8
+00:00:31.697 --> 00:00:33.308
+The block becomes this.
+
+9
+00:00:33.658 --> 00:00:36.689
+Residuals around both attention and feed forward.
+
+10
+00:00:37.039 --> 00:00:48.134
+Layer norm normalises each token's vector before each part, so activations stay in a sane range as depth grows. Putting it before, called pre norm, is what GPT-2 and later models do.
+
+11
+00:00:48.484 --> 00:00:55.354
+And dropout randomly zeroes activations during training, so the model can't lean on one path. It's switched off at inference.
+
+12
+00:00:56.404 --> 00:00:57.630
+Then scale up.
+
+13
+00:00:57.980 --> 00:01:01.591
+Six layers, six heads, an embedding size of three eighty four.
+
+14
+00:01:01.941 --> 00:01:08.799
+A context of two hundred and fifty six characters, and dropout of point two, because a bigger model overfits faster.
+
+15
+00:01:09.149 --> 00:01:15.415
+About eleven million parameters. Still tiny next to real models, but enough to write convincing fake Shakespeare.
+
+16
+00:01:16.465 --> 00:01:17.508
+Results.
+
+17
+00:01:17.858 --> 00:01:20.826
+Three blocks without help: stuck around two point two.
+
+18
+00:01:21.176 --> 00:01:24.782
+With residuals and layer norm: about two point zero six.
+
+19
+00:01:25.132 --> 00:01:33.069
+Scaled up: about one point four eight. That took about fifteen minutes on an A100. On a free T4, shrink the config and train longer.
+
+20
+00:01:34.119 --> 00:01:35.284
+How it breaks.
+
+21
+00:01:35.634 --> 00:01:42.788
+Validation loss rising while training loss falls. That's overfitting. Raise dropout, shrink the model, or stop earlier.
+
+22
+00:01:43.138 --> 00:01:49.693
+Forgetting eval mode. Dropout stays on during evaluation and generation, and everything looks worse than it is.
+
+23
+00:01:50.043 --> 00:01:57.173
+Out of memory on the GPU. Cut batch size first, then block size. Attention memory grows with the square of the context.
+
+24
+00:01:58.223 --> 00:01:59.416
+In production.
+
+25
+00:01:59.766 --> 00:02:04.137
+Most current models use RMS norm, a cheaper version of layer norm.
+
+26
+00:02:04.487 --> 00:02:11.538
+Large pretraining runs often use no dropout at all. When the model sees each token about once, overfitting isn't the problem.
+
+27
+00:02:11.888 --> 00:02:21.763
+And everyone trains in reduced precision. bf16 on modern GPUs. On a T4, use float16 with loss scaling, because it has no fast bf16.
+
+28
+00:02:22.813 --> 00:02:23.826
+Your turn.
+
+29
+00:02:24.176 --> 00:02:31.200
+Training loss one point one, validation one point six two, and the gap is growing. What's happening, and what are two fixes?
+
+30
+00:02:31.550 --> 00:02:36.281
+And you hit a CUDA out of memory error. Which setting do you change first, and why?
+
+31
+00:02:36.631 --> 00:02:38.906
+Pause, answer, then check it in the app.

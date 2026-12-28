@@ -1,0 +1,105 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:03.980
+Production. Latency, cost, caching, and observability.
+
+2
+00:00:04.330 --> 00:00:11.636
+A demo answers one question for you. A product answers thousands, for strangers, under load, during outages, within a budget.
+
+3
+00:00:11.986 --> 00:00:17.319
+These are backend skills, applied to a slow, expensive, non deterministic dependency.
+
+4
+00:00:18.369 --> 00:00:19.825
+Where does the time go?
+
+5
+00:00:20.175 --> 00:00:25.003
+Time to first token: queueing, plus reading the prompt. It grows with input length.
+
+6
+00:00:25.353 --> 00:00:30.364
+Plus output tokens divided by decode speed. Each output token is its own step.
+
+7
+00:00:30.714 --> 00:00:37.137
+Streaming shows tokens as they arrive, so users feel the time to first token. Total time and cost don't change.
+
+8
+00:00:38.187 --> 00:00:40.660
+Look at percentiles, not averages.
+
+9
+00:00:41.010 --> 00:00:45.704
+Ten calls. The median, p50, is seven hundred and ninety milliseconds.
+
+10
+00:00:46.054 --> 00:00:49.839
+The mean is almost fourteen hundred. Two slow calls dragged it up.
+
+11
+00:00:50.189 --> 00:00:56.487
+And p95 is about four seconds. That tail is what users complain about. Compute it from your logs.
+
+12
+00:00:57.537 --> 00:00:59.455
+Caching comes in three kinds.
+
+13
+00:00:59.805 --> 00:01:11.656
+The provider's prompt cache stores a stable prefix: the system prompt, tools, examples. Rereading it is billed at a fraction of the input price. One changed byte, like a timestamp, and every request misses.
+
+14
+00:01:12.006 --> 00:01:19.973
+Your own response cache for identical requests. The key must include the model and the prompt version, or users get answers from the old prompt.
+
+15
+00:01:20.323 --> 00:01:26.178
+And semantic caching, which serves an answer for a similar question. Risky: similar is not the same.
+
+16
+00:01:27.228 --> 00:01:28.707
+Put numbers on it.
+
+17
+00:01:29.057 --> 00:01:36.276
+Two thousand input and three hundred output tokens, at two and ten dollars per million, is seven dollars per thousand requests.
+
+18
+00:01:36.626 --> 00:01:45.452
+Serve three quarters of the input from cache, which this model bills at five percent of the input price, and it's four dollars fifteen. Output is never cached.
+
+19
+00:01:46.502 --> 00:01:47.666
+How it breaks.
+
+20
+00:01:48.016 --> 00:01:55.813
+Retry storms. During an outage every layer retries, and load multiplies. Use backoff with jitter, a retry budget, and a circuit breaker.
+
+21
+00:01:56.163 --> 00:01:59.970
+Silent cache misses. Watch the cache read token count in your logs.
+
+22
+00:02:00.320 --> 00:02:06.065
+And cost spikes from a runaway loop or an abusive client. Per user rate limits, and budget alerts.
+
+23
+00:02:07.115 --> 00:02:08.128
+Your turn.
+
+24
+00:02:08.478 --> 00:02:12.616
+You're on call for the tutor API. Which five numbers are on your dashboard?
+
+25
+00:02:12.966 --> 00:02:17.478
+And the model provider goes down. What do your users see, and which alert fires?
+
+26
+00:02:17.828 --> 00:02:20.095
+Pause, answer, then check it in the app.

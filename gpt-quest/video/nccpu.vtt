@@ -1,0 +1,125 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:02.250
+Nanochat, on your laptop.
+
+2
+00:00:02.600 --> 00:00:08.530
+Nanochat is Karpathy's complete pipeline from raw text to a chat model, in code small enough to read.
+
+3
+00:00:08.880 --> 00:00:15.235
+On a CPU the model will be weak. The point is to see every stage run, and to read code you now understand.
+
+4
+00:00:16.285 --> 00:00:17.564
+Six stages.
+
+5
+00:00:17.914 --> 00:00:21.519
+Train a tokenizer, exactly what you built in stage five.
+
+6
+00:00:21.869 --> 00:00:28.023
+Pretrain a base model with next token prediction, exactly what you built in Phase one, at bigger scale.
+
+7
+00:00:28.373 --> 00:00:34.384
+Supervised fine tuning on example conversations turns a document completer into an assistant.
+
+8
+00:00:34.734 --> 00:00:38.172
+Optionally, reinforcement learning rewards correct answers.
+
+9
+00:00:38.522 --> 00:00:41.087
+Evaluate on benchmarks after each stage.
+
+10
+00:00:41.437 --> 00:00:44.063
+And chat with it, in a terminal or a web page.
+
+11
+00:00:45.113 --> 00:00:46.374
+Four commands.
+
+12
+00:00:46.724 --> 00:00:50.925
+Clone the repository and install the CPU dependencies with uv.
+
+13
+00:00:51.275 --> 00:00:59.009
+Then read the run script before running it. Write down what each command does. Reading an unfamiliar training script top to bottom is a core skill.
+
+14
+00:00:59.359 --> 00:01:06.329
+Then run it. Karpathy tuned it to finish in about thirty minutes on a fast MacBook. A plain CPU laptop takes longer.
+
+15
+00:01:07.379 --> 00:01:09.699
+As you read, map it to your own code.
+
+16
+00:01:10.049 --> 00:01:12.413
+The tokenizer training is your BPE.
+
+17
+00:01:12.763 --> 00:01:18.818
+The model file has the same blocks, heads and feed forward layers you wrote, plus a few modern changes.
+
+18
+00:01:19.168 --> 00:01:23.440
+The training loop is your get batch, optimizer step and loss estimate.
+
+19
+00:01:23.790 --> 00:01:26.733
+And sampling is your generate, with temperature.
+
+20
+00:01:27.783 --> 00:01:30.103
+How to read it like a senior engineer.
+
+21
+00:01:30.453 --> 00:01:36.024
+Diff it against your model. Every difference is a design decision with a reason. Find out why.
+
+22
+00:01:36.374 --> 00:01:42.234
+Find the knobs: depth, batch size, sequence length, learning rate. Where are they set, and what do they default to?
+
+23
+00:01:42.584 --> 00:01:46.670
+And read the scores it reports after each stage. Which stage changed what?
+
+24
+00:01:47.720 --> 00:01:48.960
+What goes wrong.
+
+25
+00:01:49.310 --> 00:01:56.678
+Expecting a smart model. At CPU scale you get chat shaped, mostly wrong answers. That is the correct result, not a bug.
+
+26
+00:01:57.028 --> 00:02:04.016
+Environment problems. Read the actual error, check the README, and search the repository's discussions before changing code.
+
+27
+00:02:04.366 --> 00:02:08.945
+And running out of memory. Lower the batch size or sequence length in the run script.
+
+28
+00:02:09.995 --> 00:02:11.009
+Your turn.
+
+29
+00:02:11.359 --> 00:02:17.551
+Will the CPU model answer what is the capital of France correctly? Which stage would help most, and why?
+
+30
+00:02:17.901 --> 00:02:22.650
+And name one difference between nanochat's model and yours, with the reason for it.
+
+31
+00:02:23.000 --> 00:02:25.267
+Pause, answer, then check it in the app.

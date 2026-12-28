@@ -1,0 +1,109 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:01.851
+Retrieval quality.
+
+2
+00:00:02.201 --> 00:00:09.545
+A retrieval augmented answer is only as good as what was retrieved. If the right chunk isn't in the context, the model guesses.
+
+3
+00:00:09.895 --> 00:00:14.179
+So you measure retrieval on its own, with numbers, before you touch the prompt.
+
+4
+00:00:15.229 --> 00:00:16.834
+Two kinds of retriever.
+
+5
+00:00:17.184 --> 00:00:25.069
+BM25 scores keyword matches, weighting rare terms heavily. It finds exact codes and names. Vectors find paraphrases.
+
+6
+00:00:25.419 --> 00:00:27.382
+Each misses what the other finds.
+
+7
+00:00:27.732 --> 00:00:31.519
+And their scores live on different scales, so you can't simply add them.
+
+8
+00:00:32.569 --> 00:00:34.521
+So production search runs both.
+
+9
+00:00:34.871 --> 00:00:37.566
+Take the top fifty from BM25.
+
+10
+00:00:37.916 --> 00:00:39.853
+And the top fifty from vectors.
+
+11
+00:00:40.203 --> 00:00:47.731
+Fuse them with reciprocal rank fusion: each list adds one over sixty plus the rank. It uses ranks, so the scales never matter.
+
+12
+00:00:48.081 --> 00:00:55.631
+Then a cross encoder reads the query and each candidate together. It's more accurate, and slower, so it only reranks the short list.
+
+13
+00:00:55.981 --> 00:00:57.940
+The best five go to the prompt.
+
+14
+00:00:58.990 --> 00:01:03.960
+You need a labelled set: real questions, and which chunks answer them. Fifty or more.
+
+15
+00:01:04.310 --> 00:01:07.518
+Here's one query's ranking. Two results are relevant.
+
+16
+00:01:07.868 --> 00:01:12.379
+Recall at three is one of two, so a half. Recall at five is two of two.
+
+17
+00:01:12.729 --> 00:01:20.694
+The first relevant result is at rank three, so its reciprocal rank is a third. Mean reciprocal rank averages that over all your questions.
+
+18
+00:01:21.044 --> 00:01:26.277
+Compare configurations on the same set: vectors alone, hybrid, hybrid with reranking.
+
+19
+00:01:26.627 --> 00:01:29.130
+Record time per query next to each score.
+
+20
+00:01:30.180 --> 00:01:31.345
+How it breaks.
+
+21
+00:01:31.695 --> 00:01:38.690
+An easy golden set. Questions copied from the chunk text make keyword search look brilliant. Write them the way users ask.
+
+22
+00:01:39.040 --> 00:01:43.636
+Too few questions. With ten, one question moves recall by ten points.
+
+23
+00:01:43.986 --> 00:01:49.598
+And reranker latency. Measure the slow tail with and without it, and tune how many candidates it reads.
+
+24
+00:01:50.648 --> 00:01:51.661
+Your turn.
+
+25
+00:01:52.011 --> 00:01:57.639
+Relevant results at ranks two and seven. What's recall at five, recall at ten, and the reciprocal rank?
+
+26
+00:01:57.989 --> 00:02:03.216
+And answers are often wrong, but recall at five is ninety five percent. Where do you look?
+
+27
+00:02:03.566 --> 00:02:05.833
+Pause, answer, then check it in the app.

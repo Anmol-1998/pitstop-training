@@ -1,0 +1,93 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:02.544
+Explain the tutor, end to end.
+
+2
+00:00:02.894 --> 00:00:07.377
+Walk me through a project you are proud of opens most engineering interviews.
+
+3
+00:00:07.727 --> 00:00:13.266
+Two minutes with real numbers, then depth on whatever they pick, beats a ten minute tour of everything.
+
+4
+00:00:14.316 --> 00:00:15.831
+The shape of the answer.
+
+5
+00:00:16.181 --> 00:00:17.290
+The problem.
+
+6
+00:00:17.640 --> 00:00:18.810
+Your approach.
+
+7
+00:00:19.160 --> 00:00:24.460
+The evidence: test set size, base versus tuned scores, latency, cost. Your numbers.
+
+8
+00:00:24.810 --> 00:00:26.837
+One trade off, with its reasoning.
+
+9
+00:00:27.187 --> 00:00:28.666
+One honest limit.
+
+10
+00:00:29.016 --> 00:00:30.559
+And what you would do next.
+
+11
+00:00:31.609 --> 00:00:35.706
+Know these numbers by heart. The dots are yours to fill from your own runs.
+
+12
+00:00:36.056 --> 00:00:37.703
+The size of your test set.
+
+13
+00:00:38.053 --> 00:00:40.323
+Base and tuned fix and keep rates.
+
+14
+00:00:40.673 --> 00:00:43.864
+Median and tail latency, at a stated concurrency.
+
+15
+00:00:44.214 --> 00:00:50.499
+And cost per thousand corrections. If one is missing, go and measure it. Never estimate a number for an interview.
+
+16
+00:00:51.549 --> 00:00:54.118
+Be honest about scope. It is a strength.
+
+17
+00:00:54.468 --> 00:00:58.847
+Say it is a personal project, and how many testers used it, for how long.
+
+18
+00:00:59.197 --> 00:01:04.576
+Say what that cannot tell you. With no real traffic, your latency numbers come from load tests.
+
+19
+00:01:04.927 --> 00:01:12.166
+And prepare two levels of why for every claim. Why LoRA? Why rank sixteen? If you didn't tune it, say so, and say how you would.
+
+20
+00:01:13.216 --> 00:01:14.229
+Your turn.
+
+21
+00:01:14.579 --> 00:01:21.358
+A candidate opens with: I used PyTorch, Hugging Face, Docker and FastAPI to build a tutor. What is missing?
+
+22
+00:01:21.708 --> 00:01:25.150
+And write one honest sentence about your own project's scope.
+
+23
+00:01:25.500 --> 00:01:27.775
+Pause, answer, then check it in the app.

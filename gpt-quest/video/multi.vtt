@@ -1,0 +1,109 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:02.835
+Multi head attention, and feed forward.
+
+2
+00:00:03.185 --> 00:00:07.841
+Two additions that turn one attention head into a real transformer block.
+
+3
+00:00:08.191 --> 00:00:11.530
+Several ways of looking, and time to think about what was seen.
+
+4
+00:00:12.580 --> 00:00:14.866
+Instead of one head of size thirty two…
+
+5
+00:00:15.216 --> 00:00:18.726
+run four heads of size eight in parallel, on the same input.
+
+6
+00:00:19.076 --> 00:00:23.633
+Concatenate their outputs back to thirty two dimensions. Same cost, roughly.
+
+7
+00:00:23.983 --> 00:00:32.523
+But each head forms its own attention pattern. One can track the previous letter, another where the word started. One big head would blend them into one pattern.
+
+8
+00:00:33.573 --> 00:00:35.161
+A block has two parts.
+
+9
+00:00:35.511 --> 00:00:39.768
+Attention is communication. Tokens gather information from each other.
+
+10
+00:00:40.118 --> 00:00:45.006
+Feed forward is computation. Each token, on its own, processes what it gathered.
+
+11
+00:00:45.356 --> 00:00:48.680
+Then you stack several blocks. Gather, think, gather, think.
+
+12
+00:00:49.730 --> 00:00:50.771
+In code.
+
+13
+00:00:51.121 --> 00:00:55.438
+Feed forward is linear, ReLU, linear. Four times wider in the middle.
+
+14
+00:00:55.788 --> 00:01:02.114
+That wide middle is where most of a transformer's parameters live. In large models it's around two thirds of them.
+
+15
+00:01:02.464 --> 00:01:05.531
+And a block is just attention, then feed forward.
+
+16
+00:01:06.581 --> 00:01:08.080
+Results in the video.
+
+17
+00:01:08.430 --> 00:01:10.427
+One head, about two point four.
+
+18
+00:01:10.777 --> 00:01:12.951
+Four heads, about two point two eight.
+
+19
+00:01:13.301 --> 00:01:19.885
+Adding feed forward, about two point two four. Stack three blocks, and training starts to struggle. That's the next mission.
+
+20
+00:01:20.935 --> 00:01:22.692
+What production models do.
+
+21
+00:01:23.042 --> 00:01:29.939
+Most current models use a gated feed forward called swiglu instead of plain ReLU. Three matrices, a bit better quality.
+
+22
+00:01:30.289 --> 00:01:38.877
+Mixture of experts models keep many feed forward blocks, and a router sends each token to just a couple of them. Huge capacity, same compute per token.
+
+23
+00:01:39.227 --> 00:01:47.612
+And the arithmetic you just did holds at scale. Llama 3 8B has thirty two heads of size one twenty eight. Four thousand and ninety six dimensions.
+
+24
+00:01:48.662 --> 00:01:49.675
+Your turn.
+
+25
+00:01:50.025 --> 00:01:56.755
+With an embedding size of three eighty four and six heads, what is the head size? And how wide is the feed forward middle layer?
+
+26
+00:01:57.105 --> 00:02:02.529
+And which part lets token five use information from token two: attention or feed forward?
+
+27
+00:02:02.879 --> 00:02:05.146
+Pause, answer, then check it in the app.

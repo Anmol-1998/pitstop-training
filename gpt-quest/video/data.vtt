@@ -1,0 +1,121 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:02.040
+Setup and the dataset.
+
+2
+00:00:02.390 --> 00:00:07.480
+Every language model, from this tiny one to the biggest ones, starts with the same two decisions.
+
+3
+00:00:07.830 --> 00:00:11.868
+What text it learns from, and which symbols it is allowed to read and write.
+
+4
+00:00:12.918 --> 00:00:14.716
+We train on tiny Shakespeare.
+
+5
+00:00:15.066 --> 00:00:19.043
+One text file of plays. About one point one million characters.
+
+6
+00:00:19.393 --> 00:00:25.970
+It's small on purpose. It trains in minutes on a free GPU, and you can read what the model writes and judge it yourself.
+
+7
+00:00:26.320 --> 00:00:34.718
+Real models train on trillions of tokens. Most of the engineering effort there goes into collecting and filtering that text, and removing duplicates.
+
+8
+00:00:35.768 --> 00:00:40.384
+The model can only read and write symbols from a fixed list. Its vocabulary.
+
+9
+00:00:40.734 --> 00:00:46.449
+Here the vocabulary is every distinct character in the file. Newline, space and punctuation.
+
+10
+00:00:46.799 --> 00:00:48.670
+Twenty six capital letters.
+
+11
+00:00:49.020 --> 00:00:53.138
+And twenty six lowercase letters. Notice the only digit is the three.
+
+12
+00:00:53.488 --> 00:00:57.173
+Sixty five symbols in total. That number is vocab size.
+
+13
+00:00:57.523 --> 00:01:02.545
+And it fixes the size of the model's output: one score for every possible next character.
+
+14
+00:01:03.595 --> 00:01:04.973
+Here's all the code.
+
+15
+00:01:05.323 --> 00:01:08.592
+Download the file and read it as UTF-8 text.
+
+16
+00:01:08.942 --> 00:01:14.256
+Print the length, and print the first few hundred characters. Always look at your data before modelling it.
+
+17
+00:01:14.606 --> 00:01:18.517
+Set gives the unique characters. Sorted gives them a fixed order.
+
+18
+00:01:18.867 --> 00:01:21.341
+The length of that list is vocab size.
+
+19
+00:01:22.391 --> 00:01:25.087
+Three ways this simple step breaks in practice.
+
+20
+00:01:25.437 --> 00:01:32.539
+Forget to sort, and the mapping from character to number can change between runs. Your saved model then reads the wrong letters.
+
+21
+00:01:32.889 --> 00:01:39.056
+Read the file with the wrong encoding, and accented or curly characters turn into junk in your vocabulary.
+
+22
+00:01:39.406 --> 00:01:46.289
+And a character that isn't in the vocabulary can't be encoded at all. Your code crashes, or worse, silently drops it.
+
+23
+00:01:47.339 --> 00:01:50.635
+Real models make the same decision with bigger numbers.
+
+24
+00:01:50.985 --> 00:01:53.250
+Ours has sixty five characters.
+
+25
+00:01:53.600 --> 00:01:56.688
+GPT-2 has about fifty thousand tokens.
+
+26
+00:01:57.038 --> 00:02:05.123
+Llama 3 has about a hundred and twenty eight thousand. They start from raw bytes, so no text is ever unknown. You'll build that in stage five.
+
+27
+00:02:06.173 --> 00:02:07.186
+Your turn.
+
+28
+00:02:07.536 --> 00:02:13.439
+If the training file gained a single emoji, what happens to vocab size, and to the model's output layer?
+
+29
+00:02:13.789 --> 00:02:17.267
+And why must the vocabulary be fixed before training starts?
+
+30
+00:02:17.617 --> 00:02:19.892
+Pause, answer, then check it in the app.

@@ -1,0 +1,101 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:02.262
+Prompt, RAG, or fine-tune?
+
+2
+00:00:02.612 --> 00:00:10.174
+Two expensive mistakes are common. Fine tuning a model to know your documents, and building retrieval for a problem a better prompt would solve.
+
+3
+00:00:10.524 --> 00:00:16.334
+The senior move: name the problem type, measure the options on the same test set, and write the decision down.
+
+4
+00:00:17.384 --> 00:00:18.557
+Climb a ladder.
+
+5
+00:00:18.907 --> 00:00:24.056
+A prompt with a few examples. Cheapest and fastest to change, and always the baseline.
+
+6
+00:00:24.406 --> 00:00:30.081
+Retrieval when the model lacks knowledge that's private, large, or changing, or when answers need sources.
+
+7
+00:00:30.431 --> 00:00:38.834
+Fine tuning when you need a behaviour the prompt can't hold: a consistent format, a narrow skill, or a small, cheap model that matches a big one on your task.
+
+8
+00:00:39.884 --> 00:00:41.699
+Why not fine tune for facts?
+
+9
+00:00:42.049 --> 00:00:49.108
+It was measured. Ovadia and colleagues found retrieval consistently beat unsupervised fine tuning for injecting knowledge.
+
+10
+00:00:49.458 --> 00:00:52.572
+A fine tuned model can't tell you where a fact came from.
+
+11
+00:00:52.922 --> 00:00:59.423
+And it goes stale with the next edit. The two combine well, though: a fine tuned model can read retrieved context.
+
+12
+00:01:00.473 --> 00:01:04.073
+Compare the options on the same test set, and count everything.
+
+13
+00:01:04.423 --> 00:01:06.794
+Quality, compared item by item.
+
+14
+00:01:07.144 --> 00:01:08.930
+The slow tail of latency.
+
+15
+00:01:09.280 --> 00:01:14.401
+Cost per thousand requests, including the hours a self hosted GPU sits idle.
+
+16
+00:01:14.751 --> 00:01:17.815
+Operations: hosting, upgrades, being on call.
+
+17
+00:01:18.165 --> 00:01:23.152
+And the data you'd need. Fine tuning needs good examples, usually hundreds or more.
+
+18
+00:01:24.202 --> 00:01:26.361
+Then write a short decision record.
+
+19
+00:01:26.711 --> 00:01:29.010
+The decision, and the numbers behind it.
+
+20
+00:01:29.360 --> 00:01:31.473
+The evidence that would change your mind.
+
+21
+00:01:31.823 --> 00:01:37.080
+And when to check again. A new base model can make last quarter's fine tune unnecessary.
+
+22
+00:01:38.130 --> 00:01:39.710
+Your turn, for your tutor.
+
+23
+00:01:40.060 --> 00:01:45.659
+Correcting sentences in a fixed format, with a small model. Prompt, retrieval, or fine tuning?
+
+24
+00:01:46.009 --> 00:01:49.614
+Looking up grammar rules and showing the source. Which one?
+
+25
+00:01:49.964 --> 00:01:52.231
+Pause, answer, then check it in the app.

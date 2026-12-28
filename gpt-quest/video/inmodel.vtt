@@ -1,0 +1,109 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:01.859
+One head, in the model.
+
+2
+00:00:02.209 --> 00:00:05.508
+We have an attention head. Now it goes into a real model.
+
+3
+00:00:05.858 --> 00:00:10.511
+Which exposes a problem: attention has no idea what order the tokens are in.
+
+4
+00:00:11.561 --> 00:00:14.927
+Attention computes weighted sums over a set of vectors.
+
+5
+00:00:15.277 --> 00:00:16.623
+Dog bites man.
+
+6
+00:00:16.973 --> 00:00:23.780
+Man bites dog. Without extra information, attention sees the same set of tokens in both. Order is invisible.
+
+7
+00:00:24.130 --> 00:00:29.179
+The fix: give every position its own learned vector, and add it to the token's vector.
+
+8
+00:00:30.229 --> 00:00:31.266
+In code.
+
+9
+00:00:31.616 --> 00:00:35.407
+Two tables. One row per token, and one row per position.
+
+10
+00:00:35.757 --> 00:00:38.473
+Look up what each token is, and where it is.
+
+11
+00:00:38.823 --> 00:00:40.121
+Add them together.
+
+12
+00:00:40.471 --> 00:00:44.346
+Then attention, then a linear layer back to vocabulary scores.
+
+13
+00:00:45.396 --> 00:00:47.465
+One more change, in generate.
+
+14
+00:00:47.815 --> 00:00:52.258
+Crop the input to the last block size tokens before every forward pass.
+
+15
+00:00:52.608 --> 00:01:01.032
+The position table only has block size rows. Feed it a longer sequence and you get an index error. This is the context window, enforced in code.
+
+16
+00:01:02.082 --> 00:01:03.125
+Results.
+
+17
+00:01:03.475 --> 00:01:06.120
+The bigram model: about two point four nine.
+
+18
+00:01:06.470 --> 00:01:08.992
+With one attention head: about two point four.
+
+19
+00:01:09.342 --> 00:01:14.385
+Better, but only a bit. One small head can't track much. The next two missions fix that.
+
+20
+00:01:15.435 --> 00:01:17.192
+What production models do.
+
+21
+00:01:17.542 --> 00:01:28.763
+Most modern models replace the learned position table with rotary embeddings, called rope. They rotate queries and keys by position, which encodes relative distance and stretches to longer contexts.
+
+22
+00:01:29.113 --> 00:01:34.566
+What you're building is a decoder only model, like GPT, Llama, and today's chat models.
+
+23
+00:01:34.917 --> 00:01:42.984
+Cross attention, where keys and values come from a different sequence, is for encoder decoder models, like translation or speech recognition.
+
+24
+00:01:44.034 --> 00:01:45.047
+Your turn.
+
+25
+00:01:45.397 --> 00:01:50.552
+Block size eight, input length twelve, and you skip the crop. What breaks, and on which line?
+
+26
+00:01:50.902 --> 00:01:55.592
+And why can't a learned position table handle sequences longer than block size?
+
+27
+00:01:55.942 --> 00:01:58.209
+Pause, answer, then check it in the app.
