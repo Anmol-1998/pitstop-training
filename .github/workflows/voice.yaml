@@ -1,0 +1,53 @@
+# Records the lessons again when the "voice" branch is pushed. The recordings go to the "voice-output" branch.
+name: Voice
+
+on:
+  push:
+    branches: [voice]
+
+permissions:
+  contents: read
+
+jobs:
+  record:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: '3.12'}
+      - run: |
+          pip install -q kokoro-onnx soundfile sherpa-onnx
+          command -v ffmpeg >/dev/null || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg) >/dev/null
+      - name: Get the models
+        working-directory: tools/voice
+        run: |
+          B=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
+          curl -fsSL --retry 5 -o kokoro-v1.0.onnx $B/kokoro-v1.0.onnx
+          curl -fsSL --retry 5 -o voices-v1.0.bin $B/voices-v1.0.bin
+          sha256sum -c - <<'S'
+          7d5df8ecf7d4b1878015a32686053fd0eebe2bc377234608764cc0ef3636a6c5  kokoro-v1.0.onnx
+          bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d  voices-v1.0.bin
+          S
+          mkdir stt && curl -fsSL --retry 5 https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-whisper-small.en.tar.bz2 | tar xj -C stt --wildcards '*int8.onnx' '*tokens.txt'
+      - run: python render.py jobs.json out ${{ matrix.shard }} 16
+        working-directory: tools/voice
+      - run: python check.py jobs.json out stt 2>/dev/null
+        working-directory: tools/voice
+      - uses: actions/upload-artifact@v4
+        with: {name: "voice-${{ matrix.shard }}", path: tools/voice/out, retention-days: 3}
+  gather:
+    needs: record
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {path: all, merge-multiple: true}
+      - run: |
+          cd all && git init -q -b voice-output && git add . && git -c user.name=ci -c user.email=ci@example.com commit -qm "Recordings"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" voice-output
