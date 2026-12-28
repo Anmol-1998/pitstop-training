@@ -1,93 +1,93 @@
 WEBVTT
 
 1
-00:00:00.400 --> 00:00:03.026
+00:00:00.400 --> 00:00:02.370
 Evals in CI that block regressions.
 
 2
-00:00:03.376 --> 00:00:10.851
+00:00:03.376 --> 00:00:10.919
 Your tutor changes through prompts, data, training settings and serving settings. One of those changes will quietly make it worse at something.
 
 3
-00:00:11.201 --> 00:00:14.681
+00:00:11.383 --> 00:00:14.887
 The goal: a pull request that breaks a mistake type cannot merge.
 
 4
-00:00:15.731 --> 00:00:20.564
+00:00:15.913 --> 00:00:20.280
 Standard GitHub hosted runners have no GPU. Three options, cheapest first.
 
 5
-00:00:20.914 --> 00:00:24.776
+00:00:21.096 --> 00:00:25.709
 The job calls a staging endpoint that serves the candidate version.
 
 6
-00:00:25.126 --> 00:00:30.970
+00:00:26.173 --> 00:00:30.752
 Or the job runs a 4-bit model with llama.cpp on the CPU, on a fixed subset.
 
 7
-00:00:31.320 --> 00:00:38.377
+00:00:32.367 --> 00:00:38.098
 Or a full nightly run on a GPU machine, with the small subset as the fast gate. Write down what your option does not catch.
 
 8
-00:00:39.427 --> 00:00:42.206
+00:00:40.474 --> 00:00:42.371
 Here is why the gate must work per mistake type.
 
 9
-00:00:42.556 --> 00:00:46.213
+00:00:43.603 --> 00:00:46.501
 Forty auxiliary verb items go from sixty to eighty percent.
 
 10
-00:00:46.563 --> 00:00:53.253
+00:00:47.610 --> 00:00:53.096
 Twenty correct sentences go from ninety five to sixty percent. The tutor now changes sentences that were fine.
 
 11
-00:00:53.603 --> 00:00:59.967
+00:00:54.650 --> 00:00:59.997
 And the average still rises, from about seventy two to seventy three percent. An average only gate would merge this.
 
 12
-00:01:01.017 --> 00:01:02.330
+00:01:02.064 --> 00:01:02.948
 What the gate does.
 
 13
-00:01:02.680 --> 00:01:08.279
+00:01:03.727 --> 00:01:08.926
 Block the merge when any type's pass rate falls by more than your tolerance against the stored baseline.
 
 14
-00:01:08.629 --> 00:01:15.419
+00:01:09.675 --> 00:01:16.090
 With twenty items, one item is five points. A two point tolerance blocks on any single flip. Choose it on purpose.
 
 15
-00:01:15.769 --> 00:01:22.222
+00:01:16.815 --> 00:01:22.593
 And list the items that flipped, with their sentences, so the reviewer reads real corrections, not two percentages.
 
 16
-00:01:23.272 --> 00:01:24.436
+00:01:24.318 --> 00:01:25.099
 How it breaks.
 
 17
-00:01:24.786 --> 00:01:28.746
+00:01:25.832 --> 00:01:28.861
 Comparing runs over different item sets. Refuse to compare them.
 
 18
-00:01:29.096 --> 00:01:35.340
+00:01:30.142 --> 00:01:35.983
 A flaky gate, with sampling switched on. People learn to re run until it's green, and the gate stops meaning anything.
 
 19
-00:01:35.690 --> 00:01:41.666
+00:01:36.736 --> 00:01:42.468
 And a baseline edited by hand to make a red build green. Update it only with the merged change that moved it.
 
 20
-00:01:42.716 --> 00:01:43.733
+00:01:43.762 --> 00:01:44.293
 Your turn.
 
 21
-00:01:44.083 --> 00:01:53.391
+00:01:45.129 --> 00:01:52.604
 A pull request raises the average from eighty two to eighty five percent, and the correct type falls from ninety five to sixty. Merge or block, and what do you read first?
 
 22
-00:01:53.741 --> 00:01:58.759
+00:01:54.787 --> 00:01:59.978
 And you have twenty correct sentences with a two point tolerance. What happens on every run?
 
 23
-00:01:59.109 --> 00:02:01.376
+00:02:00.442 --> 00:02:02.950
 Pause, answer, then check it in the app.

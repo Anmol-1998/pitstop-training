@@ -1,109 +1,109 @@
 WEBVTT
 
 1
-00:00:00.400 --> 00:00:01.914
+00:00:00.400 --> 00:00:01.325
 Conversation mode.
 
 2
-00:00:02.264 --> 00:00:08.097
+00:00:02.264 --> 00:00:08.246
 Correcting one sentence is a function call. A conversation has state, limits, and policy decisions.
 
 3
-00:00:08.447 --> 00:00:13.406
+00:00:08.710 --> 00:00:12.239
 And the context window from stage one comes back as a hard engineering constraint.
 
 4
-00:00:14.456 --> 00:00:16.313
+00:00:14.719 --> 00:00:16.168
 Every request has a budget.
 
 5
-00:00:16.663 --> 00:00:19.465
+00:00:16.926 --> 00:00:19.629
 The system prompt, the history and the new message…
 
 6
-00:00:19.815 --> 00:00:23.599
+00:00:20.092 --> 00:00:23.195
 plus room for the reply, must fit inside the context window.
 
 7
-00:00:23.949 --> 00:00:28.798
+00:00:24.226 --> 00:00:28.130
 Counted in tokens, with the model's own tokenizer. Not characters, not words.
 
 8
-00:00:29.848 --> 00:00:31.510
+00:00:30.125 --> 00:00:31.324
 A simple trimming function.
 
 9
-00:00:31.860 --> 00:00:33.945
+00:00:32.137 --> 00:00:33.791
 Walk backwards from the newest turn.
 
 10
-00:00:34.295 --> 00:00:39.702
+00:00:34.572 --> 00:00:39.005
 Count real tokens, including the template's special tokens, and stop when the next turn won't fit.
 
 11
-00:00:40.052 --> 00:00:46.045
+00:00:40.329 --> 00:00:45.372
 And always keep the system prompt. Drop it, and the tutor forgets its level and its rules mid conversation.
 
 12
-00:00:47.095 --> 00:00:51.494
+00:00:47.372 --> 00:00:51.188
 How should corrections appear? That's a product decision, not a model decision.
 
 13
-00:00:51.844 --> 00:00:56.977
+00:00:52.121 --> 00:00:56.691
 Inline, every turn. Immediate, but it derails the conversation and can be discouraging.
 
 14
-00:00:57.327 --> 00:01:02.189
+00:00:57.604 --> 00:01:02.041
 A summary every few turns. The conversation flows, but feedback arrives late.
 
 15
-00:01:02.539 --> 00:01:10.585
+00:01:02.816 --> 00:01:10.011
 Serious mistakes only. Focused, but small errors become habits. Pick one, write it in the system prompt, and show it in training dialogues.
 
 16
-00:01:11.635 --> 00:01:12.798
+00:01:11.912 --> 00:01:12.692
 How it breaks.
 
 17
-00:01:13.148 --> 00:01:17.454
+00:01:13.425 --> 00:01:16.813
 Trimming the system prompt with the old history. The tutor forgets who it is.
 
 18
-00:01:17.804 --> 00:01:23.126
+00:01:18.081 --> 00:01:23.014
 Counting characters instead of tokens. The request fits on paper and overflows in reality.
 
 19
-00:01:23.476 --> 00:01:30.308
+00:01:23.753 --> 00:01:29.602
 And latency that grows with every turn, because the model re reads the whole history each time. Long chats get slower.
 
 20
-00:01:31.358 --> 00:01:32.552
+00:01:31.635 --> 00:01:32.326
 In production.
 
 21
-00:01:32.902 --> 00:01:40.022
+00:01:33.179 --> 00:01:38.986
 Servers cache the unchanged beginning of the prompt, the system prompt and earlier turns, so they aren't recomputed every time.
 
 22
-00:01:40.372 --> 00:01:44.970
+00:01:40.649 --> 00:01:44.742
 Older turns are condensed into a short running summary that stays in context.
 
 23
-00:01:45.320 --> 00:01:51.722
+00:01:45.597 --> 00:01:50.916
 And corrections come back as structured JSON, so the interface can show them properly, separate from the conversation.
 
 24
-00:01:52.772 --> 00:01:53.785
+00:01:53.049 --> 00:01:53.580
 Your turn.
 
 25
-00:01:54.135 --> 00:02:04.616
+00:01:54.412 --> 00:02:02.049
 A four thousand and ninety six token window, a three hundred token system prompt, and three hundred reserved for the reply. With turns of about a hundred and twenty tokens, how many fit?
 
 26
-00:02:04.966 --> 00:02:09.045
+00:02:05.243 --> 00:02:08.820
 And which correction policy did you choose, and what will its failure look like?
 
 27
-00:02:09.395 --> 00:02:11.676
+00:02:09.672 --> 00:02:12.180
 Pause, answer, then check it in the app.

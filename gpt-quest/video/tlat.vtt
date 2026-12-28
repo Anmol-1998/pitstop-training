@@ -1,105 +1,105 @@
 WEBVTT
 
 1
-00:00:00.400 --> 00:00:04.386
+00:00:00.400 --> 00:00:03.235
 Latency and cost per thousand corrections, measured properly.
 
 2
-00:00:04.736 --> 00:00:14.144
+00:00:04.736 --> 00:00:12.967
 It feels fast is not a number. Before you pick a server, a GPU, or a price, you need percentiles at a known concurrency, and a cost that includes idle time.
 
 3
-00:00:14.494 --> 00:00:19.026
+00:00:14.494 --> 00:00:18.404
 The production mission taught percentiles. Here you build the measurement for your own tutor.
 
 4
-00:00:20.076 --> 00:00:24.445
+00:00:20.076 --> 00:00:23.933
 Log one row per request. Everything else is computed from these rows.
 
 5
-00:00:24.795 --> 00:00:27.596
+00:00:24.795 --> 00:00:27.643
 Start and end times give latency and throughput.
 
 6
-00:00:27.946 --> 00:00:34.696
+00:00:28.106 --> 00:00:34.838
 Whether it succeeded. Percentiles are computed over successful requests only, so a fast error cannot make you look quick.
 
 7
-00:00:35.046 --> 00:00:37.057
+00:00:35.302 --> 00:00:37.111
 The concurrency level of the run.
 
 8
-00:00:37.407 --> 00:00:41.046
+00:00:37.663 --> 00:00:40.763
 And the model and prompt version, so you can compare releases.
 
 9
-00:00:42.096 --> 00:00:43.955
+00:00:42.352 --> 00:00:43.755
 Two ways to generate load.
 
 10
-00:00:44.305 --> 00:00:52.970
+00:00:44.561 --> 00:00:52.141
 A closed loop has N workers, each sending its next request when the last one returns. It measures latency at concurrency N. Use it to compare setups.
 
 11
-00:00:53.320 --> 00:01:01.839
+00:00:53.576 --> 00:01:01.500
 An open loop sends requests at a fixed arrival rate, whatever the server does, like real users. When arrivals exceed capacity, queues and the tail grow.
 
 12
-00:01:02.189 --> 00:01:09.637
+00:01:02.445 --> 00:01:08.930
 A closed loop politely slows down whenever the server does, so it under samples the slow moments. This is called coordinated omission.
 
 13
-00:01:10.687 --> 00:01:15.203
+00:01:10.943 --> 00:01:14.372
 Throughput is successful requests divided by the wall clock span of the run.
 
 14
-00:01:15.553 --> 00:01:17.797
+00:01:15.809 --> 00:01:17.738
 From the first start to the last end.
 
 15
-00:01:18.147 --> 00:01:24.144
+00:01:18.403 --> 00:01:23.358
 Not divided by the sum of latencies. Concurrent requests overlap, so that sum undercounts what you served.
 
 16
-00:01:25.194 --> 00:01:26.322
+00:01:25.450 --> 00:01:26.213
 Now cost.
 
 17
-00:01:26.672 --> 00:01:38.602
+00:01:26.927 --> 00:01:37.127
 Hourly price divided by requests per second times thirty six hundred times utilisation, times a thousand. At a dollar twenty an hour and four requests a second, busy all the time, that's about eight cents per thousand.
 
 18
-00:01:38.952 --> 00:01:47.135
+00:01:39.207 --> 00:01:46.962
 But if the server is busy only a quarter of the time, it's thirty three cents. You pay for idle hours too. These are example prices, not quotes.
 
 19
-00:01:48.185 --> 00:01:49.349
+00:01:48.440 --> 00:01:49.221
 How it breaks.
 
 20
-00:01:49.699 --> 00:01:55.468
+00:01:49.954 --> 00:01:54.922
 Measuring the first request. It includes loading the weights. Send a few warm up requests and drop them.
 
 21
-00:01:55.818 --> 00:02:01.986
+00:01:56.073 --> 00:02:02.041
 Counting errors as requests in the percentiles. A fast 503 pulls the median down while users suffer.
 
 22
-00:02:02.336 --> 00:02:08.844
+00:02:02.591 --> 00:02:08.570
 And a client that is itself the bottleneck. A simple synchronous loop on a laptop cannot generate a concurrency of eight.
 
 23
-00:02:09.894 --> 00:02:10.907
+00:02:10.149 --> 00:02:10.681
 Your turn.
 
 24
-00:02:11.257 --> 00:02:18.616
+00:02:11.512 --> 00:02:17.617
 A dollar twenty an hour, four requests a second when busy, busy a quarter of the time. What is the cost per thousand corrections?
 
 25
-00:02:18.966 --> 00:02:26.733
+00:02:19.221 --> 00:02:27.034
 And after a deploy, the median latency fell from one point nine seconds to zero point four, and users are complaining. What happened?
 
 26
-00:02:27.083 --> 00:02:29.358
+00:02:27.497 --> 00:02:30.006
 Pause, answer, then check it in the app.

@@ -1,117 +1,117 @@
 WEBVTT
 
 1
-00:00:00.400 --> 00:00:02.495
+00:00:00.400 --> 00:00:01.776
 Pick, and test, a base model.
 
 2
-00:00:02.845 --> 00:00:07.272
+00:00:02.845 --> 00:00:06.641
 Your tutor starts from a model someone else pretrained on trillions of tokens.
 
 3
-00:00:07.622 --> 00:00:13.548
+00:00:07.622 --> 00:00:12.542
 Choosing it is an engineering decision with hard constraints: memory, language, license and speed.
 
 4
-00:00:14.598 --> 00:00:15.936
+00:00:14.598 --> 00:00:15.416
 Five criteria.
 
 5
-00:00:16.286 --> 00:00:20.946
+00:00:16.286 --> 00:00:20.383
 Instruction tuned, marked instruct or i t. It already follows the chat format.
 
 6
-00:00:21.296 --> 00:00:26.273
+00:00:21.296 --> 00:00:25.267
 Half a billion to three billion parameters, so you can fine tune it on a free GPU.
 
 7
-00:00:26.623 --> 00:00:31.053
+00:00:26.623 --> 00:00:29.962
 Your language listed on the model card, so it saw enough of it during pretraining.
 
 8
-00:00:31.403 --> 00:00:35.553
+00:00:31.403 --> 00:00:35.004
 Good tokens per word on your sentences. You measured this in stage five.
 
 9
-00:00:35.903 --> 00:00:43.270
+00:00:35.903 --> 00:00:41.550
 And the license. It can differ between model families, and even between sizes of one family. Check before you build a product on it.
 
 10
-00:00:44.320 --> 00:00:45.721
+00:00:44.320 --> 00:00:45.288
 Memory, first.
 
 11
-00:00:46.071 --> 00:00:51.547
+00:00:46.071 --> 00:00:50.766
 One and a half billion parameters at two bytes each is about three gigabytes, for the weights alone.
 
 12
-00:00:51.897 --> 00:01:02.122
+00:00:51.897 --> 00:01:00.300
 Four bit quantisation is about a quarter of that. On top come the KV cache and activations, which grow with context length and batch size. A free T4 has sixteen gigabytes.
 
 13
-00:01:03.172 --> 00:01:04.847
+00:01:03.172 --> 00:01:04.453
 Load it and ask properly.
 
 14
-00:01:05.197 --> 00:01:10.142
+00:01:05.197 --> 00:01:09.178
 Load in float16. On a T4, bf16 is slow or unsupported.
 
 15
-00:01:10.492 --> 00:01:18.762
+00:01:10.492 --> 00:01:17.621
 Always use the model's chat template. It wraps your message in the exact special tokens the model was fine tuned with. Skip it, and the model rambles.
 
 16
-00:01:19.112 --> 00:01:23.355
+00:01:19.112 --> 00:01:22.383
 Use greedy decoding while testing, so the same input gives the same output.
 
 17
-00:01:23.705 --> 00:01:26.959
+00:01:23.705 --> 00:01:26.555
 And decode only the new tokens, not your prompt.
 
 18
-00:01:28.009 --> 00:01:30.360
+00:01:28.009 --> 00:01:29.598
 Then test it before changing anything.
 
 19
-00:01:30.710 --> 00:01:33.981
+00:01:30.710 --> 00:01:33.559
 Ten sentences with real mistakes, ideally your own.
 
 20
-00:01:34.331 --> 00:01:36.174
+00:01:34.331 --> 00:01:35.665
 A five turn conversation.
 
 21
-00:01:36.524 --> 00:01:43.600
+00:01:36.524 --> 00:01:43.161
 Log every failure by type: missed mistake, wrong fix, over correction, unnatural reply. That list is your training target.
 
 22
-00:01:44.650 --> 00:01:45.978
+00:01:44.650 --> 00:01:45.414
 How it goes wrong.
 
 23
-00:01:46.328 --> 00:01:51.911
+00:01:46.328 --> 00:01:51.068
 Downloading the base model instead of the instruct one. It continues your text instead of answering it.
 
 24
-00:01:52.261 --> 00:01:57.665
+00:01:52.261 --> 00:01:56.438
 Skipping the chat template. You get rambling, confused roles, and answers that never stop.
 
 25
-00:01:58.015 --> 00:02:04.649
+00:01:58.015 --> 00:02:03.063
 And choosing by public leaderboards. A benchmark is not your task. Twenty minutes on your own sentences tells you more.
 
 26
-00:02:05.699 --> 00:02:06.712
+00:02:05.699 --> 00:02:06.230
 Your turn.
 
 27
-00:02:07.062 --> 00:02:13.814
+00:02:07.062 --> 00:02:13.009
 Three billion parameters in float16. How much memory do the weights need, and is there room to fine tune on a T4?
 
 28
-00:02:14.164 --> 00:02:18.156
+00:02:14.163 --> 00:02:17.473
 And your model rambles and never stops. What's the first thing you check?
 
 29
-00:02:18.506 --> 00:02:20.781
+00:02:18.505 --> 00:02:21.014
 Pause, answer, then check it in the app.

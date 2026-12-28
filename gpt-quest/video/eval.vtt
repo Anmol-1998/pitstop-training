@@ -1,121 +1,121 @@
 WEBVTT
 
 1
-00:00:00.400 --> 00:00:02.189
+00:00:00.400 --> 00:00:01.795
 Build the test set first.
 
 2
-00:00:02.539 --> 00:00:06.610
+00:00:02.539 --> 00:00:06.066
 Before you train anything, build the test that tells you whether training helped.
 
 3
-00:00:06.960 --> 00:00:11.750
+00:00:06.960 --> 00:00:11.013
 Without it, you can't tell an improvement from luck. This is how serious ML teams work.
 
 4
-00:00:12.800 --> 00:00:17.256
+00:00:12.800 --> 00:00:16.470
 A plain CSV file: sentence, expected correction, mistake type.
 
 5
-00:00:17.606 --> 00:00:23.294
+00:00:17.606 --> 00:00:22.051
 At least fifty sentences with mistakes. Your own writing is best, because those are your real mistakes.
 
 6
-00:00:23.644 --> 00:00:28.053
+00:00:23.644 --> 00:00:27.175
 Tag each with its type, so you can see which kinds of mistake the model handles.
 
 7
-00:00:28.403 --> 00:00:34.080
+00:00:28.403 --> 00:00:32.820
 And at least twenty sentences that are already correct. They catch a model that fixes things that aren't broken.
 
 8
-00:00:35.130 --> 00:00:36.551
+00:00:35.130 --> 00:00:36.290
 Score two numbers.
 
 9
-00:00:36.901 --> 00:00:41.050
+00:00:36.901 --> 00:00:40.408
 Fix rate: the share of wrong sentences corrected to an accepted answer.
 
 10
-00:00:41.400 --> 00:00:44.575
+00:00:41.400 --> 00:00:43.906
 Keep rate: the share of correct sentences left alone.
 
 11
-00:00:44.925 --> 00:00:55.841
+00:00:44.925 --> 00:00:55.253
 Always report both. A model that changes everything scores well on fix rate and teaches you wrong grammar. In the research field, correction scores weigh precision above recall for exactly this reason.
 
 12
-00:00:56.891 --> 00:00:58.718
+00:00:56.891 --> 00:00:58.796
 The scorer is a few lines.
 
 13
-00:00:59.068 --> 00:01:01.576
+00:00:59.260 --> 00:01:01.080
 Normalise whitespace before comparing.
 
 14
-00:01:01.926 --> 00:01:08.299
+00:01:02.118 --> 00:01:08.208
 Compare against a set of accepted answers, not one string. Many sentences have more than one valid correction.
 
 15
-00:01:08.649 --> 00:01:11.696
+00:01:08.841 --> 00:01:11.791
 And for correct sentences, unchanged is success.
 
 16
-00:01:12.746 --> 00:01:14.973
+00:01:12.938 --> 00:01:14.910
 One more senior habit: know your noise.
 
 17
-00:01:15.323 --> 00:01:18.926
+00:01:15.514 --> 00:01:20.387
 With fifty sentences, each sentence is two percentage points.
 
 18
-00:01:19.276 --> 00:01:25.939
+00:01:20.850 --> 00:01:27.032
 So a four point improvement is two sentences. Before believing it, look at exactly which sentences changed, and why.
 
 19
-00:01:26.989 --> 00:01:28.155
+00:01:28.563 --> 00:01:29.344
 How it breaks.
 
 20
-00:01:28.505 --> 00:01:34.484
+00:01:30.079 --> 00:01:35.166
 Exact match against one answer. Valid corrections count as failures, and you optimise the wrong thing.
 
 21
-00:01:34.834 --> 00:01:39.780
+00:01:36.408 --> 00:01:40.321
 Sampling during evaluation. Scores change between runs. Use greedy decoding.
 
 22
-00:01:40.130 --> 00:01:46.952
+00:01:41.704 --> 00:01:47.648
 And leakage. If test sentences end up in training data, scores look great and mean nothing. Never train on these sentences.
 
 23
-00:01:48.002 --> 00:01:49.196
+00:01:49.576 --> 00:01:50.268
 In production.
 
 24
-00:01:49.546 --> 00:01:54.634
+00:01:51.120 --> 00:01:56.113
 Evaluation runs automatically on every model or prompt change, like unit tests.
 
 25
-00:01:54.984 --> 00:02:01.289
+00:01:56.577 --> 00:02:01.710
 Scores are tracked per category, so a regression in one mistake type is visible even when the average goes up.
 
 26
-00:02:01.639 --> 00:02:08.730
+00:02:03.232 --> 00:02:08.888
 And for open ended answers, teams use a strong model as a judge, but only after checking that it agrees with human ratings.
 
 27
-00:02:09.780 --> 00:02:10.794
+00:02:11.373 --> 00:02:11.904
 Your turn.
 
 28
-00:02:11.144 --> 00:02:17.591
+00:02:12.737 --> 00:02:18.118
 Fix rate point eight two, keep rate point five five. What is the model doing wrong, and what training data would fix it?
 
 29
-00:02:17.941 --> 00:02:23.425
+00:02:19.534 --> 00:02:24.465
 And the fix rate goes from point six to point six four on fifty sentences. Do you believe it?
 
 30
-00:02:23.775 --> 00:02:26.042
+00:02:25.368 --> 00:02:27.876
 Pause, answer, then check it in the app.

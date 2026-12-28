@@ -1,137 +1,137 @@
 WEBVTT
 
 1
-00:00:00.400 --> 00:00:03.358
+00:00:00.400 --> 00:00:03.046
 LLM APIs: messages, tokens, and cost.
 
 2
-00:00:03.708 --> 00:00:10.685
+00:00:03.708 --> 00:00:10.186
 Every LLM feature you ship is an HTTP call that costs money per token, takes seconds, and sometimes fails.
 
 3
-00:00:11.035 --> 00:00:16.240
+00:00:11.035 --> 00:00:15.286
 The model belongs to someone else. The bill, the latency, and the error handling belong to you.
 
 4
-00:00:17.290 --> 00:00:19.190
+00:00:17.290 --> 00:00:19.018
 One request has four parts.
 
 5
-00:00:19.540 --> 00:00:23.363
+00:00:19.540 --> 00:00:22.881
 A system prompt: the role, the rules, and the output format.
 
 6
-00:00:23.713 --> 00:00:27.346
+00:00:23.713 --> 00:00:26.480
 A list of messages, alternating between user and assistant.
 
 7
-00:00:27.696 --> 00:00:30.705
+00:00:27.696 --> 00:00:30.260
 Max tokens: a hard cap on the length of the reply.
 
 8
-00:00:31.055 --> 00:00:37.129
+00:00:31.055 --> 00:00:36.630
 Back comes the text, the token usage, and a stop reason. Check the stop reason before you trust the text.
 
 9
-00:00:38.179 --> 00:00:43.094
+00:00:38.179 --> 00:00:42.350
 The API remembers nothing. A chat app resends the whole history on every turn.
 
 10
-00:00:43.444 --> 00:00:52.293
+00:00:43.444 --> 00:00:51.435
 Say the system prompt is five hundred tokens, each finished turn adds one hundred and fifty, and a new message is fifty. Turn one sends five hundred and fifty.
 
 11
-00:00:52.643 --> 00:00:55.351
+00:00:52.643 --> 00:00:54.819
 Turn five sends eleven hundred and fifty.
 
 12
-00:00:55.701 --> 00:00:57.714
+00:00:55.701 --> 00:00:57.119
 Turn ten, nineteen hundred.
 
 13
-00:00:58.064 --> 00:01:06.546
+00:00:58.064 --> 00:01:05.391
 Turn twenty, three thousand four hundred. Across all twenty turns, that's thirty nine thousand five hundred input tokens. Cost grows with the square of the length.
 
 14
-00:01:07.596 --> 00:01:14.812
+00:01:07.596 --> 00:01:15.309
 Cost is input tokens times the input price, plus output tokens times the output price. Prices are per million tokens.
 
 15
-00:01:15.162 --> 00:01:19.799
+00:01:15.773 --> 00:01:19.506
 Two thousand input tokens at two dollars per million is less than half a cent.
 
 16
-00:01:20.149 --> 00:01:25.713
+00:01:20.760 --> 00:01:25.252
 Three hundred output tokens at ten dollars per million. Output costs five times more per token.
 
 17
-00:01:26.063 --> 00:01:32.116
+00:01:26.674 --> 00:01:31.942
 Seven tenths of a cent per call. Seven dollars per thousand calls. Check the pricing page: prices change.
 
 18
-00:01:33.166 --> 00:01:37.178
+00:01:33.777 --> 00:01:37.423
 Here is the call in Python. Every chat API has the same shape.
 
 19
-00:01:37.528 --> 00:01:39.954
+00:01:38.139 --> 00:01:40.262
 Pick a model and set max tokens.
 
 20
-00:01:40.304 --> 00:01:44.347
+00:01:40.915 --> 00:01:44.506
 Rules go in the system prompt. The conversation goes in messages.
 
 21
-00:01:44.697 --> 00:01:52.169
+00:01:45.308 --> 00:01:51.766
 If the stop reason is not end turn, the reply is incomplete. Max tokens means it was cut off. Never parse that as an answer.
 
 22
-00:01:52.519 --> 00:01:58.178
+00:01:53.130 --> 00:01:57.787
 And log the real token counts. On models that think first, the reasoning is billed as output too.
 
 23
-00:01:59.228 --> 00:02:00.392
+00:01:59.839 --> 00:02:00.619
 How it breaks.
 
 24
-00:02:00.742 --> 00:02:06.698
+00:02:01.353 --> 00:02:06.597
 Truncation. You see JSON that won't parse, or answers that stop mid sentence. Check the stop reason.
 
 25
-00:02:07.048 --> 00:02:12.680
+00:02:07.659 --> 00:02:13.167
 Cost blow up from long histories. Trim old turns, summarise them, and cache the stable prefix.
 
 26
-00:02:13.030 --> 00:02:22.072
+00:02:13.640 --> 00:02:21.308
 Rate limits and overload errors. The official SDKs already retry twice with backoff. Set a timeout, and don't stack your own unbounded retries on top.
 
 27
-00:02:23.122 --> 00:02:24.316
+00:02:23.732 --> 00:02:24.424
 In production.
 
 28
-00:02:24.666 --> 00:02:30.200
+00:02:25.276 --> 00:02:30.106
 One structured log line per call: model, prompt version, tokens, latency, and stop reason.
 
 29
-00:02:30.550 --> 00:02:34.404
+00:02:31.160 --> 00:02:34.550
 Streaming for chat interfaces, so users see the first words quickly.
 
 30
-00:02:34.754 --> 00:02:42.266
+00:02:35.364 --> 00:02:41.826
 And the system prompt is treated as code. It lives in version control, gets reviewed, and every change runs the evaluation suite.
 
 31
-00:02:43.316 --> 00:02:44.329
+00:02:43.926 --> 00:02:44.458
 Your turn.
 
 32
-00:02:44.679 --> 00:02:47.979
+00:02:45.289 --> 00:02:48.557
 Same chat. How many input tokens does turn thirty send?
 
 33
-00:02:48.329 --> 00:02:52.709
+00:02:49.021 --> 00:02:52.709
 And your reply came back with stop reason max tokens. What does your code do?
 
 34
-00:02:53.059 --> 00:02:55.334
+00:02:53.751 --> 00:02:56.259
 Pause, answer, then check it in the app.

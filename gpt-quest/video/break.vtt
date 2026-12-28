@@ -1,101 +1,101 @@
 WEBVTT
 
 1
-00:00:00.400 --> 00:00:02.261
+00:00:00.400 --> 00:00:01.845
 Break it, then the big picture.
 
 2
-00:00:02.611 --> 00:00:05.795
+00:00:02.611 --> 00:00:05.381
 You understand a system when you can predict how it fails.
 
 3
-00:00:06.145 --> 00:00:12.086
+00:00:06.145 --> 00:00:11.195
 So you'll break your model on purpose, predict the result first, and then see where it sits next to ChatGPT.
 
 4
-00:00:13.136 --> 00:00:16.134
+00:00:13.136 --> 00:00:15.107
 Pick one break. Write your prediction before you run it.
 
 5
-00:00:16.484 --> 00:00:26.060
+00:00:16.484 --> 00:00:24.625
 Remove the mask. Training loss drops far too low, because every position sees its answer. Generation falls apart, because at generation time there is no future to peek at.
 
 6
-00:00:26.410 --> 00:00:31.916
+00:00:26.410 --> 00:00:31.643
 Remove position embeddings. The model gets somewhat worse, and the text loses its word structure.
 
 7
-00:00:32.266 --> 00:00:36.522
+00:00:32.266 --> 00:00:36.303
 Set the learning rate to point one. The loss spikes, or becomes not a number.
 
 8
-00:00:37.572 --> 00:00:40.778
+00:00:37.572 --> 00:00:40.366
 This is the habit that separates seniors from juniors.
 
 9
-00:00:41.128 --> 00:00:43.841
+00:00:41.128 --> 00:00:43.138
 Predict the numbers and the symptoms first.
 
 10
-00:00:44.191 --> 00:00:46.848
+00:00:44.191 --> 00:00:46.468
 Run it, and record the losses and a sample.
 
 11
-00:00:47.198 --> 00:00:53.721
+00:00:47.198 --> 00:00:53.183
 Then explain the gap. Where your prediction was wrong is exactly where your understanding is wrong. That's the part to study.
 
 12
-00:00:54.771 --> 00:00:56.237
+00:00:54.771 --> 00:00:55.723
 Now the big picture.
 
 13
-00:00:56.587 --> 00:01:01.801
+00:00:56.587 --> 00:01:01.791
 What you built is a pretrained decoder. It continues documents. It doesn't answer questions.
 
 14
-00:01:02.151 --> 00:01:08.617
+00:01:02.255 --> 00:01:07.869
 Supervised fine tuning trains it further on example conversations, so it learns to respond as an assistant.
 
 15
-00:01:08.967 --> 00:01:16.163
+00:01:09.071 --> 00:01:15.074
 Then reinforcement learning, from human preferences or from automatic checks, pushes it toward answers that are preferred or correct.
 
 16
-00:01:16.513 --> 00:01:20.596
+00:01:16.617 --> 00:01:20.066
 Same transformer underneath. Track B does steps two and three for your tutor.
 
 17
-00:01:21.646 --> 00:01:23.130
+00:01:21.750 --> 00:01:22.678
 How far away is it?
 
 18
-00:01:23.480 --> 00:01:29.423
+00:01:23.584 --> 00:01:28.388
 Your model has about ten million parameters. GPT-3 had a hundred and seventy five billion.
 
 19
-00:01:29.773 --> 00:01:34.471
+00:01:29.877 --> 00:01:34.220
 You trained on a million characters. It trained on about three hundred billion tokens.
 
 20
-00:01:34.821 --> 00:01:41.310
+00:01:34.924 --> 00:01:40.228
 Your context is two hundred and fifty six characters. GPT-3 used two thousand and forty eight tokens.
 
 21
-00:01:41.660 --> 00:01:47.433
+00:01:41.763 --> 00:01:46.198
 And it used the subword tokenizer you'll build next. The architecture, though, is the one you just wrote.
 
 22
-00:01:48.483 --> 00:01:49.496
+00:01:48.586 --> 00:01:49.118
 Your turn.
 
 23
-00:01:49.846 --> 00:01:53.133
+00:01:49.949 --> 00:01:52.470
 After your break: where was your prediction wrong, and why?
 
 24
-00:01:53.483 --> 00:01:57.986
+00:01:53.586 --> 00:01:57.172
 And name three differences between your model and ChatGPT, besides size.
 
 25
-00:01:58.336 --> 00:02:00.603
+00:01:58.439 --> 00:02:00.948
 Pause, answer, then check it in the app.

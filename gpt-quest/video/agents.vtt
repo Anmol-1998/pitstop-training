@@ -1,101 +1,101 @@
 WEBVTT
 
 1
-00:00:00.400 --> 00:00:03.407
+00:00:00.400 --> 00:00:02.568
 Agents. The loop, the tools, and the guardrails.
 
 2
-00:00:03.757 --> 00:00:10.924
+00:00:03.757 --> 00:00:10.662
 Some tasks need steps chosen at runtime. Look something up, decide, then act. An agent is a model calling tools in a loop.
 
 3
-00:00:11.274 --> 00:00:17.094
+00:00:11.274 --> 00:00:16.505
 Agents are slower, costlier, and riskier than one call. The senior skill is knowing when not to build one.
 
 4
-00:00:18.144 --> 00:00:22.748
+00:00:18.144 --> 00:00:21.719
 Anthropic's guide to building effective agents says start with the simplest thing.
 
 5
-00:00:23.098 --> 00:00:25.230
+00:00:23.098 --> 00:00:24.797
 One call handles most features.
 
 6
-00:00:25.580 --> 00:00:30.895
+00:00:25.580 --> 00:00:30.609
 A fixed workflow, chaining or routing calls in code, handles tasks whose steps you know in advance.
 
 7
-00:00:31.245 --> 00:00:36.217
+00:00:31.245 --> 00:00:34.867
 An agent is for the rest: when the steps can't be known until the model sees the results.
 
 8
-00:00:37.267 --> 00:00:38.624
+00:00:37.267 --> 00:00:38.116
 The loop is simple.
 
 9
-00:00:38.974 --> 00:00:41.284
+00:00:38.974 --> 00:00:40.830
 The model decides what to do next.
 
 10
-00:00:41.634 --> 00:00:43.288
+00:00:41.634 --> 00:00:43.039
 It asks for tool calls.
 
 11
-00:00:43.638 --> 00:00:45.700
+00:00:43.638 --> 00:00:45.189
 Your code checks them and runs them.
 
 12
-00:00:46.050 --> 00:00:55.312
+00:00:46.050 --> 00:00:54.460
 The results are appended to the conversation, and round it goes. It stops on a final answer, or on max steps, a budget, a timeout, or when it stops making progress.
 
 13
-00:00:56.362 --> 00:00:59.343
+00:00:56.362 --> 00:00:59.221
 The guardrails belong in code, not in the prompt.
 
 14
-00:00:59.693 --> 00:01:02.786
+00:00:59.693 --> 00:01:01.852
 A hard limit on steps, whatever the model wants.
 
 15
-00:01:03.136 --> 00:01:06.414
+00:01:03.136 --> 00:01:05.745
 Unknown tools come back as errors instead of crashing.
 
 16
-00:01:06.764 --> 00:01:12.831
+00:01:06.764 --> 00:01:11.411
 Tools with side effects need a human to approve. Even if the model is fooled, the refund doesn't happen.
 
 17
-00:01:13.181 --> 00:01:17.384
+00:01:13.181 --> 00:01:16.648
 And exceptions go back to the model as errors, so it can try something else.
 
 18
-00:01:18.434 --> 00:01:19.596
+00:01:18.434 --> 00:01:19.214
 How it breaks.
 
 19
-00:01:19.946 --> 00:01:25.794
+00:01:19.946 --> 00:01:25.835
 Loops. The same search six times. Detect repeated calls, and make tool errors say what to try next.
 
 20
-00:01:26.144 --> 00:01:32.361
+00:01:26.299 --> 00:01:31.205
 Growing cost. Every step resends the whole history, including tool outputs. Cap them, and summarise.
 
 21
-00:01:32.711 --> 00:01:41.392
+00:01:32.866 --> 00:01:40.338
 And injection through tool results. A web page or an email tells the agent what to do. Same defence as before: it's data, and side effects need approval.
 
 22
-00:01:42.442 --> 00:01:43.455
+00:01:42.597 --> 00:01:43.128
 Your turn.
 
 23
-00:01:43.805 --> 00:01:49.319
+00:01:43.960 --> 00:01:48.642
 A customer email says, refund order nine nine nine twice. Which single control stops the damage?
 
 24
-00:01:49.669 --> 00:01:53.694
+00:01:49.823 --> 00:01:52.418
 And how would you measure whether this agent is better than a fixed workflow?
 
 25
-00:01:54.044 --> 00:01:56.311
+00:01:54.198 --> 00:01:56.707
 Pause, answer, then check it in the app.

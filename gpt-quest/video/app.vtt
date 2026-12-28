@@ -1,125 +1,125 @@
 WEBVTT
 
 1
-00:00:00.400 --> 00:00:02.407
+00:00:00.400 --> 00:00:02.497
 The app, and spaced repetition.
 
 2
-00:00:02.757 --> 00:00:09.272
+00:00:02.961 --> 00:00:08.381
 A model is not a product. The product is the request flow, the storage, the latency, and the learning loop around it.
 
 3
-00:00:09.622 --> 00:00:12.694
+00:00:09.826 --> 00:00:12.356
 This is where your backend experience is the advantage.
 
 4
-00:00:13.744 --> 00:00:15.226
+00:00:13.948 --> 00:00:14.980
 Follow one request.
 
 5
-00:00:15.576 --> 00:00:17.429
+00:00:15.780 --> 00:00:17.294
 The learner types a sentence.
 
 6
-00:00:17.779 --> 00:00:23.183
+00:00:17.983 --> 00:00:23.241
 Your API validates it and builds the prompt: system prompt, recent history, the new sentence.
 
 7
-00:00:23.533 --> 00:00:28.136
+00:00:23.737 --> 00:00:27.416
 The model server generates the correction. This is the slow part, by far.
 
 8
-00:00:28.486 --> 00:00:32.089
+00:00:28.690 --> 00:00:32.313
 Parse the reply as JSON, and validate it against a schema.
 
 9
-00:00:32.439 --> 00:00:35.632
+00:00:32.777 --> 00:00:35.756
 Save each mistake: sentence, fix, type, date.
 
 10
-00:00:35.982 --> 00:00:38.353
+00:00:36.320 --> 00:00:38.287
 And turn mistakes into review cards.
 
 11
-00:00:39.403 --> 00:00:42.159
+00:00:39.741 --> 00:00:41.982
 Spaced repetition makes the corrections stick.
 
 12
-00:00:42.509 --> 00:00:45.224
+00:00:42.847 --> 00:00:44.850
 Get a card right, and it comes back after a day.
 
 13
-00:00:45.574 --> 00:00:47.292
+00:00:45.912 --> 00:00:47.406
 Right again: six days.
 
 14
-00:00:47.642 --> 00:00:53.875
+00:00:47.980 --> 00:00:53.565
 After that, the interval multiplies by an ease factor, about two and a half. Fifteen days, then over a month.
 
 15
-00:00:54.225 --> 00:01:01.419
+00:00:54.563 --> 00:01:00.706
 Get it wrong, and it comes back tomorrow. That's the classic SM-2 algorithm. FSRS is the modern, more accurate one.
 
 16
-00:01:02.469 --> 00:01:05.055
+00:01:02.807 --> 00:01:04.882
 Latency is arithmetic, then measurement.
 
 17
-00:01:05.405 --> 00:01:09.686
+00:01:05.743 --> 00:01:09.257
 A sixty token reply at twenty tokens per second, as an example…
 
 18
-00:01:10.036 --> 00:01:12.886
+00:01:10.374 --> 00:01:12.722
 is three seconds, plus the time to read the prompt.
 
 19
-00:01:13.236 --> 00:01:19.613
+00:01:13.574 --> 00:01:19.136
 Measure it for real: the median and the ninety fifth percentile over a hundred requests. One timing tells you nothing.
 
 20
-00:01:20.663 --> 00:01:21.827
+00:01:21.001 --> 00:01:21.781
 How it breaks.
 
 21
-00:01:22.177 --> 00:01:30.574
+00:01:22.515 --> 00:01:30.402
 Invalid JSON. Small models break format. Validate, retry once, or constrain the output with a grammar, which llama.cpp supports.
 
 22
-00:01:30.924 --> 00:01:36.511
+00:01:31.262 --> 00:01:36.439
 Timeouts. Set one, and stream tokens to the screen instead of making the user stare at a spinner.
 
 23
-00:01:36.861 --> 00:01:44.253
+00:01:37.199 --> 00:01:44.337
 And concurrency. A model on a laptop serves one request at a time. Under load you need a queue, or a server that batches requests.
 
 24
-00:01:45.303 --> 00:01:46.496
+00:01:45.641 --> 00:01:46.332
 In production.
 
 25
-00:01:46.846 --> 00:01:52.604
+00:01:47.184 --> 00:01:53.161
 Models are quantised for serving, often to four or five bits per weight, in formats like GGUF.
 
 26
-00:01:52.954 --> 00:01:58.982
+00:01:53.625 --> 00:01:59.304
 Servers like vLLM batch requests from many users together on one GPU, continuously.
 
 27
-00:01:59.332 --> 00:02:08.942
+00:02:00.003 --> 00:02:08.310
 And teams track latency, token counts, error rates and cost per thousand requests, release by release. That's the evidence a senior engineer brings to a design review.
 
 28
-00:02:09.992 --> 00:02:11.005
+00:02:10.663 --> 00:02:11.194
 Your turn.
 
 29
-00:02:11.355 --> 00:02:18.887
+00:02:12.026 --> 00:02:18.289
 Median latency two point one seconds, ninety fifth percentile nine point eight. What could cause that gap, and how would you find out?
 
 30
-00:02:19.237 --> 00:02:24.124
+00:02:19.908 --> 00:02:24.285
 And the model returns broken JSON three percent of the time. Design the handling.
 
 31
-00:02:24.474 --> 00:02:26.741
+00:02:25.145 --> 00:02:27.653
 Pause, answer, then check it in the app.

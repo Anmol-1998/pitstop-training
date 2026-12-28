@@ -1,113 +1,113 @@
 WEBVTT
 
 1
-00:00:00.400 --> 00:00:03.481
+00:00:00.400 --> 00:00:02.970
 The tokenizer, and the train and validation split.
 
 2
-00:00:03.831 --> 00:00:09.168
+00:00:03.831 --> 00:00:08.391
 Neural networks only see numbers. The tokenizer is the bridge between text and numbers.
 
 3
-00:00:09.518 --> 00:00:13.188
+00:00:09.518 --> 00:00:13.155
 And the split is how you'll know whether the model learned anything real.
 
 4
-00:00:14.238 --> 00:00:16.390
+00:00:14.238 --> 00:00:15.960
 A tokenizer has two functions.
 
 5
-00:00:16.740 --> 00:00:18.027
+00:00:16.740 --> 00:00:17.731
 Start with text.
 
 6
-00:00:18.377 --> 00:00:22.883
+00:00:18.377 --> 00:00:22.475
 Encode turns every character into its position in the sorted vocabulary.
 
 7
-00:00:23.233 --> 00:00:31.320
+00:00:23.233 --> 00:00:30.000
 Decode turns those numbers back into text. The one property that must always hold: decoding an encoding gives back exactly the original.
 
 8
-00:00:32.370 --> 00:00:34.254
+00:00:32.370 --> 00:00:33.933
 In code, it's four lines.
 
 9
-00:00:34.604 --> 00:00:38.271
+00:00:34.604 --> 00:00:37.231
 Two dictionaries. String to integer, and integer to string.
 
 10
-00:00:38.621 --> 00:00:41.746
+00:00:38.621 --> 00:00:40.545
 Encode and decode just look characters up in them.
 
 11
-00:00:42.096 --> 00:00:45.350
+00:00:42.096 --> 00:00:45.396
 Then encode the entire file into one long tensor.
 
 12
-00:00:45.700 --> 00:00:52.450
+00:00:45.860 --> 00:00:51.187
 Its type is long, sixty four bit integers, because the embedding layer later uses these numbers as row indices.
 
 13
-00:00:53.500 --> 00:00:55.807
+00:00:53.660 --> 00:00:55.625
 Why don't real models use characters?
 
 14
-00:00:56.157 --> 00:01:00.219
+00:00:56.317 --> 00:00:59.177
 A passage of English that takes about four hundred character tokens…
 
 15
-00:01:00.569 --> 00:01:06.711
+00:01:00.729 --> 00:01:05.182
 takes only about a hundred subword tokens, because an English subword averages around four characters.
 
 16
-00:01:07.061 --> 00:01:16.610
+00:01:07.221 --> 00:01:16.093
 Fewer tokens means more text fits in the context window, and every training step costs less. The price is a vocabulary of fifty thousand instead of sixty five.
 
 17
-00:01:17.660 --> 00:01:18.904
+00:01:17.820 --> 00:01:18.488
 Now the split.
 
 18
-00:01:19.254 --> 00:01:21.753
+00:01:19.414 --> 00:01:21.098
 Keep the first ninety percent for training.
 
 19
-00:01:22.103 --> 00:01:25.847
+00:01:22.263 --> 00:01:25.058
 Hold back the last ten percent. The model never trains on it.
 
 20
-00:01:26.197 --> 00:01:36.522
+00:01:26.357 --> 00:01:34.919
 Validation loss answers one question: does the model do well on text it has never seen? If training loss keeps falling while validation loss rises, it's memorising, not learning.
 
 21
-00:01:37.572 --> 00:01:39.159
+00:01:37.732 --> 00:01:38.885
 Three classic mistakes.
 
 22
-00:01:39.509 --> 00:01:48.058
+00:01:39.669 --> 00:01:47.008
 Splitting at random positions. Each validation character still has its neighbours in training, so it isn't unseen text. Split by contiguous blocks.
 
 23
-00:01:48.408 --> 00:01:55.212
+00:01:48.568 --> 00:01:55.129
 Leakage. The same text in both sets, for example duplicated documents. Validation looks great and means nothing.
 
 24
-00:01:55.562 --> 00:02:05.210
+00:01:55.722 --> 00:02:03.262
 And tuning too hard against validation. After a hundred experiments it has quietly become training data. Serious projects keep a third, final test set for this reason.
 
 25
-00:02:06.260 --> 00:02:07.273
+00:02:06.420 --> 00:02:06.951
 Your turn.
 
 26
-00:02:07.623 --> 00:02:14.537
+00:02:07.783 --> 00:02:13.822
 Training loss one point two, validation loss two point one, and the gap keeps growing. What is happening, and what would you try?
 
 27
-00:02:14.887 --> 00:02:18.266
+00:02:15.047 --> 00:02:17.736
 And why split by position instead of shuffling characters?
 
 28
-00:02:18.616 --> 00:02:20.892
+00:02:18.776 --> 00:02:21.284
 Pause, answer, then check it in the app.

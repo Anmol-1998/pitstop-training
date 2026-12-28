@@ -1,117 +1,117 @@
 WEBVTT
 
 1
-00:00:00.400 --> 00:00:02.412
+00:00:00.400 --> 00:00:02.371
 The bigram model, and the loss.
 
 2
-00:00:02.762 --> 00:00:08.398
+00:00:02.835 --> 00:00:08.018
 This is the smallest possible language model, and it already has the exact interface of GPT.
 
 3
-00:00:08.748 --> 00:00:13.911
+00:00:08.821 --> 00:00:13.795
 Token ids in, scores for the next token out, and one number that says how wrong it was.
 
 4
-00:00:14.961 --> 00:00:16.989
+00:00:15.034 --> 00:00:16.495
 The whole model is one table.
 
 5
-00:00:17.339 --> 00:00:22.901
+00:00:17.412 --> 00:00:22.190
 Each row belongs to the current character. The row holds a score for every possible next character.
 
 6
-00:00:23.251 --> 00:00:29.614
+00:00:23.324 --> 00:00:28.438
 In PyTorch that's an embedding of sixty five by sixty five. Four thousand two hundred and twenty five numbers.
 
 7
-00:00:29.964 --> 00:00:34.186
+00:00:30.037 --> 00:00:33.721
 Training simply adjusts those scores, so likely next characters score higher.
 
 8
-00:00:35.236 --> 00:00:36.549
+00:00:35.309 --> 00:00:36.183
 Follow the shapes.
 
 9
-00:00:36.899 --> 00:00:40.089
+00:00:36.972 --> 00:00:40.072
 A batch of ids, shape B by T. Four by eight.
 
 10
-00:00:40.439 --> 00:00:46.517
+00:00:40.536 --> 00:00:45.959
 Every id looks up its row of sixty five scores. These are the logits, shape four by eight by sixty five.
 
 11
-00:00:46.867 --> 00:00:53.726
+00:00:46.964 --> 00:00:52.968
 PyTorch's cross entropy wants two dimensions, so we flatten to thirty two rows of sixty five, and thirty two targets.
 
 12
-00:00:54.776 --> 00:00:56.665
+00:00:54.873 --> 00:00:56.148
 The loss is cross entropy.
 
 13
-00:00:57.015 --> 00:01:02.515
+00:00:57.112 --> 00:01:01.113
 Take the probability the model gave to the correct next character, and compute minus its log.
 
 14
-00:01:02.865 --> 00:01:10.840
+00:01:02.962 --> 00:01:10.400
 Certain and right gives zero. Fifty fifty gives about point seven. One percent gives four point six. Confident and wrong is punished hard.
 
 15
-00:01:11.890 --> 00:01:15.255
+00:01:11.987 --> 00:01:14.472
 Here's the check senior engineers do before training anything.
 
 16
-00:01:15.605 --> 00:01:25.190
+00:01:15.702 --> 00:01:25.292
 An untrained model guesses roughly uniformly over sixty five characters, so the loss should start near minus log of one over sixty five. Four point one seven.
 
 17
-00:01:25.540 --> 00:01:35.560
+00:01:25.756 --> 00:01:33.994
 You'll see a bit above that, because random weights aren't perfectly uniform. If you see ten or more, your initialisation or your loss call is wrong. Stop and fix it before training.
 
 18
-00:01:36.610 --> 00:01:38.145
+00:01:36.826 --> 00:01:37.879
 Three ways this breaks.
 
 19
-00:01:38.494 --> 00:01:48.177
+00:01:38.710 --> 00:01:47.131
 Applying softmax yourself before cross entropy. The function expects raw logits and applies log softmax internally. Doing it twice still runs, it just learns badly.
 
 20
-00:01:48.527 --> 00:01:54.130
+00:01:48.743 --> 00:01:53.078
 Reshaping logits but not targets. You get a shape error if you're lucky, misaligned targets if you're not.
 
 21
-00:01:54.480 --> 00:02:01.128
+00:01:54.696 --> 00:02:00.514
 And a loss stuck at exactly four point one seven means nothing is learning. Check that gradients actually reach the weights.
 
 22
-00:02:02.178 --> 00:02:03.991
+00:02:02.394 --> 00:02:03.677
 What production systems do.
 
 23
-00:02:04.341 --> 00:02:11.071
+00:02:04.557 --> 00:02:10.216
 Every large language model is pretrained with this same next token cross entropy. Only the model in the middle changes.
 
 24
-00:02:11.421 --> 00:02:20.758
+00:02:11.637 --> 00:02:20.794
 Papers often report perplexity, e to the loss. A loss of four point one seven is a perplexity of sixty five: as unsure as picking from sixty five options.
 
 25
-00:02:21.108 --> 00:02:28.287
+00:02:21.324 --> 00:02:28.431
 And real training code skips some positions, like padding, with an ignore index. You'll use exactly that when fine tuning the tutor.
 
 26
-00:02:29.337 --> 00:02:30.351
+00:02:29.553 --> 00:02:30.084
 Your turn.
 
 27
-00:02:30.701 --> 00:02:35.350
+00:02:30.917 --> 00:02:35.081
 With a vocabulary of a thousand tokens, what loss should an untrained model show?
 
 28
-00:02:35.700 --> 00:02:39.462
+00:02:35.916 --> 00:02:38.889
 And if your very first loss is point three, what is almost certainly wrong?
 
 29
-00:02:39.812 --> 00:02:42.088
+00:02:40.028 --> 00:02:42.537
 Pause, answer, then check it in the app.

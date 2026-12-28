@@ -1,113 +1,113 @@
 WEBVTT
 
 1
-00:00:00.400 --> 00:00:01.770
+00:00:00.400 --> 00:00:01.314
 The averaging trick.
 
 2
-00:00:02.120 --> 00:00:06.993
+00:00:02.120 --> 00:00:06.278
 This is the mathematical heart of self attention, before any learning is involved.
 
 3
-00:00:07.343 --> 00:00:13.458
+00:00:07.343 --> 00:00:12.511
 How can every position gather information from the positions before it, efficiently, and never from the future?
 
 4
-00:00:14.508 --> 00:00:17.457
+00:00:14.508 --> 00:00:16.705
 Start with a lower triangular matrix of ones.
 
 5
-00:00:17.807 --> 00:00:22.757
+00:00:17.807 --> 00:00:22.109
 Row t has ones up to position t, and zeros after. The zeros hide the future.
 
 6
-00:00:23.107 --> 00:00:27.647
+00:00:23.107 --> 00:00:26.770
 Divide each row by its sum, and each row becomes an average over the past.
 
 7
-00:00:27.997 --> 00:00:36.407
+00:00:27.997 --> 00:00:35.408
 Multiply this by the token vectors, and one matrix multiply computes every running average at once. On a GPU that's far faster than a loop.
 
 8
-00:00:37.457 --> 00:00:39.616
+00:00:37.457 --> 00:00:39.716
 Now the version attention builds on.
 
 9
-00:00:39.966 --> 00:00:44.941
+00:00:40.180 --> 00:00:44.694
 Start from a matrix of scores. All zeros means every position is equally relevant.
 
 10
-00:00:45.291 --> 00:00:47.982
+00:00:45.505 --> 00:00:48.045
 Set the future positions to minus infinity.
 
 11
-00:00:48.332 --> 00:00:55.092
+00:00:48.546 --> 00:00:54.456
 Softmax turns minus infinity into exactly zero, and makes each row sum to one. Same averages as before.
 
 12
-00:00:55.442 --> 00:01:00.011
+00:00:55.656 --> 00:00:59.270
 Then multiply by x. The same weights apply to every sequence in the batch.
 
 13
-00:01:01.061 --> 00:01:03.264
+00:01:01.275 --> 00:01:03.212
 Why bother with the softmax version?
 
 14
-00:01:03.614 --> 00:01:10.415
+00:01:03.828 --> 00:01:09.913
 Because the scores don't have to be zeros. Any numbers work, and softmax still gives a weighted average that respects the mask.
 
 15
-00:01:10.765 --> 00:01:17.123
+00:01:10.979 --> 00:01:16.869
 In the next mission, the scores come from the data itself. Each token decides how relevant every earlier token is.
 
 16
-00:01:17.473 --> 00:01:21.867
+00:01:17.687 --> 00:01:21.229
 A learned, causal, weighted average over the past. That is self attention.
 
 17
-00:01:22.917 --> 00:01:24.079
+00:01:23.131 --> 00:01:23.911
 How it breaks.
 
 18
-00:01:24.429 --> 00:01:33.407
+00:01:24.643 --> 00:01:32.613
 Mask with zero instead of minus infinity, and the future still gets weight, because e to the zero is one. Training loss looks amazing, generation is garbage.
 
 19
-00:01:33.757 --> 00:01:39.448
+00:01:33.971 --> 00:01:38.630
 Softmax over the wrong dimension normalises columns instead of rows. No error, just wrong.
 
 20
-00:01:39.798 --> 00:01:45.867
+00:01:40.012 --> 00:01:45.424
 The senior habit here: build the slow obvious version, and assert the fast version matches it with all close.
 
 21
-00:01:46.917 --> 00:01:48.110
+00:01:47.131 --> 00:01:47.822
 In production.
 
 22
-00:01:48.460 --> 00:01:56.265
+00:01:48.674 --> 00:01:55.912
 Real models use the same mask, inside fused kernels like flash attention, which never even store the full T by T matrix in memory.
 
 23
-00:01:56.615 --> 00:02:04.599
+00:01:56.829 --> 00:02:03.754
 Because that matrix is the real cost of attention. It grows with the square of the context length. Double the context, four times the attention work.
 
 24
-00:02:04.949 --> 00:02:09.835
+00:02:05.163 --> 00:02:08.725
 And every GPT style model uses exactly this lower triangular mask.
 
 25
-00:02:10.885 --> 00:02:11.899
+00:02:11.099 --> 00:02:11.630
 Your turn.
 
 26
-00:02:12.249 --> 00:02:19.296
+00:02:12.463 --> 00:02:19.442
 What does softmax of one, one, minus infinity, minus infinity give? And softmax of two, zero, minus infinity?
 
 27
-00:02:19.646 --> 00:02:26.140
+00:02:19.906 --> 00:02:24.864
 And if the context grows from four thousand to thirty two thousand tokens, how much bigger is each attention matrix?
 
 28
-00:02:26.490 --> 00:02:28.757
+00:02:26.750 --> 00:02:29.258
 Pause, answer, then check it in the app.

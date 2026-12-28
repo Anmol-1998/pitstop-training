@@ -1,121 +1,121 @@
 WEBVTT
 
 1
-00:00:00.400 --> 00:00:01.920
+00:00:00.400 --> 00:00:01.744
 Fine tune, with LoRA.
 
 2
-00:00:02.270 --> 00:00:06.507
+00:00:02.270 --> 00:00:05.334
 Full fine tuning of even a small model doesn't fit on a free GPU.
 
 3
-00:00:06.857 --> 00:00:10.982
+00:00:06.857 --> 00:00:10.961
 LoRA is how almost everyone fine tunes open models on a budget.
 
 4
-00:00:12.032 --> 00:00:13.688
+00:00:12.032 --> 00:00:13.579
 Why not train all the weights?
 
 5
-00:00:14.038 --> 00:00:23.055
+00:00:14.042 --> 00:00:23.130
 With mixed precision and the Adam optimizer, each trained parameter costs roughly sixteen bytes: weights, gradients, a full precision copy and two optimizer states.
 
 6
-00:00:23.405 --> 00:00:29.836
+00:00:23.594 --> 00:00:29.405
 For one and a half billion parameters, that's about twenty four gigabytes, before activations. A T4 has sixteen.
 
 7
-00:00:30.886 --> 00:00:33.622
+00:00:31.075 --> 00:00:33.341
 LoRA keeps the original weight matrix frozen.
 
 8
-00:00:33.972 --> 00:00:37.344
+00:00:34.161 --> 00:00:37.354
 The original matrix W stays exactly as it was.
 
 9
-00:00:37.694 --> 00:00:44.499
+00:00:37.883 --> 00:00:43.773
 And learns the change as a product of two thin matrices, B times A, with a small rank r, like eight or sixteen.
 
 10
-00:00:44.849 --> 00:00:49.330
+00:00:45.038 --> 00:00:48.498
 B starts at zero, so training begins exactly at the base model's behaviour.
 
 11
-00:00:50.380 --> 00:00:51.653
+00:00:50.569 --> 00:00:51.313
 The arithmetic.
 
 12
-00:00:52.003 --> 00:00:56.928
+00:00:52.192 --> 00:00:56.537
 A two thousand and forty eight square matrix has about four point two million numbers.
 
 13
-00:00:57.278 --> 00:01:01.103
+00:00:57.467 --> 00:01:00.746
 LoRA at rank eight trains thirty two thousand. Under one percent.
 
 14
-00:01:01.453 --> 00:01:06.096
+00:01:01.642 --> 00:01:05.108
 Gradients and optimizer state are only needed for those, which is why it fits.
 
 15
-00:01:07.146 --> 00:01:10.465
+00:01:07.335 --> 00:01:10.271
 The setup, with Hugging Face PEFT and TRL.
 
 16
-00:01:10.815 --> 00:01:17.656
+00:01:11.004 --> 00:01:17.252
 Rank sixteen, applied to the attention projections. Module names differ between model families, so check yours.
 
 17
-00:01:18.006 --> 00:01:27.296
+00:01:18.195 --> 00:01:27.317
 Two epochs, learning rate two times ten to the minus four, higher than full fine tuning would use. Batch four with four accumulation steps, so an effective batch of sixteen.
 
 18
-00:01:27.646 --> 00:01:31.376
+00:01:27.835 --> 00:01:30.944
 Train, and save. You only save the adapter, a few megabytes.
 
 19
-00:01:32.426 --> 00:01:33.588
+00:01:32.615 --> 00:01:33.395
 How it breaks.
 
 20
-00:01:33.938 --> 00:01:41.931
+00:01:34.127 --> 00:01:40.844
 Learning rate too high. The model loses what it knew and produces fluent nonsense. Watch validation loss, and sample outputs during training.
 
 21
-00:01:42.281 --> 00:01:48.869
+00:01:42.470 --> 00:01:48.329
 Wrong target module names. They differ between architectures. Print the model's module names before you configure.
 
 22
-00:01:49.219 --> 00:01:56.965
+00:01:49.408 --> 00:01:56.369
 And computing loss on the user's text. You want the model to learn the replies, not the learner's mistakes. Train on assistant tokens only.
 
 23
-00:01:58.015 --> 00:01:59.208
+00:01:58.204 --> 00:01:58.895
 In production.
 
 24
-00:01:59.558 --> 00:02:06.299
+00:01:59.747 --> 00:02:06.827
 QLoRA loads the base model in four bits and trains sixteen bit adapters, so bigger models fit on the same GPU.
 
 25
-00:02:06.649 --> 00:02:12.334
+00:02:07.291 --> 00:02:12.789
 And adapters are small files. One base model, one adapter per language, swapped at load time.
 
 26
-00:02:12.684 --> 00:02:21.560
+00:02:13.326 --> 00:02:21.537
 Inference servers like vLLM can serve many adapters on one base model at the same time. That's exactly the architecture a multi language tutor wants.
 
 27
-00:02:22.610 --> 00:02:23.624
+00:02:23.252 --> 00:02:23.783
 Your turn.
 
 28
-00:02:23.974 --> 00:02:31.053
+00:02:24.616 --> 00:02:30.931
 A four thousand and ninety six square matrix with rank sixteen. How many LoRA parameters, and what fraction of the matrix is that?
 
 29
-00:02:31.403 --> 00:02:35.835
+00:02:32.045 --> 00:02:35.693
 And after training, the tutor writes fluent but wrong German. What do you check first?
 
 30
-00:02:36.185 --> 00:02:38.452
+00:02:36.827 --> 00:02:39.335
 Pause, answer, then check it in the app.

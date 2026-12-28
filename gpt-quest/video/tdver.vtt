@@ -1,109 +1,109 @@
 WEBVTT
 
 1
-00:00:00.400 --> 00:00:02.249
+00:00:00.400 --> 00:00:01.681
 Version the data pipeline.
 
 2
-00:00:02.599 --> 00:00:10.913
+00:00:02.599 --> 00:00:09.546
 In fine tuning, the data is the product. If you can't say exactly which examples trained adapter three, you can't reproduce it or explain a regression.
 
 3
-00:00:11.263 --> 00:00:14.856
+00:00:11.263 --> 00:00:15.084
 A file called train final version two fixed is not a version.
 
 4
-00:00:15.906 --> 00:00:18.156
+00:00:15.906 --> 00:00:17.315
 Make it a pipeline, not a folder.
 
 5
-00:00:18.506 --> 00:00:22.665
+00:00:18.506 --> 00:00:22.533
 Sources: a learner corpus, generated dialogues, your own writing.
 
 6
-00:00:23.015 --> 00:00:23.913
+00:00:23.015 --> 00:00:24.133
 Clean.
 
 7
-00:00:24.263 --> 00:00:27.003
+00:00:24.597 --> 00:00:26.828
 Remove duplicates by normalising and hashing.
 
 8
-00:00:27.353 --> 00:00:29.858
+00:00:27.687 --> 00:00:29.638
 Remove anything that overlaps the test set.
 
 9
-00:00:30.208 --> 00:00:36.135
+00:00:30.542 --> 00:00:35.630
 Then split and write the training files. Every step is a script, and nobody edits the outputs by hand.
 
 10
-00:00:37.185 --> 00:00:39.255
+00:00:37.519 --> 00:00:39.254
 Every run writes a manifest.
 
 11
-00:00:39.605 --> 00:00:43.585
+00:00:39.939 --> 00:00:44.274
 For each output file, its SHA-256 and its row count.
 
 12
-00:00:43.935 --> 00:00:51.956
+00:00:44.738 --> 00:00:51.589
 A dataset id computed from those hashes. Same content, same id. One byte changed, new id. File order and time don't matter.
 
 13
-00:00:52.306 --> 00:00:54.461
+00:00:53.109 --> 00:00:55.177
 The git commit of the pipeline scripts.
 
 14
-00:00:54.811 --> 00:00:58.584
+00:00:55.640 --> 00:00:58.521
 And for generated data, the generator model and prompt version.
 
 15
-00:00:59.634 --> 00:01:03.953
+00:01:00.463 --> 00:01:04.252
 Log the funnel: rows in and out of every step. These counts are illustrative.
 
 16
-00:01:04.303 --> 00:01:05.768
+00:01:05.132 --> 00:01:06.102
 Twelve thousand raw.
 
 17
-00:01:06.118 --> 00:01:07.554
+00:01:06.947 --> 00:01:08.162
 Cleaning removes some.
 
 18
-00:01:07.904 --> 00:01:09.857
+00:01:08.733 --> 00:01:10.150
 Deduplication removes more.
 
 19
-00:01:10.207 --> 00:01:17.446
+00:01:11.036 --> 00:01:16.921
 And test overlap removal a few. A step that suddenly drops forty percent of rows is a bug you catch here, not in the scores.
 
 20
-00:01:18.496 --> 00:01:19.660
+00:01:19.325 --> 00:01:20.105
 How it breaks.
 
 21
-00:01:20.010 --> 00:01:24.400
+00:01:20.839 --> 00:01:24.927
 Hand edits to an output file. The next pipeline run silently undoes them.
 
 22
-00:01:24.750 --> 00:01:29.627
+00:01:25.579 --> 00:01:29.806
 A timestamp or random id in the version. Identical data gets a new id every run.
 
 23
-00:01:29.977 --> 00:01:38.102
+00:01:30.806 --> 00:01:37.905
 And a test set edited in place. Last month's scores are no longer comparable, and nobody notices. A new test set version means a new baseline.
 
 24
-00:01:39.152 --> 00:01:40.165
+00:01:39.981 --> 00:01:40.512
 Your turn.
 
 25
-00:01:40.515 --> 00:01:46.998
+00:01:41.344 --> 00:01:47.423
 An adapter trained last month scored better than today's, with the same training config. How do your logs tell you what changed?
 
 26
-00:01:47.348 --> 00:01:52.363
+00:01:48.177 --> 00:01:52.265
 And you added fifteen sentences to the test set. What must you do before comparing scores?
 
 27
-00:01:52.713 --> 00:01:54.980
+00:01:53.542 --> 00:01:56.051
 Pause, answer, then check it in the app.

@@ -1,113 +1,113 @@
 WEBVTT
 
 1
-00:00:00.400 --> 00:00:01.856
+00:00:00.400 --> 00:00:01.602
 Build the training data.
 
 2
-00:00:02.206 --> 00:00:08.929
+00:00:02.206 --> 00:00:07.763
 Fine tuning mostly teaches behaviour and format, and the model copies whatever your data shows, including its mistakes.
 
 3
-00:00:09.279 --> 00:00:11.901
+00:00:09.279 --> 00:00:11.334
 So in practice, the data is the product.
 
 4
-00:00:12.951 --> 00:00:16.424
+00:00:12.951 --> 00:00:15.859
 Each example is one line of JSON, in chat format.
 
 5
-00:00:16.774 --> 00:00:19.509
+00:00:16.774 --> 00:00:19.021
 A system message, the same one the app will use.
 
 6
-00:00:19.859 --> 00:00:21.828
+00:00:19.859 --> 00:00:21.230
 A realistic learner message.
 
 7
-00:00:22.178 --> 00:00:31.356
+00:00:22.178 --> 00:00:30.807
 And the assistant reply, in exactly the format you want back. Consistency matters: if half your examples explain and half don't, the model will be inconsistent too.
 
 8
-00:00:32.406 --> 00:00:34.096
+00:00:32.406 --> 00:00:33.686
 Three kinds of examples.
 
 9
-00:00:34.446 --> 00:00:42.060
+00:00:34.446 --> 00:00:40.505
 Corrections: a learner sentence, the fix, and a short reason. cLang-8 has real learner corrections for English, German and Russian.
 
 10
-00:00:42.410 --> 00:00:49.157
+00:00:42.410 --> 00:00:48.574
 Correct sentences where the right answer is: no change. Leave these out and the model learns that something is always wrong.
 
 11
-00:00:49.507 --> 00:00:56.543
+00:00:49.507 --> 00:00:55.738
 And conversations. Start with two to five hundred short dialogues. A few hundred clean examples beat thousands of noisy ones.
 
 12
-00:00:57.593 --> 00:01:01.843
+00:00:57.593 --> 00:01:01.209
 For other languages, you'll generate data with a strong model. Do it safely.
 
 13
-00:01:02.193 --> 00:01:07.494
+00:01:02.193 --> 00:01:06.854
 Vary the prompts: topics, mistake types, levels. Otherwise every example looks the same.
 
 14
-00:01:07.844 --> 00:01:13.004
+00:01:07.844 --> 00:01:11.928
 Check at least one in ten by hand. If more than a few are wrong, fix the prompt and regenerate.
 
 15
-00:01:13.354 --> 00:01:16.094
+00:01:13.354 --> 00:01:15.584
 Remove duplicates by normalising and hashing.
 
 16
-00:01:16.444 --> 00:01:19.207
+00:01:16.444 --> 00:01:19.020
 And remove anything that overlaps your test set.
 
 17
-00:01:20.257 --> 00:01:21.423
+00:01:20.257 --> 00:01:21.037
 How it breaks.
 
 18
-00:01:21.773 --> 00:01:28.487
+00:01:21.773 --> 00:01:28.289
 Wrong labels. If five percent of your corrections are wrong, the model learns those errors too, and states them confidently.
 
 19
-00:01:28.837 --> 00:01:33.262
+00:01:28.837 --> 00:01:33.069
 No examples of correct sentences, and it starts correcting perfect German.
 
 20
-00:01:33.612 --> 00:01:38.487
+00:01:33.612 --> 00:01:37.754
 And inconsistent formatting. If the replies vary, your app can't parse them reliably.
 
 21
-00:01:39.537 --> 00:01:40.731
+00:01:39.537 --> 00:01:40.228
 In production.
 
 22
-00:01:41.081 --> 00:01:45.883
+00:01:41.081 --> 00:01:45.072
 Datasets are versioned, and every training run records exactly which data it used.
 
 23
-00:01:46.233 --> 00:01:49.140
+00:01:46.233 --> 00:01:48.550
 Each example's source and license are recorded.
 
 24
-00:01:49.490 --> 00:01:55.460
+00:01:49.489 --> 00:01:54.748
 And people actually read samples of the data every iteration. Most model problems are data problems.
 
 25
-00:01:56.510 --> 00:01:57.527
+00:01:56.509 --> 00:01:57.041
 Your turn.
 
 26
-00:01:57.877 --> 00:02:04.171
+00:01:57.876 --> 00:02:02.807
 Four hundred corrections and no correct sentences. Predict the keep rate after fine tuning, and say what you'd add.
 
 27
-00:02:04.521 --> 00:02:09.631
+00:02:04.520 --> 00:02:08.814
 And your hand check finds three wrong out of twenty generated examples. What do you do next?
 
 28
-00:02:09.981 --> 00:02:12.256
+00:02:09.980 --> 00:02:12.489
 Pause, answer, then check it in the app.

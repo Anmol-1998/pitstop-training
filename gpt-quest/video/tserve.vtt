@@ -1,109 +1,109 @@
 WEBVTT
 
 1
-00:00:00.400 --> 00:00:05.073
+00:00:00.400 --> 00:00:04.220
 Compare serving setups: llama.cpp, Ollama, and vLLM.
 
 2
-00:00:05.423 --> 00:00:10.304
+00:00:05.423 --> 00:00:09.987
 Which server should I use has no answer without your model, your hardware and your traffic.
 
 3
-00:00:10.654 --> 00:00:14.818
+00:00:10.654 --> 00:00:14.074
 The senior answer is a measurement plan, a table, and a decision record.
 
 4
-00:00:15.868 --> 00:00:17.288
+00:00:15.868 --> 00:00:16.762
 The three, briefly.
 
 5
-00:00:17.638 --> 00:00:27.275
+00:00:17.638 --> 00:00:26.239
 llama.cpp runs quantised GGUF models on CPUs, Apple Silicon and CUDA GPUs, and its server speaks the OpenAI chat format.
 
 6
-00:00:27.625 --> 00:00:35.134
+00:00:27.625 --> 00:00:35.107
 Ollama runs the same kind of model files with model management built in. Its API listens on port 11434.
 
 7
-00:00:35.484 --> 00:00:44.417
+00:00:35.571 --> 00:00:44.064
 vLLM is built for GPU throughput: PagedAttention for the KV cache, continuous batching, and serving many LoRA adapters on one base model.
 
 8
-00:00:45.467 --> 00:00:48.798
+00:00:45.554 --> 00:00:48.346
 Then a fair comparison. Hold everything else fixed.
 
 9
-00:00:49.148 --> 00:00:54.142
+00:00:49.235 --> 00:00:52.885
 The same fine tuned weights. Merge the adapter into the base model before you convert it.
 
 10
-00:00:54.492 --> 00:00:59.967
+00:00:54.579 --> 00:00:59.356
 The same two hundred sentences, greedy decoding, the same max tokens, warm up dropped.
 
 11
-00:01:00.317 --> 00:01:08.615
+00:01:00.404 --> 00:01:07.776
 And name what you can't hold fixed. A four bit file is not the same model as sixteen bit weights, so re run your fix and keep suite on every setup.
 
 12
-00:01:09.665 --> 00:01:11.688
+00:01:09.752 --> 00:01:11.578
 Measure decode speed carefully.
 
 13
-00:01:12.038 --> 00:01:17.481
+00:01:12.125 --> 00:01:17.224
 Sixty output tokens, three point four seconds in total, the first token after zero point four.
 
 14
-00:01:17.831 --> 00:01:21.267
+00:01:17.918 --> 00:01:20.499
 Decoding took three seconds, so twenty tokens per second.
 
 15
-00:01:21.617 --> 00:01:27.519
+00:01:21.704 --> 00:01:26.422
 Dividing by the total would give seventeen point six, which mixes prompt processing into decode speed.
 
 16
-00:01:28.569 --> 00:01:33.045
+00:01:28.656 --> 00:01:32.925
 Your table, one row per setup and concurrency. Fill it with your own measurements.
 
 17
-00:01:33.395 --> 00:01:36.035
+00:01:33.482 --> 00:01:35.987
 Latency percentiles and decode speed.
 
 18
-00:01:36.385 --> 00:01:38.649
+00:01:36.472 --> 00:01:38.560
 Quality, re measured on each setup.
 
 19
-00:01:38.999 --> 00:01:44.990
+00:01:39.086 --> 00:01:45.035
 And cost per thousand at your real utilisation. Then write which setup you'd use when, and what would change your mind.
 
 20
-00:01:46.040 --> 00:01:47.204
+00:01:46.127 --> 00:01:46.907
 How it breaks.
 
 21
-00:01:47.554 --> 00:01:52.468
+00:01:47.641 --> 00:01:51.921
 Comparing speed without quality. The faster quantised model may be a worse tutor.
 
 22
-00:01:52.818 --> 00:01:57.390
+00:01:52.905 --> 00:01:56.891
 A model file with the wrong chat template. The replies ramble, and look slow.
 
 23
-00:01:57.740 --> 00:02:03.294
+00:01:57.827 --> 00:02:03.083
 And testing a single concurrency level. A CPU setup can win at one and lose badly at eight.
 
 24
-00:02:04.344 --> 00:02:05.358
+00:02:04.431 --> 00:02:04.962
 Your turn.
 
 25
-00:02:05.708 --> 00:02:13.376
+00:02:05.795 --> 00:02:11.761
 Your quantised model answers twice as fast as the GPU server at concurrency one. Do you ship it? What must you check first?
 
 26
-00:02:13.726 --> 00:02:20.067
+00:02:13.813 --> 00:02:19.386
 And sixty tokens, first token at zero point four seconds, three point four in total. What is the decode speed?
 
 27
-00:02:20.417 --> 00:02:22.684
+00:02:20.504 --> 00:02:23.012
 Pause, answer, then check it in the app.

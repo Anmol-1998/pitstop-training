@@ -1,105 +1,105 @@
 WEBVTT
 
 1
-00:00:00.400 --> 00:00:02.608
+00:00:00.400 --> 00:00:02.097
 Structured output, and tool calling.
 
 2
-00:00:02.958 --> 00:00:09.207
+00:00:02.958 --> 00:00:08.370
 Production code needs data, not prose. A correction your database can store. A ticket your interface can render.
 
 3
-00:00:09.557 --> 00:00:16.309
+00:00:09.557 --> 00:00:15.400
 And useful assistants act. Both rest on one skill: getting checkable output from a model, and never trusting it blindly.
 
 4
-00:00:17.359 --> 00:00:18.485
+00:00:17.359 --> 00:00:18.092
 Three levels.
 
 5
-00:00:18.835 --> 00:00:25.007
+00:00:18.835 --> 00:00:24.210
 One: ask for JSON in the prompt. It works most of the time, which in production means it fails every day.
 
 6
-00:00:25.357 --> 00:00:31.400
+00:00:25.357 --> 00:00:30.710
 Two: enforce a schema. The decoder masks every token that would break it, so the reply always parses.
 
 7
-00:00:31.750 --> 00:00:36.504
+00:00:31.750 --> 00:00:36.238
 Three: validate anyway, in your code. A schema guarantees the shape, not the meaning.
 
 8
-00:00:37.554 --> 00:00:39.937
+00:00:37.554 --> 00:00:40.055
 Define the shape once, with pydantic.
 
 9
-00:00:40.287 --> 00:00:44.057
+00:00:40.519 --> 00:00:44.271
 Each mistake has a span, a fix, and a type from a closed list.
 
 10
-00:00:44.407 --> 00:00:47.982
+00:00:44.735 --> 00:00:47.773
 A correction is the corrected sentence plus a list of mistakes.
 
 11
-00:00:48.332 --> 00:00:52.295
+00:00:48.660 --> 00:00:51.786
 Ask the API to enforce that schema, and you get typed objects back.
 
 12
-00:00:52.645 --> 00:00:58.371
+00:00:52.973 --> 00:00:58.344
 Then check meaning yourself. A span that doesn't appear in the sentence is valid JSON, and still wrong.
 
 13
-00:00:59.421 --> 00:01:00.550
+00:00:59.749 --> 00:01:00.475
 Tool calling.
 
 14
-00:01:00.900 --> 00:01:05.097
+00:01:01.228 --> 00:01:05.071
 You send tool descriptions: a name, what it does, and an input schema.
 
 15
-00:01:05.447 --> 00:01:10.277
+00:01:05.775 --> 00:01:10.122
 The model replies with a tool use block: an id, a tool name, and arguments.
 
 16
-00:01:10.627 --> 00:01:18.215
+00:01:10.955 --> 00:01:16.828
 Your code validates the arguments and runs the function. The model never executes anything. Your code is the security boundary.
 
 17
-00:01:18.565 --> 00:01:24.879
+00:01:18.892 --> 00:01:24.062
 You send back a tool result with the same id. If the tool failed, mark it as an error so the model can recover.
 
 18
-00:01:25.229 --> 00:01:28.030
+00:01:25.556 --> 00:01:28.259
 And the model continues until it ends its turn.
 
 19
-00:01:29.080 --> 00:01:30.244
+00:01:29.407 --> 00:01:30.188
 How it breaks.
 
 20
-00:01:30.594 --> 00:01:35.987
+00:01:30.921 --> 00:01:35.387
 Prose or markdown fences around the JSON when you only asked nicely. Enforce the schema.
 
 21
-00:01:36.337 --> 00:01:42.396
+00:01:36.664 --> 00:01:42.924
 Valid but wrong: invented spans, wrong mistake types. Check meaning in code, and measure with evals.
 
 22
-00:01:42.746 --> 00:01:51.974
+00:01:43.388 --> 00:01:52.444
 And side effects that run twice. A timeout, a retry, and the refund happens again. Tools that change things need idempotency keys and often a human confirmation.
 
 23
-00:01:53.024 --> 00:01:54.038
+00:01:53.666 --> 00:01:54.197
 Your turn.
 
 24
-00:01:54.388 --> 00:01:58.554
+00:01:55.030 --> 00:01:58.810
 Who actually runs the refund function, and where do the permission checks live?
 
 25
-00:01:58.904 --> 00:02:04.491
+00:01:59.546 --> 00:02:04.355
 The call timed out and your client retried. How do you make sure the customer is refunded exactly once?
 
 26
-00:02:04.841 --> 00:02:07.116
+00:02:05.483 --> 00:02:07.991
 Pause, answer, then check it in the app.

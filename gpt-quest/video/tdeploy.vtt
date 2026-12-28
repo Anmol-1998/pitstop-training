@@ -1,113 +1,113 @@
 WEBVTT
 
 1
-00:00:00.400 --> 00:00:03.570
+00:00:00.400 --> 00:00:03.015
 Real users. Deploy, roll out, and listen.
 
 2
-00:00:03.920 --> 00:00:09.623
+00:00:03.920 --> 00:00:09.612
 A load test sends your own sentences. Real users send their lives: names, addresses, work, health.
 
 3
-00:00:09.973 --> 00:00:16.168
+00:00:10.076 --> 00:00:15.488
 They also find inputs you never imagined, and they are the only source of test cases that reflect real use.
 
 4
-00:00:17.218 --> 00:00:19.330
+00:00:17.321 --> 00:00:18.664
 Four things before the first tester.
 
 5
-00:00:19.680 --> 00:00:25.073
+00:00:19.783 --> 00:00:24.420
 Where it runs: the cheapest setup that meets your latency target. A laptop tunnel is fine for a week.
 
 6
-00:00:25.423 --> 00:00:29.368
+00:00:25.526 --> 00:00:28.921
 Something that restarts the API and the model server when they crash.
 
 7
-00:00:29.718 --> 00:00:37.796
+00:00:29.821 --> 00:00:37.569
 A health check that actually runs one tiny generation. A health check that only proves the web server is up will stay green while the model is dead.
 
 8
-00:00:38.146 --> 00:00:43.435
+00:00:38.249 --> 00:00:42.588
 And access: one key per tester, a rate limit per user, and an input length limit.
 
 9
-00:00:44.485 --> 00:00:48.712
+00:00:44.588 --> 00:00:47.942
 Learners write about their lives, so decide the data rules before launch.
 
 10
-00:00:49.062 --> 00:00:52.960
+00:00:49.165 --> 00:00:52.533
 Redact e-mail addresses and phone numbers before anything is logged.
 
 11
-00:00:53.310 --> 00:00:59.221
+00:00:53.413 --> 00:00:59.260
 Keep logs briefly, for example thirty days, then delete them. And delete a tester's data when they ask.
 
 12
-00:00:59.571 --> 00:01:05.272
+00:00:59.723 --> 00:01:05.060
 Write it down in two sentences where testers sign up. Privacy law can apply even to small projects.
 
 13
-00:01:06.322 --> 00:01:10.980
+00:01:06.474 --> 00:01:10.637
 To try a new prompt version, send it to a share of users, not of requests.
 
 14
-00:01:11.330 --> 00:01:18.563
+00:01:11.482 --> 00:01:17.630
 Hash a stable user id with a salt into a number from zero to ninety nine. User A lands on three: in at five percent.
 
 15
-00:01:18.913 --> 00:01:25.691
+00:01:19.065 --> 00:01:24.581
 User B lands on seventeen: out at five percent, in at twenty. Raising the share keeps everyone who was already in.
 
 16
-00:01:26.041 --> 00:01:32.705
+00:01:26.193 --> 00:01:32.495
 User C stays on the stable version. The same user always gets the same answer, and a new salt picks a new group.
 
 17
-00:01:33.755 --> 00:01:34.867
+00:01:33.907 --> 00:01:34.509
 Then listen.
 
 18
-00:01:35.217 --> 00:01:40.166
+00:01:35.369 --> 00:01:39.730
 A wrong correction button stores the sentence, the reply, and the model and prompt versions.
 
 19
-00:01:40.516 --> 00:01:44.210
+00:01:40.668 --> 00:01:43.411
 You review the reports every week. Some reports are wrong too.
 
 20
-00:01:44.560 --> 00:01:49.441
+00:01:44.712 --> 00:01:49.596
 The real ones become new test items. That is how your test set keeps up with real use.
 
 21
-00:01:50.491 --> 00:01:51.656
+00:01:50.643 --> 00:01:51.423
 How it breaks.
 
 22
-00:01:52.006 --> 00:02:00.860
+00:01:52.158 --> 00:01:59.501
 Rolling out with a random number per request. Users flip between versions in the middle of a conversation, and you cannot tell which version a complaint is about.
 
 23
-00:02:01.210 --> 00:02:11.551
+00:02:01.362 --> 00:02:11.705
 Using Python's built in hash function for buckets. String hashes are randomised per process, so every restart reshuffles your groups. Use a real hash like SHA-256.
 
 24
-00:02:11.901 --> 00:02:15.465
+00:02:12.169 --> 00:02:15.204
 And raw sentences kept forever, in logs and backups.
 
 25
-00:02:16.515 --> 00:02:17.532
+00:02:16.783 --> 00:02:17.314
 Your turn.
 
 26
-00:02:17.882 --> 00:02:26.408
+00:02:18.150 --> 00:02:25.028
 You send prompt version nine to twenty percent of requests with a random number per call. What do testers experience, and what breaks in your comparison?
 
 27
-00:02:26.758 --> 00:02:31.450
+00:02:27.026 --> 00:02:30.940
 And your health check says OK, but every correction fails. What should it check instead?
 
 28
-00:02:31.800 --> 00:02:34.075
+00:02:32.068 --> 00:02:34.577
 Pause, answer, then check it in the app.

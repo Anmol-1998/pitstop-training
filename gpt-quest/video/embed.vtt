@@ -1,105 +1,105 @@
 WEBVTT
 
 1
-00:00:00.400 --> 00:00:02.240
+00:00:00.400 --> 00:00:01.600
 Embeddings, and similarity.
 
 2
-00:00:02.590 --> 00:00:08.459
+00:00:02.590 --> 00:00:07.691
 Keyword search fails when users and documents use different words. Money back, versus refund.
 
 3
-00:00:08.809 --> 00:00:14.706
+00:00:08.809 --> 00:00:13.985
 Embeddings search by meaning. They power retrieval, duplicate detection, clustering, and cheap classifiers.
 
 4
-00:00:15.756 --> 00:00:19.708
+00:00:15.756 --> 00:00:18.995
 An embedding model turns each text, on its own, into a vector.
 
 5
-00:00:20.058 --> 00:00:21.536
+00:00:20.058 --> 00:00:20.909
 Any text goes in.
 
 6
-00:00:21.886 --> 00:00:26.861
+00:00:21.886 --> 00:00:26.355
 A bi encoder model, for example all-MiniLM-L6-v2, reads it.
 
 7
-00:00:27.211 --> 00:00:34.594
+00:00:27.211 --> 00:00:33.118
 Out comes a fixed length vector. Three hundred and eighty four numbers for that model. Texts with similar meaning point in similar directions.
 
 8
-00:00:35.644 --> 00:00:37.422
+00:00:35.644 --> 00:00:36.762
 How close are two vectors?
 
 9
-00:00:37.772 --> 00:00:44.369
+00:00:37.772 --> 00:00:43.789
 Cosine similarity: the dot product divided by both lengths. It runs from minus one to one, and ignores length.
 
 10
-00:00:44.719 --> 00:00:52.403
+00:00:44.719 --> 00:00:51.041
 Normalise every vector to length one, once, and cosine is just the dot product. One matrix multiply scores every document.
 
 11
-00:00:53.453 --> 00:00:57.849
+00:00:53.453 --> 00:00:57.401
 Memory is easy to compute: count, times dimensions, times four bytes.
 
 12
-00:00:58.199 --> 00:01:04.248
+00:00:58.199 --> 00:01:03.177
 A hundred thousand vectors of three hundred and eighty four dimensions: about one hundred and fifty megabytes.
 
 13
-00:01:04.598 --> 00:01:07.234
+00:01:04.598 --> 00:01:06.668
 A million: about one and a half gigabytes.
 
 14
-00:01:07.584 --> 00:01:09.975
+00:01:07.584 --> 00:01:09.385
 Double the dimensions, double the memory.
 
 15
-00:01:11.025 --> 00:01:12.063
+00:01:11.025 --> 00:01:11.596
 In code.
 
 16
-00:01:12.413 --> 00:01:17.607
+00:01:12.413 --> 00:01:16.634
 Encode the documents, normalised. The shape is documents by three hundred and eighty four.
 
 17
-00:01:17.957 --> 00:01:20.117
+00:01:17.957 --> 00:01:19.597
 Encode the query with the same model.
 
 18
-00:01:20.467 --> 00:01:24.136
+00:01:20.467 --> 00:01:23.540
 A dot product scores everything. Sort, and take the top five.
 
 19
-00:01:25.186 --> 00:01:26.351
+00:01:25.186 --> 00:01:25.966
 How it breaks.
 
 20
-00:01:26.701 --> 00:01:35.926
+00:01:26.701 --> 00:01:35.125
 Mixed models. Vectors from two models, or two versions, live in different spaces. Store the model name with every vector, and embed everything again when you change it.
 
 21
-00:01:36.276 --> 00:01:43.237
+00:01:36.276 --> 00:01:42.485
 Exact identifiers like error codes and product numbers. Embeddings blur rare tokens. Keyword search catches them.
 
 22
-00:01:43.587 --> 00:01:49.879
+00:01:43.587 --> 00:01:49.083
 And thresholds. A score that means relevant in one model means nothing in another. Calibrate on labelled data.
 
 23
-00:01:50.929 --> 00:01:51.942
+00:01:50.929 --> 00:01:51.460
 Your turn.
 
 24
-00:01:52.292 --> 00:01:57.821
+00:01:52.292 --> 00:01:56.868
 Two million vectors, seven hundred and sixty eight dimensions, float thirty two. How much memory?
 
 25
-00:01:58.171 --> 00:02:02.316
+00:01:58.171 --> 00:02:01.302
 And you switch to a better embedding model. What do you do with the stored vectors?
 
 26
-00:02:02.666 --> 00:02:04.933
+00:02:02.666 --> 00:02:05.174
 Pause, answer, then check it in the app.

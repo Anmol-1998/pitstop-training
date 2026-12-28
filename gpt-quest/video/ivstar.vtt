@@ -1,85 +1,85 @@
 WEBVTT
 
 1
-00:00:00.400 --> 00:00:02.321
+00:00:00.400 --> 00:00:02.017
 STAR stories from the project.
 
 2
-00:00:02.671 --> 00:00:08.455
+00:00:02.671 --> 00:00:07.866
 Behavioural rounds ask: tell me about a time when. Improvised stories lose the numbers and the reasoning.
 
 3
-00:00:08.805 --> 00:00:13.387
+00:00:08.805 --> 00:00:12.856
 Four prepared stories cover most of what an AI engineering interviewer probes.
 
 4
-00:00:14.437 --> 00:00:16.739
+00:00:14.437 --> 00:00:16.874
 Situation, task, action, result.
 
 5
-00:00:17.089 --> 00:00:19.576
+00:00:17.338 --> 00:00:19.297
 The situation: one or two sentences.
 
 6
-00:00:19.926 --> 00:00:21.974
+00:00:20.175 --> 00:00:22.228
 The task: what you had to achieve.
 
 7
-00:00:22.324 --> 00:00:28.862
+00:00:22.692 --> 00:00:27.692
 The action: what you did, and why. Say I. This is the longest part, because it's what the interviewer is assessing.
 
 8
-00:00:29.212 --> 00:00:34.158
+00:00:29.580 --> 00:00:33.574
 And the result, with a number. If you didn't measure the result, the story isn't ready.
 
 9
-00:00:35.208 --> 00:00:37.429
+00:00:35.576 --> 00:00:37.148
 Four stories, sourced from your Journal.
 
 10
-00:00:37.779 --> 00:00:43.172
+00:00:38.147 --> 00:00:42.956
 A debugging story. The best ones have a wrong first hypothesis, because they show how you think.
 
 11
-00:00:43.522 --> 00:00:47.277
+00:00:43.890 --> 00:00:46.794
 A trade off: the options you measured, and the number that decided it.
 
 12
-00:00:47.627 --> 00:00:52.783
+00:00:47.995 --> 00:00:52.367
 An evaluation that caught a regression: what the gate showed, what you read, what you fixed.
 
 13
-00:00:53.133 --> 00:00:59.083
+00:00:53.501 --> 00:00:58.119
 And a cost or latency improvement, before and after at the same concurrency, with quality re checked.
 
 14
-00:01:00.133 --> 00:01:01.297
+00:01:00.501 --> 00:01:01.281
 How it breaks.
 
 15
-00:01:01.647 --> 00:01:03.587
+00:01:02.014 --> 00:01:03.513
 All situation, no action.
 
 16
-00:01:03.937 --> 00:01:06.872
+00:01:04.304 --> 00:01:06.825
 A vague result. It worked better is not a result.
 
 17
-00:01:07.222 --> 00:01:12.788
+00:01:07.589 --> 00:01:12.580
 And borrowed or embellished events. What was the loss before? One follow up question exposes them.
 
 18
-00:01:13.838 --> 00:01:14.851
+00:01:14.205 --> 00:01:14.737
 Your turn.
 
 19
-00:01:15.201 --> 00:01:22.826
+00:01:15.568 --> 00:01:21.801
 A story spends ninety seconds on the situation, ten on the action, and ends with: it got better. What's wrong, and how do you fix it?
 
 20
-00:01:23.176 --> 00:01:26.934
+00:01:23.543 --> 00:01:26.510
 And which of your four stories answers: tell me about a time you were wrong?
 
 21
-00:01:27.284 --> 00:01:29.559
+00:01:27.651 --> 00:01:30.160
 Pause, answer, then check it in the app.

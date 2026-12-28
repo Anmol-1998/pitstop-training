@@ -1,149 +1,149 @@
 WEBVTT
 
 1
-00:00:00.400 --> 00:00:01.851
+00:00:00.400 --> 00:00:01.691
 Generate, and train.
 
 2
-00:00:02.201 --> 00:00:06.222
+00:00:02.201 --> 00:00:05.502
 Generation is how a model is used. Training is how it gets good.
 
 3
-00:00:06.572 --> 00:00:11.484
+00:00:06.572 --> 00:00:10.404
 Both loops are a handful of lines, and the same loops run inside every large model.
 
 4
-00:00:12.534 --> 00:00:14.172
+00:00:12.534 --> 00:00:14.039
 Generation is a loop.
 
 5
-00:00:14.522 --> 00:00:17.862
+00:00:14.522 --> 00:00:17.718
 Run the model and keep only the logits at the last position.
 
 6
-00:00:18.212 --> 00:00:21.578
+00:00:18.212 --> 00:00:21.172
 Softmax turns them into probabilities that sum to one.
 
 7
-00:00:21.928 --> 00:00:24.592
+00:00:21.928 --> 00:00:24.004
 Sample one token from those probabilities.
 
 8
-00:00:24.942 --> 00:00:28.162
+00:00:24.942 --> 00:00:27.538
 Append it to the sequence, and feed the whole thing back in.
 
 9
-00:00:28.512 --> 00:00:32.625
+00:00:28.512 --> 00:00:31.684
 Repeat. This is why chat models stream their answers token by token.
 
 10
-00:00:33.675 --> 00:00:36.701
+00:00:33.675 --> 00:00:36.600
 Why sample instead of always taking the top choice?
 
 11
-00:00:37.051 --> 00:00:41.691
+00:00:37.064 --> 00:00:41.485
 Always taking the top token, greedy decoding, tends to loop and repeat itself.
 
 12
-00:00:42.041 --> 00:00:43.829
+00:00:42.054 --> 00:00:43.393
 Sampling gives variety.
 
 13
-00:00:44.179 --> 00:00:49.537
+00:00:44.192 --> 00:00:48.556
 Production systems control it with temperature: divide the logits by T before softmax.
 
 14
-00:00:49.887 --> 00:00:55.884
+00:00:49.900 --> 00:00:55.253
 Below one is sharper and safer. Above one is flatter and more random. For a grammar tutor you'll want it low.
 
 15
-00:00:56.934 --> 00:00:59.567
+00:00:56.947 --> 00:00:58.993
 Now training. One step, five lines.
 
 16
-00:00:59.917 --> 00:01:04.202
+00:00:59.930 --> 00:01:03.133
 Create an AdamW optimizer. It's the default for transformers.
 
 17
-00:01:04.552 --> 00:01:06.012
+00:01:04.565 --> 00:01:05.617
 Get a random batch.
 
 18
-00:01:06.362 --> 00:01:08.660
+00:01:06.375 --> 00:01:08.350
 Forward pass: logits and loss.
 
 19
-00:01:09.010 --> 00:01:13.694
+00:01:09.023 --> 00:01:13.180
 Clear the old gradients. PyTorch adds new gradients to old ones unless you do.
 
 20
-00:01:14.044 --> 00:01:18.020
+00:01:14.057 --> 00:01:17.052
 Backward pass computes how the loss changes with every single weight.
 
 21
-00:01:18.370 --> 00:01:23.474
+00:01:18.383 --> 00:01:22.624
 And the optimizer nudges every weight a small step in the direction that lowers the loss.
 
 22
-00:01:24.524 --> 00:01:27.965
+00:01:24.537 --> 00:01:27.667
 Don't judge training by a single batch's loss. It's noisy.
 
 23
-00:01:28.315 --> 00:01:32.684
+00:01:28.328 --> 00:01:32.089
 Evaluate with no grad, so PyTorch doesn't build a graph and waste memory.
 
 24
-00:01:33.034 --> 00:01:37.958
+00:01:33.047 --> 00:01:37.392
 Switch to eval mode, and back to train mode after. It matters once you add dropout.
 
 25
-00:01:38.308 --> 00:01:41.708
+00:01:38.321 --> 00:01:41.140
 And average many batches, for both training and validation.
 
 26
-00:01:42.758 --> 00:01:44.096
+00:01:42.771 --> 00:01:43.552
 What to expect.
 
 27
-00:01:44.446 --> 00:01:48.953
+00:01:44.459 --> 00:01:47.999
 Untrained, about four point six, and the samples are random characters.
 
 28
-00:01:49.303 --> 00:01:54.954
+00:01:49.315 --> 00:01:53.999
 After ten thousand steps, about two point five. Word shaped gibberish, with a few real short words.
 
 29
-00:01:55.304 --> 00:02:02.402
+00:01:55.316 --> 00:02:00.955
 And then it stops improving. With only one character of context, that's the best it can do. Fixing that is what attention is for.
 
 30
-00:02:03.452 --> 00:02:04.928
+00:02:03.464 --> 00:02:04.376
 Debugging this loop.
 
 31
-00:02:05.278 --> 00:02:10.517
+00:02:05.290 --> 00:02:10.690
 Forget zero grad, and gradients pile up across steps. The loss jumps around or explodes.
 
 32
-00:02:10.867 --> 00:02:16.543
+00:02:11.154 --> 00:02:16.063
 Learning rate too high, and the loss spikes or turns into not a number. Too low, and it barely moves.
 
 33
-00:02:16.893 --> 00:02:23.700
+00:02:17.180 --> 00:02:23.313
 And if loss goes down but the text is junk, check your decode, and that you're sampling from the last position, not the first.
 
 34
-00:02:24.750 --> 00:02:25.764
+00:02:25.037 --> 00:02:25.568
 Your turn.
 
 35
-00:02:26.114 --> 00:02:32.318
+00:02:26.401 --> 00:02:31.713
 The bigram loss has been flat for three thousand steps. Will ten times more steps help? Why or why not?
 
 36
-00:02:32.668 --> 00:02:36.358
+00:02:32.955 --> 00:02:36.540
 And what does this loop tell you about why chat models stream their answers?
 
 37
-00:02:36.708 --> 00:02:38.975
+00:02:37.004 --> 00:02:39.513
 Pause, answer, then check it in the app.

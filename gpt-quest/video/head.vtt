@@ -1,129 +1,129 @@
 WEBVTT
 
 1
-00:00:00.400 --> 00:00:02.160
+00:00:00.400 --> 00:00:01.612
 One self attention head.
 
 2
-00:00:02.510 --> 00:00:05.484
+00:00:02.510 --> 00:00:05.674
 This is the mechanism that made transformers win.
 
 3
-00:00:05.834 --> 00:00:09.817
+00:00:06.138 --> 00:00:09.829
 Each token decides, from the data, which earlier tokens matter to it.
 
 4
-00:00:10.867 --> 00:00:14.943
+00:00:11.171 --> 00:00:14.432
 Every token produces three vectors, each from its own linear layer.
 
 5
-00:00:15.293 --> 00:00:17.212
+00:00:15.597 --> 00:00:17.025
 A query. What am I looking for?
 
 6
-00:00:17.562 --> 00:00:19.379
+00:00:17.866 --> 00:00:19.668
 A key. What do I contain?
 
 7
-00:00:19.729 --> 00:00:26.187
+00:00:20.132 --> 00:00:26.736
 And a value. What do I pass on if someone attends to me? Keys decide who matches. Values are what actually flows.
 
 8
-00:00:27.237 --> 00:00:28.546
+00:00:27.640 --> 00:00:28.588
 Now the scores.
 
 9
-00:00:28.896 --> 00:00:34.632
+00:00:29.298 --> 00:00:34.507
 Multiply each token's query with every key. A high score means this earlier token is relevant to me.
 
 10
-00:00:34.982 --> 00:00:40.461
+00:00:35.384 --> 00:00:41.300
 Then the same mask and softmax as last time. Rows sum to one, future positions get zero.
 
 11
-00:00:40.811 --> 00:00:46.341
+00:00:41.764 --> 00:00:46.418
 Multiply by the values, and each token gets a weighted mix of what the relevant tokens offered.
 
 12
-00:00:47.391 --> 00:00:48.964
+00:00:48.344 --> 00:00:49.307
 Here's the head in code.
 
 13
-00:00:49.314 --> 00:00:51.810
+00:00:50.267 --> 00:00:52.096
 Keys and queries from two linear layers.
 
 14
-00:00:52.160 --> 00:00:57.275
+00:00:53.113 --> 00:00:58.022
 Scores are q times k transposed, scaled by one over the square root of the head size.
 
 15
-00:00:57.625 --> 00:00:59.657
+00:00:58.578 --> 00:01:00.031
 Mask the future, softmax.
 
 16
-00:01:00.007 --> 00:01:01.527
+00:01:00.960 --> 00:01:01.950
 And mix the values.
 
 17
-00:01:02.577 --> 00:01:03.812
+00:01:03.530 --> 00:01:04.284
 Why the scale?
 
 18
-00:01:04.162 --> 00:01:11.652
+00:01:05.115 --> 00:01:11.691
 Dot products of random vectors grow with their length. With the scale, softmax stays soft, and each token listens to several others.
 
 19
-00:01:12.002 --> 00:01:18.248
+00:01:12.955 --> 00:01:18.985
 Without it, the scores get large, softmax becomes nearly one hot, and each token listens to just one other.
 
 20
-00:01:18.598 --> 00:01:24.870
+00:01:19.550 --> 00:01:24.495
 And a one hot softmax has almost zero gradient, so learning stalls. It's one line, and it matters.
 
 21
-00:01:25.920 --> 00:01:27.084
+00:01:26.872 --> 00:01:27.653
 How it breaks.
 
 22
-00:01:27.434 --> 00:01:35.959
+00:01:28.386 --> 00:01:36.045
 Remove the mask, and training loss drops suspiciously low, because each position can see the answer. Suspiciously good loss is a bug until proven otherwise.
 
 23
-00:01:36.309 --> 00:01:40.578
+00:01:37.261 --> 00:01:41.013
 Remove the scale, and training gets slow and unstable as heads get bigger.
 
 24
-00:01:40.928 --> 00:01:49.727
+00:01:41.880 --> 00:01:49.456
 And transpose the last two dimensions explicitly. .T on a three dimensional tensor reverses all of them, and the shapes may still line up by accident.
 
 25
-00:01:50.777 --> 00:01:51.970
+00:01:51.729 --> 00:01:52.421
 In production.
 
 26
-00:01:52.320 --> 00:02:02.018
+00:01:53.272 --> 00:02:02.227
 When generating, a model stores the keys and values of every past token instead of recomputing them. That's the KV cache, and it's most of the memory an inference server uses.
 
 27
-00:02:02.368 --> 00:02:10.460
+00:02:03.320 --> 00:02:11.560
 That's why modern models share keys and values across several heads, called grouped query attention. Smaller cache, more users per GPU.
 
 28
-00:02:10.810 --> 00:02:15.874
+00:02:12.024 --> 00:02:15.968
 But the formula is exactly the one you just wrote, from the paper attention is all you need.
 
 29
-00:02:16.924 --> 00:02:17.937
+00:02:18.138 --> 00:02:18.669
 Your turn.
 
 30
-00:02:18.287 --> 00:02:22.659
+00:02:19.501 --> 00:02:23.110
 With a head size of sixty four, what do you multiply the scores by, and why?
 
 31
-00:02:23.009 --> 00:02:27.222
+00:02:24.223 --> 00:02:27.812
 And your loss is suddenly much better than expected. What do you check first?
 
 32
-00:02:27.572 --> 00:02:29.839
+00:02:28.786 --> 00:02:31.294
 Pause, answer, then check it in the app.

@@ -1,57 +1,57 @@
 WEBVTT
 
 1
-00:00:00.400 --> 00:00:04.029
+00:00:00.400 --> 00:00:03.378
 Capstone A. A RAG assistant, with an evaluation report.
 
 2
-00:00:04.379 --> 00:00:10.027
+00:00:04.379 --> 00:00:08.852
 You build it alone, over a real document set you care about, and you prove how well it works with numbers.
 
 3
-00:00:10.377 --> 00:00:14.318
+00:00:10.377 --> 00:00:13.535
 You type all the code. Use hints for concepts, not for solutions.
 
 4
-00:00:15.368 --> 00:00:17.414
+00:00:15.368 --> 00:00:17.109
 Every rubric item is checkable.
 
 5
-00:00:17.764 --> 00:00:23.277
+00:00:17.764 --> 00:00:22.014
 A real corpus of twenty or more documents, and ingestion you can run twice without duplicates.
 
 6
-00:00:23.627 --> 00:00:29.017
+00:00:23.627 --> 00:00:29.227
 Retrieval measured with recall at five and mean reciprocal rank, for at least two configurations.
 
 7
-00:00:29.367 --> 00:00:34.664
+00:00:29.691 --> 00:00:34.221
 Answers scored for correctness, groundedness, and refusing questions the documents can't answer.
 
 8
-00:00:35.014 --> 00:00:38.188
+00:00:35.338 --> 00:00:37.762
 A judge whose agreement with your own labels you measured.
 
 9
-00:00:38.538 --> 00:00:42.732
+00:00:38.862 --> 00:00:42.786
 Latency percentiles and cost per thousand questions, from your logs.
 
 10
-00:00:43.082 --> 00:00:48.637
+00:00:43.406 --> 00:00:48.874
 And at least five failures, each diagnosed as retrieval or generation, with the fix you tried.
 
 11
-00:00:49.687 --> 00:00:50.701
+00:00:50.011 --> 00:00:50.542
 Your turn.
 
 12
-00:00:51.051 --> 00:00:55.352
+00:00:51.375 --> 00:00:55.860
 Before you build anything, predict your recall at five and your groundedness score.
 
 13
-00:00:55.702 --> 00:00:59.570
+00:00:56.324 --> 00:00:59.434
 Write them down. The gap between prediction and measurement is the lesson.
 
 14
-00:00:59.920 --> 00:01:02.086
+00:01:00.542 --> 00:01:02.971
 Pause, answer, then start in the app.

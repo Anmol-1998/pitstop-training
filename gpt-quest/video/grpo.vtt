@@ -1,117 +1,117 @@
 WEBVTT
 
 1
-00:00:00.400 --> 00:00:03.061
+00:00:00.400 --> 00:00:03.194
 GRPO. Rewarding correct corrections.
 
 2
-00:00:03.411 --> 00:00:09.932
+00:00:03.658 --> 00:00:09.746
 Supervised fine tuning imitates examples. Reinforcement learning lets the model improve from its own attempts.
 
 3
-00:00:10.282 --> 00:00:14.909
+00:00:10.529 --> 00:00:13.991
 It works best when you can score answers automatically, and a grammar tutor can.
 
 4
-00:00:15.959 --> 00:00:16.924
+00:00:16.206 --> 00:00:16.755
 The loop.
 
 5
-00:00:17.274 --> 00:00:19.427
+00:00:17.521 --> 00:00:19.037
 Take a prompt, a learner sentence.
 
 6
-00:00:19.777 --> 00:00:23.256
+00:00:20.024 --> 00:00:22.931
 Sample a group of answers, say eight, with some randomness.
 
 7
-00:00:23.606 --> 00:00:26.043
+00:00:23.853 --> 00:00:25.796
 Score each one with your reward function.
 
 8
-00:00:26.393 --> 00:00:28.756
+00:00:26.640 --> 00:00:28.813
 Compare each score with the group's average.
 
 9
-00:00:29.106 --> 00:00:34.661
+00:00:29.352 --> 00:00:35.734
 And update the model to make above average answers more likely, and below average ones less likely.
 
 10
-00:00:35.711 --> 00:00:37.038
+00:00:36.198 --> 00:00:37.040
 The key formula.
 
 11
-00:00:37.388 --> 00:00:43.273
+00:00:37.875 --> 00:00:42.857
 Each answer's advantage is its reward minus the group mean, divided by the group's standard deviation.
 
 12
-00:00:43.623 --> 00:00:52.102
+00:00:44.110 --> 00:00:51.064
 The group itself is the baseline, so unlike older methods you don't need a separate value model. A penalty keeps the model close to where it started.
 
 13
-00:00:53.152 --> 00:00:56.018
+00:00:53.639 --> 00:00:56.224
 Your reward function is where the design work is.
 
 14
-00:00:56.368 --> 00:01:01.553
+00:00:56.855 --> 00:01:01.285
 Broken output format gets the strongest penalty, so the app can always parse replies.
 
 15
-00:01:01.903 --> 00:01:04.416
+00:01:02.390 --> 00:01:04.689
 An accepted correction earns full reward.
 
 16
-00:01:04.766 --> 00:01:07.817
+00:01:05.253 --> 00:01:08.017
 Leaving a wrong sentence unchanged is penalised.
 
 17
-00:01:08.167 --> 00:01:14.597
+00:01:08.654 --> 00:01:14.264
 And a wrong change gets a smaller penalty. For correct input sentences, unchanged would be the accepted answer.
 
 18
-00:01:15.647 --> 00:01:16.811
+00:01:16.134 --> 00:01:16.914
 How it breaks.
 
 19
-00:01:17.161 --> 00:01:24.487
+00:01:17.648 --> 00:01:25.121
 Reward hacking. The model optimises what you score, not what you meant. If copying the input often pays, it learns to copy.
 
 20
-00:01:24.837 --> 00:01:32.781
+00:01:25.585 --> 00:01:33.498
 No variety. If all eight answers get the same reward, every advantage is zero and nothing is learned. Raise the temperature, or use harder prompts.
 
 21
-00:01:33.131 --> 00:01:39.048
+00:01:33.962 --> 00:01:39.023
 And memory. Eight samples per prompt is expensive. Use a smaller group, shorter outputs, and LoRA.
 
 22
-00:01:40.098 --> 00:01:41.292
+00:01:40.929 --> 00:01:41.620
 In production.
 
 23
-00:01:41.642 --> 00:01:49.362
+00:01:42.473 --> 00:01:49.174
 GRPO came from the DeepSeek math paper, and DeepSeek-R1 used it with simple rule based rewards for correctness and format.
 
 24
-00:01:49.712 --> 00:01:55.840
+00:01:50.543 --> 00:01:56.119
 It shines wherever rewards can be checked automatically: math answers, unit tests, exact grammar checks.
 
 25
-00:01:56.190 --> 00:02:01.265
+00:01:57.020 --> 00:02:01.370
 And the reward going up proves nothing on its own. Re score on your test set. That decides.
 
 26
-00:02:02.315 --> 00:02:03.332
+00:02:03.145 --> 00:02:03.677
 Your turn.
 
 27
-00:02:03.682 --> 00:02:08.846
+00:02:04.512 --> 00:02:08.385
 Every answer in a group scores one. What does GRPO learn from that group, and why?
 
 28
-00:02:09.196 --> 00:02:14.093
+00:02:10.026 --> 00:02:14.593
 And the reward keeps rising, but the keep rate on your test set falls. What happened?
 
 29
-00:02:14.443 --> 00:02:16.718
+00:02:15.273 --> 00:02:17.782
 Pause, answer, then check it in the app.
